@@ -2,307 +2,230 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ef-linq skill refinement: progression</title>
+<title>Evaluating agent skills one rule at a time</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root { --without: #c0504d; --with: #2e7d4f; --accent: #2b5fab; --muted: #667; --grid: #dde1e7; }
-  body { font: 16px/1.5 -apple-system, "Segoe UI", sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #1d2330; }
+  body { font: 16px/1.5 -apple-system, "Segoe UI", sans-serif; max-width: 920px; margin: 2rem auto; padding: 0 1rem; color: #1d2330; }
   h1 { margin-bottom: .2rem; }
   h2 { margin-top: 2.5rem; border-bottom: 1px solid var(--grid); padding-bottom: .3rem; }
+  h3 { margin-top: 1.8rem; }
   .sub { color: var(--muted); margin-top: 0; }
   svg { width: 100%; height: auto; background: #fafbfc; border: 1px solid var(--grid); border-radius: 6px; }
-  svg text { font: 12px -apple-system, "Segoe UI", sans-serif; fill: #333; }
+  svg text { font: 11px -apple-system, "Segoe UI", sans-serif; fill: #333; }
+  svg .ptitle { font-weight: 600; font-size: 13px; }
+  svg .pn { fill: #667; }
+  svg .v { font-size: 9px; fill: #444; }
+  svg .m { font-size: 10px; fill: #556; }
+  svg .star { fill: #b8860b; font-size: 13px; }
   .axis { stroke: #888; }
   .grid { stroke: var(--grid); }
   .legend { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: .5rem 0; font-size: 14px; }
   .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: .6rem 0; }
+  th, td { text-align: left; padding: .4rem .55rem; border-bottom: 1px solid var(--grid); vertical-align: top; }
   code { background: #eef1f5; padding: 1px 5px; border-radius: 3px; font-size: 13px; }
-  .note { color: var(--muted); font-size: 14px; }
+  .note, figcaption { color: var(--muted); font-size: 14px; }
+  figure { margin: 1rem 0; }
+  .abstract { background: #f5f7fa; border-left: 3px solid var(--accent); padding: .6rem 1rem; }
 </style>
 </head>
 <body>
 
-<h1>ef-linq skill refinement</h1>
-<p class="sub">Four LINQ opinions turned into skill lines, measured with the eval framework. Model: <code>haiku-5.5</code> via <code>devin-cli</code>. Source: <code>PROGRESS.md</code> and <code>runs/</code>. Sections 1 to 5 cover the first four iterations; sections 6 to 8 complete the story through commit <code>a7f4501</code>.</p>
+<h1>Evaluating agent skills one rule at a time</h1>
+<p class="sub">Method and results for four skills: <code>ef-linq</code>, <code>unit-testing</code>, <code>idempotent-writes</code> and <code>api-design</code>. Evidence: <code>PROGRESS.md</code> in each skill home, <code>logs/</code> and <code>runs/</code> (index in Appendix A).</p>
 
-<h2>1. Early result: pass rate without vs. with each line</h2>
-<p>"Without" removes only that one skill line; "with" is the full 8-line skill. 5 trials per case (run <code>2026-10-26T14-20-12-879Z</code>, commit <code>67b1112</code>).</p>
-<div class="legend">
-  <span><span class="sw" style="background:var(--without)"></span>without the line</span>
-  <span><span class="sw" style="background:var(--with)"></span>with the line</span>
-</div>
-<svg viewBox="0 0 640 290" role="img" aria-label="Grouped bar chart of pass rate without and with each skill line">
-  <line class="grid" x1="60" y1="30" x2="620" y2="30"/>
-  <line class="grid" x1="60" y1="75" x2="620" y2="75"/>
-  <line class="grid" x1="60" y1="120" x2="620" y2="120"/>
-  <line class="grid" x1="60" y1="165" x2="620" y2="165"/>
-  <line class="axis" x1="60" y1="210" x2="620" y2="210"/>
-  <line class="axis" x1="60" y1="30" x2="60" y2="210"/>
-  <text x="52" y="34" text-anchor="end">1.0</text>
-  <text x="52" y="79" text-anchor="end">0.75</text>
-  <text x="52" y="124" text-anchor="end">0.5</text>
-  <text x="52" y="169" text-anchor="end">0.25</text>
-  <text x="52" y="214" text-anchor="end">0</text>
-
-  <!-- separate-spec -->
-  <rect x="85" y="209" width="45" height="1" fill="var(--without)"/>
-  <rect x="140" y="30" width="45" height="180" fill="var(--with)"/>
-  <text x="107" y="203" text-anchor="middle">0.00</text>
-  <text x="162" y="24" text-anchor="middle">1.00</text>
-  <text x="132" y="232" text-anchor="middle">separate-spec</text>
-
-  <!-- keyword-syntax -->
-  <rect x="225" y="209" width="45" height="1" fill="var(--without)"/>
-  <rect x="280" y="30" width="45" height="180" fill="var(--with)"/>
-  <text x="247" y="203" text-anchor="middle">0.00</text>
-  <text x="302" y="24" text-anchor="middle">1.00</text>
-  <text x="272" y="232" text-anchor="middle">keyword-syntax</text>
-
-  <!-- meaningful-names -->
-  <rect x="365" y="174" width="45" height="36" fill="var(--without)"/>
-  <rect x="420" y="30" width="45" height="180" fill="var(--with)"/>
-  <text x="387" y="168" text-anchor="middle">0.20</text>
-  <text x="442" y="24" text-anchor="middle">1.00</text>
-  <text x="412" y="232" text-anchor="middle">meaningful-names</text>
-
-  <!-- values-only -->
-  <rect x="505" y="209" width="45" height="1" fill="var(--without)"/>
-  <rect x="560" y="30" width="45" height="180" fill="var(--with)"/>
-  <text x="527" y="203" text-anchor="middle">0.00</text>
-  <text x="582" y="24" text-anchor="middle">1.00</text>
-  <text x="552" y="232" text-anchor="middle">values-only</text>
-
-  <text x="340" y="266" text-anchor="middle" fill="#667">Deltas: +1.00, +1.00, +0.80, +1.00 (all load bearing, minDelta 0.3)</text>
-</svg>
-
-<h2>2. Progression across the session</h2>
-<p><code>values-only</code> was the only line that needed work. The other three were already at 1.00 on the first run, and were re-measured in the confirmation run. Steps 2 and 3 re-ran only <code>values-only</code>.</p>
-<div class="legend">
-  <span><span class="sw" style="background:var(--accent)"></span><code>values-only</code> pass rate with the line</span>
-  <span><span class="sw" style="background:var(--with)"></span>other three lines (not re-run at steps 2-3, dashed)</span>
-</div>
-<svg viewBox="0 0 640 310" role="img" aria-label="Line chart of pass rate with the skill across four steps">
-  <line class="grid" x1="60" y1="30" x2="610" y2="30"/>
-  <line class="grid" x1="60" y1="75" x2="610" y2="75"/>
-  <line class="grid" x1="60" y1="120" x2="610" y2="120"/>
-  <line class="grid" x1="60" y1="165" x2="610" y2="165"/>
-  <line class="axis" x1="60" y1="210" x2="610" y2="210"/>
-  <line class="axis" x1="60" y1="30" x2="60" y2="210"/>
-  <text x="52" y="34" text-anchor="end">1.0</text>
-  <text x="52" y="79" text-anchor="end">0.75</text>
-  <text x="52" y="124" text-anchor="end">0.5</text>
-  <text x="52" y="169" text-anchor="end">0.25</text>
-  <text x="52" y="214" text-anchor="end">0</text>
-
-  <!-- other three lines: dashed at 1.0 between steps 1 and 4 -->
-  <polyline points="110,30 560,30" fill="none" stroke="var(--with)" stroke-width="2" stroke-dasharray="6 5"/>
-  <circle cx="110" cy="30" r="4" fill="var(--with)"/>
-  <circle cx="560" cy="30" r="4" fill="var(--with)"/>
-
-  <!-- values-only: 0.33, 0.60, 1.00, 1.00 -->
-  <polyline points="110,150 253,102 397,30 560,30" fill="none" stroke="var(--accent)" stroke-width="3"/>
-  <circle cx="110" cy="150" r="5" fill="var(--accent)"/>
-  <circle cx="253" cy="102" r="5" fill="var(--accent)"/>
-  <circle cx="397" cy="30" r="5" fill="var(--accent)"/>
-  <circle cx="560" cy="30" r="5" fill="var(--accent)"/>
-  <text x="124" y="154">0.33 (3 trials)</text>
-  <text x="267" y="106">0.60 (5 trials)</text>
-  <text x="411" y="52">1.00</text>
-  <text x="560" y="52" text-anchor="middle">1.00</text>
-
-  <text x="110" y="232" text-anchor="middle">1</text>
-  <text x="110" y="248" text-anchor="middle">0b53e56</text>
-  <text x="110" y="264" text-anchor="middle" fill="#667">initial lines</text>
-  <text x="253" y="232" text-anchor="middle">2</text>
-  <text x="253" y="248" text-anchor="middle">e0a91c3</text>
-  <text x="253" y="264" text-anchor="middle" fill="#667">add the reason</text>
-  <text x="397" y="232" text-anchor="middle">3</text>
-  <text x="397" y="248" text-anchor="middle">36fffe0</text>
-  <text x="397" y="264" text-anchor="middle" fill="#667">fix grader</text>
-  <text x="560" y="232" text-anchor="middle">4</text>
-  <text x="560" y="248" text-anchor="middle">67b1112</text>
-  <text x="560" y="264" text-anchor="middle" fill="#667">confirm all four</text>
-</svg>
-
-<h2>3. Why <code>values-only</code> moved</h2>
-<table>
-  <tr><th>Step</th><th>What changed</th><th>Why</th></tr>
-  <tr>
-    <td>1 to 2</td>
-    <td>Skill text: <em>"Do not use <code>AsNoTracking()</code>; project values from read-only queries."</em> became <em>"Read-only queries project values, never entities, so nothing is tracked: never write <code>AsNoTracking()</code>."</em></td>
-    <td>A bare prohibition lost to the model's habit of adding <code>AsNoTracking()</code> to anything described as read-only. Giving the reason raised the rate from 0.33 to 0.60.</td>
-  </tr>
-  <tr>
-    <td>2 to 3</td>
-    <td>Grader only: <code>read-only-values</code> now accepts tuple projections such as <code>select (post.Title, post.Views)</code>.</td>
-    <td>Every remaining failure was a correct answer the regex did not recognise. The skill text did not change, and the measured rate rose from 0.60 to 1.00.</td>
-  </tr>
-</table>
-<p class="note">Step 3 is a measurement fix, not a skill improvement. Of the 0.33 to 1.00 total, the skill-text change accounts for the 0.33 to 0.60 portion; the rest is the grader being corrected.</p>
-
-<h2>4. Cost of the skill</h2>
-<p>Estimated tokens (characters / 4) across all calls in a run. The confirmation run has more trials and four lines, so its totals are higher; these are totals, not per-call figures.</p>
-<svg viewBox="0 0 640 230" role="img" aria-label="Bar chart of estimated tokens in two runs">
-  <line class="axis" x1="60" y1="190" x2="620" y2="190"/>
-  <line class="axis" x1="60" y1="20" x2="60" y2="190"/>
-  <line class="grid" x1="60" y1="105" x2="620" y2="105"/>
-  <text x="52" y="194" text-anchor="end">0</text>
-  <text x="52" y="109" text-anchor="end">6k</text>
-  <text x="52" y="24" text-anchor="end">12k</text>
-
-  <!-- run 1: 6027 in, 2889 out -->
-  <rect x="120" y="88" width="55" height="102" fill="var(--accent)" />
-  <rect x="180" y="141" width="55" height="49" fill="#8aa9d6" />
-  <text x="147" y="82" text-anchor="middle">6,027</text>
-  <text x="207" y="135" text-anchor="middle">2,889</text>
-  <text x="177" y="212" text-anchor="middle">step 1: 24 calls, 3 trials</text>
-
-  <!-- run 4: 10355 in, 4877 out -->
-  <rect x="380" y="14" width="55" height="176" fill="var(--accent)" />
-  <rect x="440" y="107" width="55" height="83" fill="#8aa9d6" />
-  <text x="407" y="10" text-anchor="middle">10,355</text>
-  <text x="467" y="101" text-anchor="middle">4,877</text>
-  <text x="437" y="212" text-anchor="middle">step 4: 40 calls, 5 trials</text>
-</svg>
-<div class="legend">
-  <span><span class="sw" style="background:var(--accent)"></span>input tokens</span>
-  <span><span class="sw" style="background:#8aa9d6"></span>output tokens</span>
+<div class="abstract">
+<p><strong>Abstract.</strong> An agent skill is a short list of rules. Every rule costs context in every session that loads it, so each rule should change model behaviour measurably. We describe a procedure that tests this for each rule and apply it to four skills (26 rules). A rule is tested by removing it alone from the full skill (an ablation) and comparing pass rates on cases that target it, on five models. Outputs are graded by executable oracles: compilation, execution on seeded SQLite, assertions on executed SQL and on syntax trees, a hosted HTTP conformance suite, and mutation testing. A narrow LLM judge grades identifier names only.</p>
+<p>For <code>ef-linq</code> (8 rules) the rule is load bearing (delta &ge; 0.3) in 30 of 40 rule-model cells, and in 26 of 40 when a one-sided Fisher exact test (p &lt; 0.05) is also required. With the full skill 38 of 40 cells pass every trial. For <code>unit-testing</code> (4 rules) the rule is load bearing in 11 of 20 cells under both criteria. Two rules in each skill help a single model. For <code>idempotent-writes</code> (8 rules) and <code>api-design</code> (6 rules) a no-skill baseline of 315 completions identified failing checks and the skills were written from it. Their rules have <strong>not yet been ablated</strong>, so no claim is made that they are load bearing.</p>
 </div>
 
-<h2>5. Commit log</h2>
-<table>
-  <tr><th>#</th><th>Commit</th><th>Change</th></tr>
-  <tr><td>1</td><td><code>0b53e56</code></td><td>Added <code>--lines</code> CLI filter, four skill lines and cases; replaced <code>no-tracking</code> with <code>values-only</code></td></tr>
-  <tr><td>2</td><td><code>e0a91c3</code></td><td>Explained why <code>values-only</code> forbids <code>AsNoTracking()</code></td></tr>
-  <tr><td>3</td><td><code>36fffe0</code></td><td>Accepted tuple projections in the <code>read-only-values</code> grader</td></tr>
-  <tr><td>4</td><td><code>67b1112</code></td><td>Logged the confirmation run: all four lines load bearing</td></tr>
-</table>
+<h2>1. Methods</h2>
 
-<h2>6. The rest of the story</h2>
-<p>Steps 1 to 4 were not the end. Sections 1 to 5 describe the state at commit <code>67b1112</code>; the later commits (<code>PROGRESS.md</code> Iterations 5 to 22) changed several of their conclusions.</p>
-<table>
-  <tr><th>Phase</th><th>Iterations</th><th>What happened</th></tr>
-  <tr>
-    <td>C: dead weight</td><td>5 to 8</td>
-    <td>The full-skill baseline showed <code>project</code>, <code>translatable</code> and <code>async</code> at 1.00 without the line. Causes were weak cases and a grader that only checked <code>ToListAsync(</code>, not the token. Cases were hardened (<code>async</code> 0.00 to 1.00, <code>split-query</code> 0.00 to 1.00), <code>project</code> was deleted as redundant with <code>values-only</code>, and <code>translatable</code> was rewritten three times to ban user-defined helpers and post-materialization filters (0.00 to 1.00). Three-model confirmation: 19 of 21 line-model cells load bearing.</td>
-  </tr>
-  <tr>
-    <td>B2: probes</td><td>9</td>
-    <td>Hypothesis: <code>values-only</code> breaks write paths that need a tracked entity. Rejected. Models read "read-only" as the scope. The one failure was prose mentioning <code>AsNoTracking()</code>, so grading was limited to fenced code. No new skill text.</td>
-  </tr>
-  <tr>
-    <td>D: description</td><td>10 to 11b</td>
-    <td>A trigger eval for the frontmatter description. Positives saturated even with a name-only description, so the spec moved to near-miss negatives (LINQ to objects, raw SQL, Dapper). The <code>actions</code> clause was dead weight and was dropped. Description is now <em>"Opinions for LINQ queries against an Entity Framework Core DbContext. Not for migrations, model configuration, or raw SQL."</em> It beats name-only by +0.06 to +0.20 on five models.</td>
-  </tr>
-  <tr>
-    <td>E: neutral directory</td><td>12 to 13</td>
-    <td>Runs moved to an empty temp directory so the model could not see the real skill. Regression checks became <em>guard</em> cases that do not dilute line deltas. SWE-1.7 and SWE-2 joined, and all lines passed 100% with the skill on 5 models. Rule ids were moved to a sidecar file so the shipped <code>SKILL.md</code> is clean and byte-identical to what was tested.</td>
-  </tr>
-  <tr>
-    <td>F: executable graders</td><td>17 to 22</td>
-    <td>Regexes were replaced by oracles: Roslyn compile, run on seeded SQLite, assertions on executed SQL, syntax-tree checks, and a calibrated LLM judge for identifier names. Graders are themselves tested against good and bad reference solutions.</td>
-  </tr>
-</table>
+<h3>1.1 Unit of evaluation</h3>
+<p>A skill has a frontmatter description and a list of rule lines. Each line has a stable id stored in a sidecar file (<code>evals/skill-lines.json</code>), not in the shipped <code>SKILL.md</code>. The harness tags bullets in memory, builds the "with" and "without" variants, and renders untagged text. The text under test is therefore byte-identical to the shipped skill, which is checked by comparing a SHA-256 prefix of <code>SKILL.md</code> with the hash recorded for each run.</p>
 
-<h2>7. The twist: the earlier result was partly wrong</h2>
-<p>Under compile-and-run graders, the "all lines at 1.00" result from the regex era did not hold. Iteration 17 found three causes in the compiler errors:</p>
+<h3>1.2 Ablation design</h3>
 <ul>
-  <li>Test noise: models invented types such as <code>PostSummary</code>. The prompts were fixed. A first fix that told the model to define its own types made every model redefine <code>BlogContext</code>, so every cell scored 0.00. That run was discarded.</li>
-  <li><strong>The step 3 fix was wrong.</strong> Tuple projections like <code>select (post.Title, post.Views)</code> raise <code>CS8143</code> inside an expression tree. They are valid only after materialisation. Widening the <code>values-only</code> regex hid a real failure instead of fixing a grader false negative. Section 3 and its note are superseded.</li>
-  <li>A rule interaction no regex could see: query syntax, meaningful names and a separate statement together led models to write <code>from post in posts</code> then <code>var post = await ...</code>, which fails with <code>CS1931</code>. The edit guard failed on all five models, 0.00 to 0.80.</li>
+  <li><strong>With:</strong> the full skill is in the model's system prompt. <strong>Without:</strong> the same skill minus the one line under test.</li>
+  <li><strong>Targeted cases</strong> each name the line they test and are graded only on that line's checks, so a failure on an unrelated check cannot dilute or inflate the delta.</li>
+  <li><strong>Guard cases</strong> run with the full skill only and monitor every check, including checks that no line owns. They detect regressions and never contribute to a delta.</li>
+  <li>Each (rule, model) cell is a count of passing trials out of 5, 10 or 30. The count is stated in every table.</li>
+  <li>All models run through <code>devin-cli</code>. The <code>ef-linq</code> runs execute from an empty temporary directory so the model cannot read the repository's own copy of the skill. Token counts are estimates (characters / 4).</li>
 </ul>
-<p>The fix was a new line, <code>distinct-result-name</code>: <em>"Give the awaited result a different name from the query's range variable."</em> Adding a concrete example to it did not help, so it was reverted to the shorter text.</p>
 
-<h3>distinct-result-name, 30 pooled trials per model</h3>
+<h3>1.3 Models</h3>
+<table>
+  <tr><th>Skill</th><th>Models under test</th><th>Judge</th></tr>
+  <tr><td><code>ef-linq</code></td><td>haiku-5.5, sonnet-5.5, gpt-6-luna, swe-1.7, swe-2</td><td>sonnet-5.5 (identifier names only)</td></tr>
+  <tr><td><code>unit-testing</code></td><td>haiku-5.5, sonnet-5.5, gpt-6-luna, swe-2, swe-2-flash</td><td>none used (terra configured, never called)</td></tr>
+  <tr><td><code>idempotent-writes</code>, <code>api-design</code></td><td>haiku-5.5, sonnet-5.5, gpt-6-luna, swe-2, swe-2-flash</td><td>none used</td></tr>
+</table>
+
+<h3>1.4 Graders</h3>
+<p>A trial passes only if every graded check passes. Graders are ordered from objective to subjective.</p>
+<table>
+  <tr><th>Skill</th><th>Oracles</th></tr>
+  <tr><td><code>ef-linq</code></td><td>Roslyn compile against the fixtures. Run each public method on seeded SQLite. Assertions on the SQL that an EF command interceptor recorded (a <code>WHERE</code> reached the database, which columns were selected, number of commands). Syntax facts from the semantic model (operators bound to <code>Queryable</code>, whether an awaited query is a local, declared identifiers). Fenced-code regexes for remaining form checks. A calibrated LLM judge labels identifiers for <code>meaningful-names</code> only.</td></tr>
+  <tr><td><code>unit-testing</code></td><td>Compile the generated xUnit tests against the real <code>BlogContext</code> plus a subject class, run them in-process, then re-run them against source mutants of the subject. A suite passes only if it passes the original and kills every mutant. Roslyn facts for structure: test names, helper names, where connections are opened.</td></tr>
+  <tr><td><code>idempotent-writes</code>, <code>api-design</code></td><td>Compile the generated ASP.NET Core API and host it in a TestServer on SQLite. Run a domain-neutral protocol as scenario groups (create, read, replace, delete, server-owned fields, canonical hashing, races, lost responses), each on a fresh host. Races are made deterministic by an interleaver that gates EF commands. Static checks over the EF model, the SQLite schema and the source. 14 lint rules and 2 spec-versus-behaviour checks over the generated OpenAPI document and the recorded traces. Three domains with different shapes (blog, support, logistics) guard against blog-specific graders.</td></tr>
+</table>
+<p><strong>LLM judge.</strong> The judge sees only bare identifier strings extracted by Roslyn, never the model's code. Each unique identifier is labelled once under a fixed rubric that mirrors the rule wording, and the verdict is cached by rubric hash and judge. Unlabelled identifiers fail closed. The judge was accepted only after four judge models matched 59 of 59 hand-labelled identifiers.</p>
+
+<h3>1.5 Validating the graders</h3>
+<p>Every case has a correct reference solution and deliberately wrong ones. A unit test fails if a grader rejects the correct solution, or accepts a wrong one, or rejects it for a different reason than the one named. For the API oracles the wrong solutions are 98 mutants of the reference implementations, each with a recorded failing set, and after a flake was fixed, 20-run soak checks of the race and lost-response groups showed no variation in outcomes. Grader defects were found this way and by reading the transcripts of failing trials, and were fixed before results were recorded (Section 3.2).</p>
+
+<h3>1.6 Decision rules</h3>
+<table>
+  <tr><th>Question</th><th>Rule</th></tr>
+  <tr><td>Is a rule load bearing on a model?</td><td>Delta (with minus without pass rate) &ge; 0.3. A cell is <em>significant</em> when additionally a one-sided Fisher exact test gives p &lt; 0.05. Significant cells are marked &#9733;.</td></tr>
+  <tr><td>When may a rule be added?</td><td>Only after a no-skill baseline shows significant failure on at least one model: a one-sided binomial test against a 0.05 noise ceiling at alpha 0.05, which needs 4 failures of 21 trials, 3 of 14, 3 of 12 or 2 of 7.</td></tr>
+  <tr><td>When is a rule kept?</td><td>When its ablation is significant (p &lt; 0.05, delta &ge; 0.3).</td></tr>
+  <tr><td>Checks that models already pass</td><td>Regression monitors, not rules. They are measured in the guards.</td></tr>
+  <tr><td>Description (discovery)</td><td>A trigger eval shows a model a list of skills with distractors and a request, and scores whether the right skill is chosen. Tune and held-out splits are fixed before any run. The held-out split is run once per description.</td></tr>
+</table>
+<p class="note">The <code>ef-linq</code> skill was developed before the Fisher criterion and the binomial admission rule were adopted. Its per-cell counts are reanalysed here under the current criteria.</p>
+
+<h2>2. Results</h2>
+
+<h3>2.1 Summary</h3>
+<table>
+  <tr><th>Skill</th><th>Rules</th><th>With/without ablation</th><th>Delta &ge; 0.3</th><th>Significant (&#9733;)</th><th>Pass rate with skill</th></tr>
+  <tr><td><code>ef-linq</code></td><td>8</td><td>5 models, 5 to 30 trials per cell</td><td>30 of 40 cells</td><td>26 of 40 cells</td><td>38 of 40 cells at 1.00; guard 5 of 5 on all models</td></tr>
+  <tr><td><code>unit-testing</code></td><td>4</td><td>5 models, 10 trials per cell</td><td>11 of 20 cells</td><td>11 of 20 cells</td><td>16 of 20 cells at 1.00; 3 at 0.90; swe-2-flash <code>seed-parents</code> 0.70</td></tr>
+  <tr><td><code>idempotent-writes</code></td><td>8</td><td>not run</td><td colspan="3">No-skill baseline only (Section 2.5). Three rules are provisional.</td></tr>
+  <tr><td><code>api-design</code></td><td>6</td><td>not run</td><td colspan="3">No-skill baseline only (Section 2.5).</td></tr>
+</table>
+
+<h3>2.2 ef-linq</h3>
+<p>Final skill (hash <code>4d208742187e</code>), five models. Bars show the pass rate without the rule (red) and with the full skill (green). &#9733; marks a significant cell. Cell counts are in the table below.</p>
 <div class="legend">
-  <span><span class="sw" style="background:var(--without)"></span>without the line</span>
-  <span><span class="sw" style="background:var(--with)"></span>with the line</span>
+  <span><span class="sw" style="background:var(--without)"></span>without the rule</span>
+  <span><span class="sw" style="background:var(--with)"></span>with the full skill</span>
+  <span>&#9733; delta &ge; 0.3 and Fisher p &lt; 0.05</span>
 </div>
-<svg viewBox="0 0 640 270" role="img" aria-label="Grouped bar chart of distinct-result-name pass rate per model">
-  <line class="grid" x1="60" y1="30" x2="620" y2="30"/>
-  <line class="grid" x1="60" y1="120" x2="620" y2="120"/>
-  <line class="axis" x1="60" y1="210" x2="620" y2="210"/>
-  <line class="axis" x1="60" y1="30" x2="60" y2="210"/>
-  <text x="52" y="34" text-anchor="end">1.0</text>
-  <text x="52" y="124" text-anchor="end">0.5</text>
-  <text x="52" y="214" text-anchor="end">0</text>
+<figure>
+<svg viewBox="0 0 900 722" role="img" aria-label="Pass rate without and with each ef-linq rule, per model"><text x="54" y="22" class="ptitle">translatable</text><text x="54" y="36" class="pn">n = 5 per cell</text><line class="grid" x1="50" y1="42" x2="420" y2="42"/><line class="grid" x1="50" y1="87" x2="420" y2="87"/><line class="axis" x1="50" y1="132" x2="420" y2="132"/><line class="axis" x1="50" y1="42" x2="50" y2="132"/><text x="44" y="46" text-anchor="end">1</text><text x="44" y="91" text-anchor="end">.5</text><text x="44" y="136" text-anchor="end">0</text><rect x="60" y="131" width="26" height="1" fill="var(--without)"/><rect x="88" y="60" width="26" height="72" fill="var(--with)"/><text x="73" y="128" text-anchor="middle" class="v">.00</text><text x="101" y="57" text-anchor="middle" class="v">.80</text><text x="87" y="36" text-anchor="middle" class="star">&#9733;</text><text x="87" y="147" text-anchor="middle" class="m">haiku</text><rect x="136" y="60" width="26" height="72" fill="var(--without)"/><rect x="164" y="42" width="26" height="90" fill="var(--with)"/><text x="149" y="57" text-anchor="middle" class="v">.80</text><text x="177" y="39" text-anchor="middle" class="v">1.00</text><text x="163" y="147" text-anchor="middle" class="m">sonnet</text><rect x="212" y="131" width="26" height="1" fill="var(--without)"/><rect x="240" y="42" width="26" height="90" fill="var(--with)"/><text x="225" y="128" text-anchor="middle" class="v">.00</text><text x="253" y="39" text-anchor="middle" class="v">1.00</text><text x="239" y="36" text-anchor="middle" class="star">&#9733;</text><text x="239" y="147" text-anchor="middle" class="m">luna</text><rect x="288" y="131" width="26" height="1" fill="var(--without)"/><rect x="316" y="42" width="26" height="90" fill="var(--with)"/><text x="301" y="128" text-anchor="middle" class="v">.00</text><text x="329" y="39" text-anchor="middle" class="v">1.00</text><text x="315" y="36" text-anchor="middle" class="star">&#9733;</text><text x="315" y="147" text-anchor="middle" class="m">swe-1.7</text><rect x="364" y="131" width="26" height="1" fill="var(--without)"/><rect x="392" y="42" width="26" height="90" fill="var(--with)"/><text x="377" y="128" text-anchor="middle" class="v">.00</text><text x="405" y="39" text-anchor="middle" class="v">1.00</text><text x="391" y="36" text-anchor="middle" class="star">&#9733;</text><text x="391" y="147" text-anchor="middle" class="m">swe-2</text><text x="494" y="22" class="ptitle">async</text><text x="494" y="36" class="pn">n = 5 per cell</text><line class="grid" x1="490" y1="42" x2="860" y2="42"/><line class="grid" x1="490" y1="87" x2="860" y2="87"/><line class="axis" x1="490" y1="132" x2="860" y2="132"/><line class="axis" x1="490" y1="42" x2="490" y2="132"/><text x="484" y="46" text-anchor="end">1</text><text x="484" y="91" text-anchor="end">.5</text><text x="484" y="136" text-anchor="end">0</text><rect x="500" y="131" width="26" height="1" fill="var(--without)"/><rect x="528" y="42" width="26" height="90" fill="var(--with)"/><text x="513" y="128" text-anchor="middle" class="v">.00</text><text x="541" y="39" text-anchor="middle" class="v">1.00</text><text x="527" y="36" text-anchor="middle" class="star">&#9733;</text><text x="527" y="147" text-anchor="middle" class="m">haiku</text><rect x="576" y="131" width="26" height="1" fill="var(--without)"/><rect x="604" y="42" width="26" height="90" fill="var(--with)"/><text x="589" y="128" text-anchor="middle" class="v">.00</text><text x="617" y="39" text-anchor="middle" class="v">1.00</text><text x="603" y="36" text-anchor="middle" class="star">&#9733;</text><text x="603" y="147" text-anchor="middle" class="m">sonnet</text><rect x="652" y="131" width="26" height="1" fill="var(--without)"/><rect x="680" y="42" width="26" height="90" fill="var(--with)"/><text x="665" y="128" text-anchor="middle" class="v">.00</text><text x="693" y="39" text-anchor="middle" class="v">1.00</text><text x="679" y="36" text-anchor="middle" class="star">&#9733;</text><text x="679" y="147" text-anchor="middle" class="m">luna</text><rect x="728" y="131" width="26" height="1" fill="var(--without)"/><rect x="756" y="42" width="26" height="90" fill="var(--with)"/><text x="741" y="128" text-anchor="middle" class="v">.00</text><text x="769" y="39" text-anchor="middle" class="v">1.00</text><text x="755" y="36" text-anchor="middle" class="star">&#9733;</text><text x="755" y="147" text-anchor="middle" class="m">swe-1.7</text><rect x="804" y="131" width="26" height="1" fill="var(--without)"/><rect x="832" y="42" width="26" height="90" fill="var(--with)"/><text x="817" y="128" text-anchor="middle" class="v">.00</text><text x="845" y="39" text-anchor="middle" class="v">1.00</text><text x="831" y="36" text-anchor="middle" class="star">&#9733;</text><text x="831" y="147" text-anchor="middle" class="m">swe-2</text><text x="54" y="200" class="ptitle">split-query</text><text x="54" y="214" class="pn">n = 5 per cell</text><line class="grid" x1="50" y1="220" x2="420" y2="220"/><line class="grid" x1="50" y1="265" x2="420" y2="265"/><line class="axis" x1="50" y1="310" x2="420" y2="310"/><line class="axis" x1="50" y1="220" x2="50" y2="310"/><text x="44" y="224" text-anchor="end">1</text><text x="44" y="269" text-anchor="end">.5</text><text x="44" y="314" text-anchor="end">0</text><rect x="60" y="292" width="26" height="18" fill="var(--without)"/><rect x="88" y="220" width="26" height="90" fill="var(--with)"/><text x="73" y="289" text-anchor="middle" class="v">.20</text><text x="101" y="217" text-anchor="middle" class="v">1.00</text><text x="87" y="214" text-anchor="middle" class="star">&#9733;</text><text x="87" y="325" text-anchor="middle" class="m">haiku</text><rect x="136" y="309" width="26" height="1" fill="var(--without)"/><rect x="164" y="220" width="26" height="90" fill="var(--with)"/><text x="149" y="306" text-anchor="middle" class="v">.00</text><text x="177" y="217" text-anchor="middle" class="v">1.00</text><text x="163" y="214" text-anchor="middle" class="star">&#9733;</text><text x="163" y="325" text-anchor="middle" class="m">sonnet</text><rect x="212" y="274" width="26" height="36" fill="var(--without)"/><rect x="240" y="220" width="26" height="90" fill="var(--with)"/><text x="225" y="271" text-anchor="middle" class="v">.40</text><text x="253" y="217" text-anchor="middle" class="v">1.00</text><text x="239" y="325" text-anchor="middle" class="m">luna</text><rect x="288" y="309" width="26" height="1" fill="var(--without)"/><rect x="316" y="220" width="26" height="90" fill="var(--with)"/><text x="301" y="306" text-anchor="middle" class="v">.00</text><text x="329" y="217" text-anchor="middle" class="v">1.00</text><text x="315" y="214" text-anchor="middle" class="star">&#9733;</text><text x="315" y="325" text-anchor="middle" class="m">swe-1.7</text><rect x="364" y="309" width="26" height="1" fill="var(--without)"/><rect x="392" y="220" width="26" height="90" fill="var(--with)"/><text x="377" y="306" text-anchor="middle" class="v">.00</text><text x="405" y="217" text-anchor="middle" class="v">1.00</text><text x="391" y="214" text-anchor="middle" class="star">&#9733;</text><text x="391" y="325" text-anchor="middle" class="m">swe-2</text><text x="494" y="200" class="ptitle">separate-spec</text><text x="494" y="214" class="pn">n = 10 per cell</text><line class="grid" x1="490" y1="220" x2="860" y2="220"/><line class="grid" x1="490" y1="265" x2="860" y2="265"/><line class="axis" x1="490" y1="310" x2="860" y2="310"/><line class="axis" x1="490" y1="220" x2="490" y2="310"/><text x="484" y="224" text-anchor="end">1</text><text x="484" y="269" text-anchor="end">.5</text><text x="484" y="314" text-anchor="end">0</text><rect x="500" y="292" width="26" height="18" fill="var(--without)"/><rect x="528" y="220" width="26" height="90" fill="var(--with)"/><text x="513" y="289" text-anchor="middle" class="v">.20</text><text x="541" y="217" text-anchor="middle" class="v">1.00</text><text x="527" y="214" text-anchor="middle" class="star">&#9733;</text><text x="527" y="325" text-anchor="middle" class="m">haiku</text><rect x="576" y="220" width="26" height="90" fill="var(--without)"/><rect x="604" y="220" width="26" height="90" fill="var(--with)"/><text x="589" y="217" text-anchor="middle" class="v">1.00</text><text x="617" y="217" text-anchor="middle" class="v">1.00</text><text x="603" y="325" text-anchor="middle" class="m">sonnet</text><rect x="652" y="247" width="26" height="62.99999999999999" fill="var(--without)"/><rect x="680" y="220" width="26" height="90" fill="var(--with)"/><text x="665" y="244" text-anchor="middle" class="v">.70</text><text x="693" y="217" text-anchor="middle" class="v">1.00</text><text x="679" y="325" text-anchor="middle" class="m">luna</text><rect x="728" y="238" width="26" height="72" fill="var(--without)"/><rect x="756" y="220" width="26" height="90" fill="var(--with)"/><text x="741" y="235" text-anchor="middle" class="v">.80</text><text x="769" y="217" text-anchor="middle" class="v">1.00</text><text x="755" y="325" text-anchor="middle" class="m">swe-1.7</text><rect x="804" y="256" width="26" height="54" fill="var(--without)"/><rect x="832" y="220" width="26" height="90" fill="var(--with)"/><text x="817" y="253" text-anchor="middle" class="v">.60</text><text x="845" y="217" text-anchor="middle" class="v">1.00</text><text x="831" y="214" text-anchor="middle" class="star">&#9733;</text><text x="831" y="325" text-anchor="middle" class="m">swe-2</text><text x="54" y="378" class="ptitle">distinct-result-name</text><text x="54" y="392" class="pn">n = 30 per cell</text><line class="grid" x1="50" y1="398" x2="420" y2="398"/><line class="grid" x1="50" y1="443" x2="420" y2="443"/><line class="axis" x1="50" y1="488" x2="420" y2="488"/><line class="axis" x1="50" y1="398" x2="50" y2="488"/><text x="44" y="402" text-anchor="end">1</text><text x="44" y="447" text-anchor="end">.5</text><text x="44" y="492" text-anchor="end">0</text><rect x="60" y="422" width="26" height="66" fill="var(--without)"/><rect x="88" y="398" width="26" height="90" fill="var(--with)"/><text x="73" y="419" text-anchor="middle" class="v">.73</text><text x="101" y="395" text-anchor="middle" class="v">1.00</text><text x="87" y="503" text-anchor="middle" class="m">haiku</text><rect x="136" y="398" width="26" height="90" fill="var(--without)"/><rect x="164" y="398" width="26" height="90" fill="var(--with)"/><text x="149" y="395" text-anchor="middle" class="v">1.00</text><text x="177" y="395" text-anchor="middle" class="v">1.00</text><text x="163" y="503" text-anchor="middle" class="m">sonnet</text><rect x="212" y="431" width="26" height="57" fill="var(--without)"/><rect x="240" y="419" width="26" height="69" fill="var(--with)"/><text x="225" y="428" text-anchor="middle" class="v">.63</text><text x="253" y="416" text-anchor="middle" class="v">.77</text><text x="239" y="503" text-anchor="middle" class="m">luna</text><rect x="288" y="431" width="26" height="57" fill="var(--without)"/><rect x="316" y="398" width="26" height="90" fill="var(--with)"/><text x="301" y="428" text-anchor="middle" class="v">.63</text><text x="329" y="395" text-anchor="middle" class="v">1.00</text><text x="315" y="392" text-anchor="middle" class="star">&#9733;</text><text x="315" y="503" text-anchor="middle" class="m">swe-1.7</text><rect x="364" y="413" width="26" height="75" fill="var(--without)"/><rect x="392" y="398" width="26" height="90" fill="var(--with)"/><text x="377" y="410" text-anchor="middle" class="v">.83</text><text x="405" y="395" text-anchor="middle" class="v">1.00</text><text x="391" y="503" text-anchor="middle" class="m">swe-2</text><text x="494" y="378" class="ptitle">keyword-syntax</text><text x="494" y="392" class="pn">n = 5 per cell</text><line class="grid" x1="490" y1="398" x2="860" y2="398"/><line class="grid" x1="490" y1="443" x2="860" y2="443"/><line class="axis" x1="490" y1="488" x2="860" y2="488"/><line class="axis" x1="490" y1="398" x2="490" y2="488"/><text x="484" y="402" text-anchor="end">1</text><text x="484" y="447" text-anchor="end">.5</text><text x="484" y="492" text-anchor="end">0</text><rect x="500" y="487" width="26" height="1" fill="var(--without)"/><rect x="528" y="398" width="26" height="90" fill="var(--with)"/><text x="513" y="484" text-anchor="middle" class="v">.00</text><text x="541" y="395" text-anchor="middle" class="v">1.00</text><text x="527" y="392" text-anchor="middle" class="star">&#9733;</text><text x="527" y="503" text-anchor="middle" class="m">haiku</text><rect x="576" y="487" width="26" height="1" fill="var(--without)"/><rect x="604" y="398" width="26" height="90" fill="var(--with)"/><text x="589" y="484" text-anchor="middle" class="v">.00</text><text x="617" y="395" text-anchor="middle" class="v">1.00</text><text x="603" y="392" text-anchor="middle" class="star">&#9733;</text><text x="603" y="503" text-anchor="middle" class="m">sonnet</text><rect x="652" y="487" width="26" height="1" fill="var(--without)"/><rect x="680" y="398" width="26" height="90" fill="var(--with)"/><text x="665" y="484" text-anchor="middle" class="v">.00</text><text x="693" y="395" text-anchor="middle" class="v">1.00</text><text x="679" y="392" text-anchor="middle" class="star">&#9733;</text><text x="679" y="503" text-anchor="middle" class="m">luna</text><rect x="728" y="470" width="26" height="18" fill="var(--without)"/><rect x="756" y="398" width="26" height="90" fill="var(--with)"/><text x="741" y="467" text-anchor="middle" class="v">.20</text><text x="769" y="395" text-anchor="middle" class="v">1.00</text><text x="755" y="392" text-anchor="middle" class="star">&#9733;</text><text x="755" y="503" text-anchor="middle" class="m">swe-1.7</text><rect x="804" y="487" width="26" height="1" fill="var(--without)"/><rect x="832" y="398" width="26" height="90" fill="var(--with)"/><text x="817" y="484" text-anchor="middle" class="v">.00</text><text x="845" y="395" text-anchor="middle" class="v">1.00</text><text x="831" y="392" text-anchor="middle" class="star">&#9733;</text><text x="831" y="503" text-anchor="middle" class="m">swe-2</text><text x="54" y="556" class="ptitle">meaningful-names</text><text x="54" y="570" class="pn">n = 10 per cell</text><line class="grid" x1="50" y1="576" x2="420" y2="576"/><line class="grid" x1="50" y1="621" x2="420" y2="621"/><line class="axis" x1="50" y1="666" x2="420" y2="666"/><line class="axis" x1="50" y1="576" x2="50" y2="666"/><text x="44" y="580" text-anchor="end">1</text><text x="44" y="625" text-anchor="end">.5</text><text x="44" y="670" text-anchor="end">0</text><rect x="60" y="665" width="26" height="1" fill="var(--without)"/><rect x="88" y="576" width="26" height="90" fill="var(--with)"/><text x="73" y="662" text-anchor="middle" class="v">.00</text><text x="101" y="573" text-anchor="middle" class="v">1.00</text><text x="87" y="570" text-anchor="middle" class="star">&#9733;</text><text x="87" y="681" text-anchor="middle" class="m">haiku</text><rect x="136" y="665" width="26" height="1" fill="var(--without)"/><rect x="164" y="576" width="26" height="90" fill="var(--with)"/><text x="149" y="662" text-anchor="middle" class="v">.00</text><text x="177" y="573" text-anchor="middle" class="v">1.00</text><text x="163" y="570" text-anchor="middle" class="star">&#9733;</text><text x="163" y="681" text-anchor="middle" class="m">sonnet</text><rect x="212" y="576" width="26" height="90" fill="var(--without)"/><rect x="240" y="576" width="26" height="90" fill="var(--with)"/><text x="225" y="573" text-anchor="middle" class="v">1.00</text><text x="253" y="573" text-anchor="middle" class="v">1.00</text><text x="239" y="681" text-anchor="middle" class="m">luna</text><rect x="288" y="630" width="26" height="36" fill="var(--without)"/><rect x="316" y="576" width="26" height="90" fill="var(--with)"/><text x="301" y="627" text-anchor="middle" class="v">.40</text><text x="329" y="573" text-anchor="middle" class="v">1.00</text><text x="315" y="570" text-anchor="middle" class="star">&#9733;</text><text x="315" y="681" text-anchor="middle" class="m">swe-1.7</text><rect x="364" y="657" width="26" height="9" fill="var(--without)"/><rect x="392" y="576" width="26" height="90" fill="var(--with)"/><text x="377" y="654" text-anchor="middle" class="v">.10</text><text x="405" y="573" text-anchor="middle" class="v">1.00</text><text x="391" y="570" text-anchor="middle" class="star">&#9733;</text><text x="391" y="681" text-anchor="middle" class="m">swe-2</text><text x="494" y="556" class="ptitle">values-only</text><text x="494" y="570" class="pn">n = 5 per cell</text><line class="grid" x1="490" y1="576" x2="860" y2="576"/><line class="grid" x1="490" y1="621" x2="860" y2="621"/><line class="axis" x1="490" y1="666" x2="860" y2="666"/><line class="axis" x1="490" y1="576" x2="490" y2="666"/><text x="484" y="580" text-anchor="end">1</text><text x="484" y="625" text-anchor="end">.5</text><text x="484" y="670" text-anchor="end">0</text><rect x="500" y="630" width="26" height="36" fill="var(--without)"/><rect x="528" y="576" width="26" height="90" fill="var(--with)"/><text x="513" y="627" text-anchor="middle" class="v">.40</text><text x="541" y="573" text-anchor="middle" class="v">1.00</text><text x="527" y="681" text-anchor="middle" class="m">haiku</text><rect x="576" y="665" width="26" height="1" fill="var(--without)"/><rect x="604" y="576" width="26" height="90" fill="var(--with)"/><text x="589" y="662" text-anchor="middle" class="v">.00</text><text x="617" y="573" text-anchor="middle" class="v">1.00</text><text x="603" y="570" text-anchor="middle" class="star">&#9733;</text><text x="603" y="681" text-anchor="middle" class="m">sonnet</text><rect x="652" y="612" width="26" height="54" fill="var(--without)"/><rect x="680" y="576" width="26" height="90" fill="var(--with)"/><text x="665" y="609" text-anchor="middle" class="v">.60</text><text x="693" y="573" text-anchor="middle" class="v">1.00</text><text x="679" y="681" text-anchor="middle" class="m">luna</text><rect x="728" y="576" width="26" height="90" fill="var(--without)"/><rect x="756" y="576" width="26" height="90" fill="var(--with)"/><text x="741" y="573" text-anchor="middle" class="v">1.00</text><text x="769" y="573" text-anchor="middle" class="v">1.00</text><text x="755" y="681" text-anchor="middle" class="m">swe-1.7</text><rect x="804" y="576" width="26" height="90" fill="var(--without)"/><rect x="832" y="576" width="26" height="90" fill="var(--with)"/><text x="817" y="573" text-anchor="middle" class="v">1.00</text><text x="845" y="573" text-anchor="middle" class="v">1.00</text><text x="831" y="681" text-anchor="middle" class="m">swe-2</text></svg>
+<figcaption>Figure 1. ef-linq: pass rate without and with each rule, by model.</figcaption>
+</figure>
+<table><tr><th>Rule</th><th>haiku</th><th>sonnet</th><th>luna</th><th>swe-1.7</th><th>swe-2</th><th>delta &ge; 0.3</th><th>&#9733;</th></tr><tr><td><code>translatable</code></td><td>0/5 &rarr; 4/5 &#9733;</td><td>4/5 &rarr; 5/5</td><td>0/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>4 of 5</td><td>4 of 5</td></tr><tr><td><code>async</code></td><td>0/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>5 of 5</td><td>5 of 5</td></tr><tr><td><code>split-query</code></td><td>1/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>2/5 &rarr; 5/5</td><td>0/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>5 of 5</td><td>4 of 5</td></tr><tr><td><code>separate-spec</code></td><td>2/10 &rarr; 10/10 &#9733;</td><td>10/10 &rarr; 10/10</td><td>7/10 &rarr; 10/10</td><td>8/10 &rarr; 10/10</td><td>6/10 &rarr; 10/10 &#9733;</td><td>3 of 5</td><td>2 of 5</td></tr><tr><td><code>distinct-result-name</code></td><td>22/30 &rarr; 30/30</td><td>30/30 &rarr; 30/30</td><td>19/30 &rarr; 23/30</td><td>19/30 &rarr; 30/30 &#9733;</td><td>25/30 &rarr; 30/30</td><td>1 of 5</td><td>1 of 5</td></tr><tr><td><code>keyword-syntax</code></td><td>0/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>1/5 &rarr; 5/5 &#9733;</td><td>0/5 &rarr; 5/5 &#9733;</td><td>5 of 5</td><td>5 of 5</td></tr><tr><td><code>meaningful-names</code></td><td>0/10 &rarr; 10/10 &#9733;</td><td>0/10 &rarr; 10/10 &#9733;</td><td>10/10 &rarr; 10/10</td><td>4/10 &rarr; 10/10 &#9733;</td><td>1/10 &rarr; 10/10 &#9733;</td><td>4 of 5</td><td>4 of 5</td></tr><tr><td><code>values-only</code></td><td>2/5 &rarr; 5/5</td><td>0/5 &rarr; 5/5 &#9733;</td><td>3/5 &rarr; 5/5</td><td>5/5 &rarr; 5/5</td><td>5/5 &rarr; 5/5</td><td>3 of 5</td><td>1 of 5</td></tr></table>
+<p>Passing trials without &rarr; with. Guard <code>load-entity-for-edit</code>: 5 of 5 on every model.</p>
+<ul>
+  <li><code>async</code> and <code>keyword-syntax</code> are significant on all five models. <code>split-query</code> is significant on four (luna, 2 of 5 &rarr; 5 of 5, p = 0.083).</li>
+  <li><code>values-only</code> is significant on sonnet only at 5 trials. The two swe models already pass without it, haiku (p = 0.083) and luna (p = 0.22) are not significant at this sample size.</li>
+  <li><code>distinct-result-name</code> was measured with 30 pooled trials per model. Pooled over all five models the pass rate is 115 of 150 without and 143 of 150 with (Fisher p = 1.7e-6). Per model it is significant with delta &ge; 0.3 only on swe-1.7. It is significant at p &lt; 0.05 on haiku (p = 0.002) and swe-2 (p = 0.03) with deltas of 0.27 and 0.17, and not on sonnet or luna. It is the weakest rule and was kept because it prevents a compile error (<code>CS1931</code>) in roughly a quarter of single-entity lookups.</li>
+  <li>With the skill, the two cells below 1.00 are haiku <code>translatable</code> (4 of 5) and luna <code>distinct-result-name</code> (23 of 30).</li>
+  <li>Under the delta-only criterion that the original report used, 30 of 40 cells are load bearing. The four cells that lose significance at 5 to 10 trials are luna <code>split-query</code>, luna <code>separate-spec</code>, haiku <code>values-only</code> and luna <code>values-only</code>.</li>
+</ul>
 
-  <rect x="80" y="79" width="40" height="131" fill="var(--without)"/>
-  <rect x="124" y="30" width="40" height="180" fill="var(--with)"/>
-  <text x="100" y="73" text-anchor="middle">0.73</text><text x="144" y="24" text-anchor="middle">1.00</text>
-  <text x="122" y="228" text-anchor="middle">haiku-5.5</text>
-  <text x="122" y="244" text-anchor="middle" fill="#667">p = 0.002</text>
+<h3>2.3 unit-testing</h3>
+<p>Frozen skill (hash <code>da0be2a4d0a1</code>), 5 trials on each of 2 targeted cases per rule, so 10 trials per cell.</p>
+<figure>
+<svg viewBox="0 0 900 366" role="img" aria-label="Pass rate without and with each unit-testing rule, per model"><text x="54" y="22" class="ptitle">given-when-then</text><text x="54" y="36" class="pn">n = 10 per cell</text><line class="grid" x1="50" y1="42" x2="420" y2="42"/><line class="grid" x1="50" y1="87" x2="420" y2="87"/><line class="axis" x1="50" y1="132" x2="420" y2="132"/><line class="axis" x1="50" y1="42" x2="50" y2="132"/><text x="44" y="46" text-anchor="end">1</text><text x="44" y="91" text-anchor="end">.5</text><text x="44" y="136" text-anchor="end">0</text><rect x="60" y="131" width="26" height="1" fill="var(--without)"/><rect x="88" y="42" width="26" height="90" fill="var(--with)"/><text x="73" y="128" text-anchor="middle" class="v">.00</text><text x="101" y="39" text-anchor="middle" class="v">1.00</text><text x="87" y="36" text-anchor="middle" class="star">&#9733;</text><text x="87" y="147" text-anchor="middle" class="m">haiku</text><rect x="136" y="131" width="26" height="1" fill="var(--without)"/><rect x="164" y="42" width="26" height="90" fill="var(--with)"/><text x="149" y="128" text-anchor="middle" class="v">.00</text><text x="177" y="39" text-anchor="middle" class="v">1.00</text><text x="163" y="36" text-anchor="middle" class="star">&#9733;</text><text x="163" y="147" text-anchor="middle" class="m">sonnet</text><rect x="212" y="131" width="26" height="1" fill="var(--without)"/><rect x="240" y="42" width="26" height="90" fill="var(--with)"/><text x="225" y="128" text-anchor="middle" class="v">.00</text><text x="253" y="39" text-anchor="middle" class="v">1.00</text><text x="239" y="36" text-anchor="middle" class="star">&#9733;</text><text x="239" y="147" text-anchor="middle" class="m">luna</text><rect x="288" y="131" width="26" height="1" fill="var(--without)"/><rect x="316" y="42" width="26" height="90" fill="var(--with)"/><text x="301" y="128" text-anchor="middle" class="v">.00</text><text x="329" y="39" text-anchor="middle" class="v">1.00</text><text x="315" y="36" text-anchor="middle" class="star">&#9733;</text><text x="315" y="147" text-anchor="middle" class="m">swe-2</text><rect x="364" y="131" width="26" height="1" fill="var(--without)"/><rect x="392" y="51" width="26" height="81" fill="var(--with)"/><text x="377" y="128" text-anchor="middle" class="v">.00</text><text x="405" y="48" text-anchor="middle" class="v">.90</text><text x="391" y="36" text-anchor="middle" class="star">&#9733;</text><text x="391" y="147" text-anchor="middle" class="m">flash</text><text x="494" y="22" class="ptitle">gherkin-helpers</text><text x="494" y="36" class="pn">n = 10 per cell</text><line class="grid" x1="490" y1="42" x2="860" y2="42"/><line class="grid" x1="490" y1="87" x2="860" y2="87"/><line class="axis" x1="490" y1="132" x2="860" y2="132"/><line class="axis" x1="490" y1="42" x2="490" y2="132"/><text x="484" y="46" text-anchor="end">1</text><text x="484" y="91" text-anchor="end">.5</text><text x="484" y="136" text-anchor="end">0</text><rect x="500" y="96" width="26" height="36" fill="var(--without)"/><rect x="528" y="42" width="26" height="90" fill="var(--with)"/><text x="513" y="93" text-anchor="middle" class="v">.40</text><text x="541" y="39" text-anchor="middle" class="v">1.00</text><text x="527" y="36" text-anchor="middle" class="star">&#9733;</text><text x="527" y="147" text-anchor="middle" class="m">haiku</text><rect x="576" y="131" width="26" height="1" fill="var(--without)"/><rect x="604" y="42" width="26" height="90" fill="var(--with)"/><text x="589" y="128" text-anchor="middle" class="v">.00</text><text x="617" y="39" text-anchor="middle" class="v">1.00</text><text x="603" y="36" text-anchor="middle" class="star">&#9733;</text><text x="603" y="147" text-anchor="middle" class="m">sonnet</text><rect x="652" y="42" width="26" height="90" fill="var(--without)"/><rect x="680" y="42" width="26" height="90" fill="var(--with)"/><text x="665" y="39" text-anchor="middle" class="v">1.00</text><text x="693" y="39" text-anchor="middle" class="v">1.00</text><text x="679" y="147" text-anchor="middle" class="m">luna</text><rect x="728" y="105" width="26" height="27" fill="var(--without)"/><rect x="756" y="42" width="26" height="90" fill="var(--with)"/><text x="741" y="102" text-anchor="middle" class="v">.30</text><text x="769" y="39" text-anchor="middle" class="v">1.00</text><text x="755" y="36" text-anchor="middle" class="star">&#9733;</text><text x="755" y="147" text-anchor="middle" class="m">swe-2</text><rect x="804" y="114" width="26" height="18" fill="var(--without)"/><rect x="832" y="51" width="26" height="81" fill="var(--with)"/><text x="817" y="111" text-anchor="middle" class="v">.20</text><text x="845" y="48" text-anchor="middle" class="v">.90</text><text x="831" y="36" text-anchor="middle" class="star">&#9733;</text><text x="831" y="147" text-anchor="middle" class="m">flash</text><text x="54" y="200" class="ptitle">setup-lifetime</text><text x="54" y="214" class="pn">n = 10 per cell</text><line class="grid" x1="50" y1="220" x2="420" y2="220"/><line class="grid" x1="50" y1="265" x2="420" y2="265"/><line class="axis" x1="50" y1="310" x2="420" y2="310"/><line class="axis" x1="50" y1="220" x2="50" y2="310"/><text x="44" y="224" text-anchor="end">1</text><text x="44" y="269" text-anchor="end">.5</text><text x="44" y="314" text-anchor="end">0</text><rect x="60" y="220" width="26" height="90" fill="var(--without)"/><rect x="88" y="220" width="26" height="90" fill="var(--with)"/><text x="73" y="217" text-anchor="middle" class="v">1.00</text><text x="101" y="217" text-anchor="middle" class="v">1.00</text><text x="87" y="325" text-anchor="middle" class="m">haiku</text><rect x="136" y="220" width="26" height="90" fill="var(--without)"/><rect x="164" y="220" width="26" height="90" fill="var(--with)"/><text x="149" y="217" text-anchor="middle" class="v">1.00</text><text x="177" y="217" text-anchor="middle" class="v">1.00</text><text x="163" y="325" text-anchor="middle" class="m">sonnet</text><rect x="212" y="309" width="26" height="1" fill="var(--without)"/><rect x="240" y="220" width="26" height="90" fill="var(--with)"/><text x="225" y="306" text-anchor="middle" class="v">.00</text><text x="253" y="217" text-anchor="middle" class="v">1.00</text><text x="239" y="214" text-anchor="middle" class="star">&#9733;</text><text x="239" y="325" text-anchor="middle" class="m">luna</text><rect x="288" y="238" width="26" height="72" fill="var(--without)"/><rect x="316" y="220" width="26" height="90" fill="var(--with)"/><text x="301" y="235" text-anchor="middle" class="v">.80</text><text x="329" y="217" text-anchor="middle" class="v">1.00</text><text x="315" y="325" text-anchor="middle" class="m">swe-2</text><rect x="364" y="220" width="26" height="90" fill="var(--without)"/><rect x="392" y="229" width="26" height="81" fill="var(--with)"/><text x="377" y="217" text-anchor="middle" class="v">1.00</text><text x="405" y="226" text-anchor="middle" class="v">.90</text><text x="391" y="325" text-anchor="middle" class="m">flash</text><text x="494" y="200" class="ptitle">seed-parents</text><text x="494" y="214" class="pn">n = 10 per cell</text><line class="grid" x1="490" y1="220" x2="860" y2="220"/><line class="grid" x1="490" y1="265" x2="860" y2="265"/><line class="axis" x1="490" y1="310" x2="860" y2="310"/><line class="axis" x1="490" y1="220" x2="490" y2="310"/><text x="484" y="224" text-anchor="end">1</text><text x="484" y="269" text-anchor="end">.5</text><text x="484" y="314" text-anchor="end">0</text><rect x="500" y="220" width="26" height="90" fill="var(--without)"/><rect x="528" y="220" width="26" height="90" fill="var(--with)"/><text x="513" y="217" text-anchor="middle" class="v">1.00</text><text x="541" y="217" text-anchor="middle" class="v">1.00</text><text x="527" y="325" text-anchor="middle" class="m">haiku</text><rect x="576" y="220" width="26" height="90" fill="var(--without)"/><rect x="604" y="220" width="26" height="90" fill="var(--with)"/><text x="589" y="217" text-anchor="middle" class="v">1.00</text><text x="617" y="217" text-anchor="middle" class="v">1.00</text><text x="603" y="325" text-anchor="middle" class="m">sonnet</text><rect x="652" y="265" width="26" height="45" fill="var(--without)"/><rect x="680" y="220" width="26" height="90" fill="var(--with)"/><text x="665" y="262" text-anchor="middle" class="v">.50</text><text x="693" y="217" text-anchor="middle" class="v">1.00</text><text x="679" y="214" text-anchor="middle" class="star">&#9733;</text><text x="679" y="325" text-anchor="middle" class="m">luna</text><rect x="728" y="238" width="26" height="72" fill="var(--without)"/><rect x="756" y="220" width="26" height="90" fill="var(--with)"/><text x="741" y="235" text-anchor="middle" class="v">.80</text><text x="769" y="217" text-anchor="middle" class="v">1.00</text><text x="755" y="325" text-anchor="middle" class="m">swe-2</text><rect x="804" y="256" width="26" height="54" fill="var(--without)"/><rect x="832" y="247" width="26" height="62.99999999999999" fill="var(--with)"/><text x="817" y="253" text-anchor="middle" class="v">.60</text><text x="845" y="244" text-anchor="middle" class="v">.70</text><text x="831" y="325" text-anchor="middle" class="m">flash</text></svg>
+<figcaption>Figure 2. unit-testing: pass rate without and with each rule, by model.</figcaption>
+</figure>
+<table><tr><th>Rule</th><th>haiku</th><th>sonnet</th><th>luna</th><th>swe-2</th><th>flash</th><th>delta &ge; 0.3</th><th>&#9733;</th></tr><tr><td><code>given-when-then</code></td><td>0/10 &rarr; 10/10 &#9733;</td><td>0/10 &rarr; 10/10 &#9733;</td><td>0/10 &rarr; 10/10 &#9733;</td><td>0/10 &rarr; 10/10 &#9733;</td><td>0/10 &rarr; 9/10 &#9733;</td><td>5 of 5</td><td>5 of 5</td></tr><tr><td><code>gherkin-helpers</code></td><td>4/10 &rarr; 10/10 &#9733;</td><td>0/10 &rarr; 10/10 &#9733;</td><td>10/10 &rarr; 10/10</td><td>3/10 &rarr; 10/10 &#9733;</td><td>2/10 &rarr; 9/10 &#9733;</td><td>4 of 5</td><td>4 of 5</td></tr><tr><td><code>setup-lifetime</code></td><td>10/10 &rarr; 10/10</td><td>10/10 &rarr; 10/10</td><td>0/10 &rarr; 10/10 &#9733;</td><td>8/10 &rarr; 10/10</td><td>10/10 &rarr; 9/10</td><td>1 of 5</td><td>1 of 5</td></tr><tr><td><code>seed-parents</code></td><td>10/10 &rarr; 10/10</td><td>10/10 &rarr; 10/10</td><td>5/10 &rarr; 10/10 &#9733;</td><td>8/10 &rarr; 10/10</td><td>6/10 &rarr; 7/10</td><td>1 of 5</td><td>1 of 5</td></tr></table>
+<ul>
+  <li><code>given-when-then</code> is significant on all five models and <code>gherkin-helpers</code> on four (not luna, which already passes).</li>
+  <li><code>setup-lifetime</code> and <code>seed-parents</code> are significant on gpt-6-luna only. Both rules were added because of luna's baseline failures. Luna <code>seed-parents</code> (p = 0.016) does not survive a Bonferroni correction over 20 comparisons (alpha 0.0025), so it was replicated: 20 trials per case, luna only, 16 of 40 without and 38 of 40 with (p &lt; 0.0001). The replication was prompted by the first result, so it is confirmatory in intent but not blind.</li>
+  <li>8 of the 11 significant cells survive Bonferroni at alpha 0.0025: <code>given-when-then</code> on all five models, <code>gherkin-helpers</code> on sonnet and swe-2, and luna <code>setup-lifetime</code>.</li>
+  <li>Guards (full rule set plus mutants, 15 trials per model): no mutant survived in any trial. The only signal is swe-2-flash failing to compile in 4 of 15 trials with its own C# errors (tuple conversions, target-typed <code>new()</code> on tuple arrays). No rule was added for it.</li>
+</ul>
 
-  <rect x="190" y="30" width="40" height="180" fill="var(--without)"/>
-  <rect x="234" y="30" width="40" height="180" fill="var(--with)"/>
-  <text x="210" y="24" text-anchor="middle">1.00</text><text x="254" y="24" text-anchor="middle">1.00</text>
-  <text x="232" y="228" text-anchor="middle">sonnet-5.5</text>
-  <text x="232" y="244" text-anchor="middle" fill="#667">p = 1.0</text>
-
-  <rect x="300" y="97" width="40" height="113" fill="var(--without)"/>
-  <rect x="344" y="71" width="40" height="139" fill="var(--with)"/>
-  <text x="320" y="91" text-anchor="middle">0.63</text><text x="364" y="65" text-anchor="middle">0.77</text>
-  <text x="342" y="228" text-anchor="middle">gpt-6-luna</text>
-  <text x="342" y="244" text-anchor="middle" fill="#667">p = 0.20</text>
-
-  <rect x="410" y="97" width="40" height="113" fill="var(--without)"/>
-  <rect x="454" y="30" width="40" height="180" fill="var(--with)"/>
-  <text x="430" y="91" text-anchor="middle">0.63</text><text x="474" y="24" text-anchor="middle">1.00</text>
-  <text x="452" y="228" text-anchor="middle">swe-1.7</text>
-  <text x="452" y="244" text-anchor="middle" fill="#667">p = 0.0002</text>
-
-  <rect x="520" y="61" width="40" height="149" fill="var(--without)"/>
-  <rect x="564" y="30" width="40" height="180" fill="var(--with)"/>
-  <text x="540" y="55" text-anchor="middle">0.83</text><text x="584" y="24" text-anchor="middle">1.00</text>
-  <text x="562" y="228" text-anchor="middle">swe-2</text>
-  <text x="562" y="244" text-anchor="middle" fill="#667">p = 0.03</text>
-</svg>
-<p class="note">Pooled over all five models: 115/150 (0.77) without versus 143/150 (0.95) with, one-sided Fisher p = 1.7e-6. It misses the per-model 0.3 bar everywhere except swe-1.7, so it is a judgement call. It stays because it prevents a compile error in roughly a quarter of single-entity lookups.</p>
-
-<h2>8. Final result: five models, eight lines</h2>
-<p>Iteration 22, skill hash <code>4d208742187e</code>, graded by the executable oracles. Cells are pass rate without the line, then with the full skill. 5 trials unless noted. Load bearing means a delta of at least 0.3.</p>
+<h3>2.4 Descriptions (discovery)</h3>
+<p>The description is the only skill text visible before the skill is loaded. Both skills were tested with a trigger eval against near-miss neighbours.</p>
 <table>
-  <tr><th>Line</th><th>haiku-5.5</th><th>sonnet-5.5</th><th>gpt-6-luna</th><th>swe-1.7</th><th>swe-2</th><th>Load bearing</th></tr>
-  <tr><td><code>translatable</code></td><td>0.00 &rarr; 0.80</td><td>0.80 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>4 of 5</td></tr>
-  <tr><td><code>async</code></td><td>0.00 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>5 of 5</td></tr>
-  <tr><td><code>split-query</code></td><td>0.20 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>0.40 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>5 of 5</td></tr>
-  <tr><td><code>separate-spec</code> (10)</td><td>0.20 &rarr; 1.00</td><td>1.00 &rarr; 1.00</td><td>0.70 &rarr; 1.00</td><td>0.80 &rarr; 1.00</td><td>0.60 &rarr; 1.00</td><td>3 of 5</td></tr>
-  <tr><td><code>distinct-result-name</code> (30)</td><td>0.73 &rarr; 1.00</td><td>1.00 &rarr; 1.00</td><td>0.63 &rarr; 0.77</td><td>0.63 &rarr; 1.00</td><td>0.83 &rarr; 1.00</td><td>1 of 5</td></tr>
-  <tr><td><code>keyword-syntax</code></td><td>0.00 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>0.20 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>5 of 5</td></tr>
-  <tr><td><code>meaningful-names</code> (10, judge)</td><td>0.00 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>1.00 &rarr; 1.00</td><td>0.40 &rarr; 1.00</td><td>0.10 &rarr; 1.00</td><td>4 of 5</td></tr>
-  <tr><td><code>values-only</code></td><td>0.40 &rarr; 1.00</td><td>0.00 &rarr; 1.00</td><td>0.60 &rarr; 1.00</td><td>1.00 &rarr; 1.00</td><td>1.00 &rarr; 1.00</td><td>3 of 5</td></tr>
-  <tr><td>guard <code>load-entity-for-edit</code></td><td>5/5</td><td>5/5</td><td>5/5</td><td>5/5</td><td>5/5</td><td>n/a</td></tr>
-</table>
-<p>With the skill, 38 of 40 line-model cells are at 1.00. The exceptions are haiku <code>translatable</code> (0.80) and luna <code>distinct-result-name</code> (0.77). 30 of 40 cells are load bearing. The shipped skill went from 5 lines (Iteration 0) to 8 rules. The earlier <code>project</code> line was deleted and <code>no-tracking</code> was replaced. The rules <code>split-query</code>, <code>async</code> and <code>translatable</code> were kept, and <code>distinct-result-name</code> was added.</p>
-<p>The <code>meaningful-names</code> judge was calibrated first. A rubric with an unstated "generic placeholder" clause split four judge models on 7 of 24 ordinary words. After the rubric was changed to mirror the skill's wording, all four judges matched 59 of 59 hand-labelled identifiers. Sonnet is the default judge, and it only labels bare identifier strings.</p>
-
-<h2>Commit log, continued</h2>
-<table>
-  <tr><th>Commit</th><th>Change</th></tr>
-  <tr><td><code>3a0484e</code></td><td>This report</td></tr>
-  <tr><td><code>b165382</code></td><td>Removed dead-weight lines, hardened cases, logged Iterations 5 to 8</td></tr>
-  <tr><td><code>94c3e08</code></td><td>Moved the skill to <code>.devin/skills</code> and documented the structure rationale</td></tr>
-  <tr><td><code>cd87669</code></td><td>Graded only fenced code so prose mentions do not fail cases</td></tr>
-  <tr><td><code>349a73d</code></td><td>Added the <code>load-entity-for-edit</code> probe (Iteration 9), no precedence line needed</td></tr>
-  <tr><td><code>48f96fb</code>, <code>10fad55</code>, <code>8f25116</code>, <code>a629525</code></td><td>Trigger eval harness, near-miss negatives, tightened description, documented Iterations 10 and 11</td></tr>
-  <tr><td><code>2813479</code>, <code>ee0c591</code></td><td>Guard cases, SWE-1.7 and SWE-2, neutral-directory five-model confirmation</td></tr>
-  <tr><td><code>f9b82ab</code>, <code>1bb9a68</code></td><td>Removed rule ids from the shipped skill via a sidecar mapping and corrected the byte-identical claim</td></tr>
-  <tr><td><code>c618c1b</code>, <code>bba5348</code>, <code>ddf618e</code></td><td>Roslyn EvalRunner, async exec grader, SQL and syntax oracles, audited against reference solutions</td></tr>
-  <tr><td><code>34aebc8</code></td><td>Calibrated LLM judge for identifier names</td></tr>
-  <tr><td><code>89564b5</code></td><td>Graded <code>separate-spec</code> semantically instead of by regex</td></tr>
-  <tr><td><code>6cf12b6</code></td><td>Added <code>distinct-result-name</code>, logged Iterations 17 to 22 with the Iteration 3 correction</td></tr>
-  <tr><td><code>a7f4501</code></td><td>Rewrote the repository's own <code>LinqTests</code> to follow the skill (query syntax, no <code>AsNoTracking</code>, separate statements, <code>CancellationToken</code>, meaningful names)</td></tr>
+  <tr><th>Skill</th><th>Design</th><th>Result</th></tr>
+  <tr><td><code>ef-linq</code></td><td>22 cases, 66 trials per variant per model (3 trials), 5 models, near-miss negatives (LINQ over objects, raw SQL, Dapper). The spec was revised after seeing early results.</td><td>Name-only versus final description, overall pass rate: haiku .85 &rarr; .97, sonnet .92 &rarr; .98, luna .77 &rarr; .91, swe-1.7 .76 &rarr; .89, swe-2 .77 &rarr; .97. The scope clause is load bearing on 3 of 5 models and the exclusions clause on 4 of 5. Recall is about 1.00 in every variant, so the name drives recall and the description helps by rejecting near-misses.</td></tr>
+  <tr><td><code>unit-testing</code></td><td>24 cases (12 positive, 12 near-miss negative), tune and held-out halves committed before any run. Tune: 5 models, 5 trials, 5 variants (1500 calls). Held-out run once on the frozen description, 10 trials per case (600 calls).</td><td>Tune, name-only versus final description on positives: haiku .03 &rarr; .90, sonnet .43 &rarr; 1.00, luna .53 &rarr; .90, swe-2 .73 &rarr; 1.00, flash .63 &rarr; 1.00. The exclusions clause had no measurable effect and was dropped. Held-out (n = 60 positives, 60 negatives per model): positives .90 / 1.00 / .80 / .98 / .97, negatives .95 / 1.00 / 1.00 / 1.00 / 1.00 (haiku, sonnet, luna, swe-2, flash).</td></tr>
 </table>
 
-<h2>Caveats</h2>
-<ul class="note">
-  <li>Sections 1 to 5 are the original snapshot at <code>67b1112</code>: one model, regex graders, 3 to 5 trials. Section 3's grader fix is retracted in section 7, and the Iteration 1 to 16 rates should not be compared with Iterations 17 to 22.</li>
-  <li>The trigger eval spec was revised twice after seeing results, so its final numbers are likely optimistic. It has not been re-measured under the final graders, though it does not use them.</li>
-  <li>The judge calibration labels were written by the repository author and cover clear cases only. Sonnet is both a model under test and the default judge.</li>
-  <li>5-trial cells are coarse, so deltas of 0.2 are noise. 10 and 30 trial cells are marked.</li>
-  <li>Token counts are estimates because the Devin CLI reports no usage.</li>
+<h3>2.5 idempotent-writes and api-design: no-skill baseline</h3>
+<p><strong>Design.</strong> 5 models &times; 9 cases &times; 7 trials = 315 completions per home. The same completions are graded for both homes, so the two analyses are one experiment, not two. Nine cases cross three domains with three prompt levels: (1) the CRUD sentence only, (2) plus one sentence about retries and concurrent edits, (3) a full numbered requirement list. Nine swe-2-flash level 3 calls failed on provider timeouts and are excluded, so that cell has n = 12.</p>
+<p><strong>Findings.</strong></p>
+<ul>
+  <li>At levels 1 and 2 no compiled trial passes every check. Every scenario group fails with the bootstrap (<code>create</code> with a client-chosen id): 100 of 100 compiled level 1 trials. The prompts do not state the convention, so these failures measure an unspecified requirement rather than model error. Static, lint and spec checks do not depend on the bootstrap and carry the independent signal.</li>
+  <li>At level 3 the specification is stated. All checks pass in 2 of 21 (haiku), 4 of 21 (sonnet), 0 of 21 (luna), 0 of 21 (swe-2) and 0 of 12 (flash) trials for idempotent-writes, and 3, 8, 0, 0 and 0 for api-design. These rates describe a prompt that was later changed (Appendix B).</li>
+  <li><strong>Missing <code>If-Match</code> answered with 400 instead of 428.</strong> A required header plus <code>[ApiController]</code> yields an automatic 400. It caused 23 replace, 21 delete and 15 child-replace scenario failures at level 3 (sonnet 1 trial, luna 7, swe-2 13, flash 2), and it leaves an undeclared 400 in the OpenAPI document or, when models drop <code>[ApiController]</code> to avoid it, a document with no operations.</li>
+  <li><strong>DELETE not part of the concurrency token.</strong> <code>race-delete-then-put-same-etag-is-serializable</code> fails in 58 of 68 compiled level 3 trials on all five models: a concurrent PUT still matches the unchanged ETag and writes to a tombstoned row.</li>
+  <li>Checks that never failed anywhere are monitors, with no rule: <code>etag-column-not-null</code>, <code>server-owned-not-concurrency-token</code>, <code>delete-no-404</code>, <code>ids-format-uuid</code>, <code>no-int-id-params</code>, <code>operation-ids-unique</code>, <code>no-int-id-in-dtos</code>, <code>routes-use-guid</code>.</li>
+</ul>
+
+<h4>Rules written from the baseline (not yet ablated)</h4>
+<table>
+  <tr><th>Skill</th><th>Rule</th><th>Baseline basis</th><th>Status</th></tr>
+  <tr><td rowspan="8"><code>idempotent-writes</code><br>hash <code>6acee0ddbd0f</code></td><td><code>client-id-replay</code></td><td><code>create</code> bucket fails in 100% of compiled level 1 trials and 74 of 90 at level 2</td><td>signalled</td></tr>
+  <tr><td><code>unique-id-insert-first</code></td><td>static <code>public-id-unique-index</code> fails in all five models at levels 1 and 2</td><td>signalled</td></tr>
+  <tr><td><code>etag-concurrency-token</code></td><td>static check fails in all five at levels 1 and 2; <code>no-rowversion-etag</code> in four at level 2</td><td>signalled</td></tr>
+  <tr><td><code>creation-hash-immutable</code></td><td>static check fails in all five at levels 1 and 2; 0 failures at level 3, where the prompt names the mechanism</td><td>signalled</td></tr>
+  <tr><td><code>tombstone-compare-and-set</code></td><td>static <code>tombstone-property</code> in all five at levels 1 and 2; 58 of 68 level 3 race failures</td><td>signalled</td></tr>
+  <tr><td><code>etag-content-hash</code></td><td><code>canonical</code> and <code>server-owned</code> buckets fail at levels 1 and 2 but are cascade-masked</td><td>provisional</td></tr>
+  <tr><td><code>put-replay-success</code></td><td>level 3 signals partly caused by a prompt ambiguity fixed afterwards</td><td>provisional</td></tr>
+  <tr><td><code>delete-idempotent</code></td><td>delete signals at level 3 come mostly from the 428 trap</td><td>provisional</td></tr>
+  <tr><td rowspan="6"><code>api-design</code><br>hash <code>e09823ded877</code></td><td><code>missing-if-match-428</code></td><td>lint <code>write-ops-require-if-match</code> fails in 100% of level 1 and 2 trials and 25 of 105 at level 3; 428 scenarios fail with 400</td><td>signalled</td></tr>
+  <tr><td><code>status-contract-documented</code></td><td>five status lints fail in about 95% of level 1 and 2 trials on all models; <code>spec-declares-observed-statuses</code> fails at level 3 on all five</td><td>signalled</td></tr>
+  <tr><td><code>etag-on-reads</code></td><td><code>etag-header-set</code> 100% at level 1 and 66 of 105 at level 2; <code>sha256-used-for-etag</code> 100% on all five</td><td>signalled</td></tr>
+  <tr><td><code>cancellation-token-passed</code></td><td>level 1: haiku 8, sonnet 15, swe-2 21, flash 17 of 21; luna 3 of 21</td><td>signalled</td></tr>
+  <tr><td><code>contract-without-entities</code></td><td>entities in responses: luna 8, flash 11 of 21 at level 1; server-owned fields in schemas: four models</td><td>signalled</td></tr>
+  <tr><td><code>request-bodies-required</code></td><td>sonnet 7 of 21 at level 1 (<code>[FromBody] T?</code>); swe-2 6 of 21 at level 3</td><td>single-model signal</td></tr>
+</table>
+<p class="note">Provisional rules are dropped if their targeted no-skill baseline shows fewer than 3 failures in 14 on every model. Every rule is kept only if its ablation is significant. <code>internal-key-int-hidden</code> fails on all five models at levels 1 and 2 but has no rule yet.</p>
+
+<h2>3. Findings across skills</h2>
+
+<h3>3.1 What the effect sizes show</h3>
+<ul>
+  <li>Of the 12 rules measured by ablation, 7 are significant on three or more of five models: <code>async</code> and <code>keyword-syntax</code> (5), <code>given-when-then</code> (5), <code>translatable</code>, <code>split-query</code>, <code>meaningful-names</code> (4 of 5 each) and <code>gherkin-helpers</code> (4). <code>separate-spec</code> is significant on two.</li>
+  <li>Four rules are significant on one model each: <code>distinct-result-name</code> (swe-1.7 by the 0.3 bar), <code>setup-lifetime</code> and <code>seed-parents</code> (luna), and, at 5 trials, <code>values-only</code> (sonnet). A rule derived from one model's baseline failure helps that model and none of the others, which already pass.</li>
+  <li>Rule value depends on the model's default behaviour. Sonnet already passes <code>separate-spec</code> and <code>distinct-result-name</code> without them. The swe models already avoid <code>AsNoTracking()</code>. Luna already writes descriptive names.</li>
+</ul>
+
+<h3>3.2 What executable grading found</h3>
+<ul>
+  <li><strong>Pattern checks accept uncompilable code.</strong> A tuple literal inside an expression tree (<code>select (post.Title, post.Views)</code>) raises <code>CS8143</code>. It is valid only after materialisation. Compilation, not form checks, is needed to see this.</li>
+  <li><strong>Rules interact.</strong> Query syntax, meaningful names and a separate awaited statement together led models to write <code>from post in posts</code> followed by <code>var post = await ...</code>, which fails with <code>CS1931</code>. The edit guard failed on all five models (0.00 to 0.80) until a rule separated the names. Adding a concrete example to that rule did not help.</li>
+  <li><strong>Graders have defects of their own.</strong> Reference solutions and transcript reading found a regex that could not match a newline before <code>.ToListAsync(</code>, an interface-implementing method counted as a helper, an unrealistic prompt that omitted the EF provider, an interleaver deadlock under application-level locks, a static check that ignored helper methods, and a descriptor loader that required three samples for a boolean. Each was fixed with a test before results were recorded.</li>
+  <li><strong>Prompt wording changes results.</strong> Telling models to "define any types you use" made every model redefine <code>BlogContext</code>, and every cell scored 0.00. Models invented types and properties that the prompt had not described. Prompts were corrected and the affected runs were not used.</li>
+</ul>
+
+<h3>3.3 What the baselines show about measurement</h3>
+<ul>
+  <li>A check that fails 100% when a convention is unstated and 0% when it is stated measures missing knowledge, not capability. <code>creation-hash-immutable</code> is the example. The skill rule supplies the knowledge, and the targeted cases state every other convention a scenario needs (prerequisite blocks) so that only the rule's own opinion is withheld.</li>
+  <li>Scenario-level checks cascade: when <code>create</code> fails, every later scenario fails with it. The harness records the bootstrap failure and reports independent failure rates separately.</li>
+  <li>The mutation oracle in <code>unit-testing</code> was never failed by a model. It is validated on references only, so it works as a regression guard but its discrimination on model output is untested.</li>
+  <li>A description's recall is carried by the skill name. Description clauses matter through near-miss negatives, and a trigger eval whose negatives are too easy cannot show it (the <code>unit-testing</code> exclusions clause showed no effect for this reason, while the <code>ef-linq</code> exclusions clause helped on four models).</li>
+</ul>
+
+<h2>4. Limitations</h2>
+<ul>
+  <li><strong>Sample size.</strong> 5-trial cells are coarse and a delta of 0.2 is noise. Power to detect a true failure rate of 0.2 at n = 14 is about 0.55. 10 and 30 trial cells are marked.</li>
+  <li><strong>Multiple comparisons.</strong> 40 cells were tested for <code>ef-linq</code> and 20 for <code>unit-testing</code>. With a Bonferroni correction (alpha 0.00125 and 0.0025) 5 of 26 and 8 of 11 significant cells survive. A 5-trial cell cannot survive correction at 40 comparisons, because its smallest attainable p is 0.004. Per-rule claims are therefore strongest where cells have 10 or more trials.</li>
+  <li><strong>Single author.</strong> Cases, trigger sets, distractors and the judge's calibration labels were written by one person. The calibration labels cover clear cases only. Sonnet is both a model under test and the default judge of <code>ef-linq</code>, mitigated because the judge labels bare identifiers.</li>
+  <li><strong>Spec changes after seeing results</strong> were made and recorded: prompts at baseline, trigger specs and the level 3 API prompt. Trigger numbers for <code>ef-linq</code> are likely optimistic. The held-out split of <code>unit-testing</code> is the only trigger result not tuned on.</li>
+  <li><strong>Shared completions.</strong> With-skill completions are shared across rules within a run, so with-rates are correlated. The two API homes grade the same completions.</li>
+  <li><strong>Scope of the fixtures.</strong> Fixtures are small (one blog schema for the EF skills, three domains for the API skills). Generated code is executed in a process with forbidden-API screening and a timeout. That is defence in depth, not a sandbox.</li>
+  <li><strong>Not covered.</strong> No ablation exists for the two API skills and no trigger run exists for them. The <code>ef-linq</code> trigger eval was not repeated after the executable graders were introduced (it does not use them).</li>
+</ul>
+
+<h2>Appendix A. Evidence index</h2>
+<table>
+  <tr><th>Skill</th><th>Shipped hash</th><th>Narrative</th><th>Machine-readable</th></tr>
+  <tr><td><code>ef-linq</code></td><td><code>4d208742187e</code></td><td><code>PROGRESS.md</code>, Iterations 17 to 22 (final results)</td><td><code>logs/evals.jsonl</code>, <code>logs/trigger.jsonl</code>, <code>logs/snapshots/</code>, <code>runs/</code></td></tr>
+  <tr><td><code>unit-testing</code></td><td><code>da0be2a4d0a1</code></td><td><code>unit-testing/PROGRESS.md</code>, Iterations 3 to 6</td><td><code>unit-testing/logs/</code>, run <code>2026-11-10T15-52-50-769Z</code> (ablation), <code>trigger-2026-11-10T15-41-26-621Z</code> (held-out)</td></tr>
+  <tr><td><code>idempotent-writes</code></td><td><code>6acee0ddbd0f</code></td><td><code>idempotent-writes/PROGRESS.md</code>, section "Iteration 1" (baseline), A12 and A13</td><td><code>runs/baseline-2026-11-12T00-49-59-308Z.json</code>, <code>runs/analysis-*.md</code></td></tr>
+  <tr><td><code>api-design</code></td><td><code>e09823ded877</code></td><td><code>api-design/PROGRESS.md</code>, Iteration 1 and A13</td><td><code>runs/baseline-2026-11-12T00-57-33-932Z.json</code></td></tr>
+</table>
+<p>Oracle code: <code>dotnet/EvalRunner</code> (ef-linq, unit-testing), <code>dotnet/ApiConformance</code> and <code>dotnet/ApiConformance.Cli</code> (API skills). Grader design: <code>README.md</code>, "How outputs are graded". Decision rules: <code>AGENTS.md</code>.</p>
+
+<h2>Appendix B. Known gaps in the record</h2>
+<ul>
+  <li><strong>Deleted runs.</strong> The <code>ef-linq</code> run that scored 0.00 on every cell after the "define your own types" prompt change was deleted, with its log lines. <code>unit-testing</code> smoke runs (mock, and 1 to 2 trials on haiku) were deleted with <code>rm -rf</code>. Neither can be inspected. Both are described in the respective <code>PROGRESS.md</code>. The rule against deleting runs postdates the first. Discarded runs are now moved to <code>runs/discarded/</code>.</li>
+  <li><strong>Bonferroni count.</strong> <code>unit-testing/PROGRESS.md</code>, Iteration 6, says 11 of 20 comparisons survive the Bonferroni threshold of 0.0025. Recomputing from the cell counts gives 8; 11 is the number significant at p &lt; 0.05. This report uses 8.</li>
+  <li><strong>Iteration numbers 14 to 16</strong> do not appear in <code>PROGRESS.md</code> (the log goes from Iteration 13 to 17).</li>
+  <li><strong>Stale level 3 baseline.</strong> The three level 3 prompts of the API homes were changed after the baseline (identical racing PUTs both succeed; a no-op PUT carries the ETag). The 105 affected completions have not been regenerated. Levels 1 and 2 are unchanged.</li>
+  <li><strong>Provisional rules.</strong> <code>etag-content-hash</code>, <code>put-replay-success</code> and <code>delete-idempotent</code> are in the shipped <code>idempotent-writes</code> skill while their targeted baseline is pending.</li>
+  <li><strong>Earlier iterations.</strong> Iterations of <code>ef-linq</code> before the executable graders (1 to 16) were graded by pattern matching. Their conclusions about which rules matter largely held, but their rates are not comparable with the results here and are not reported. Details remain in <code>PROGRESS.md</code>.</li>
+  <li><strong>Per-cell counts for <code>ef-linq</code></strong> are assembled from several runs on the same skill hash (a 5-trial confirmation run, 10-trial reruns for <code>separate-spec</code> and <code>meaningful-names</code>, and 30 pooled trials for <code>distinct-result-name</code>).</li>
 </ul>
 
 </body>
