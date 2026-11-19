@@ -10,6 +10,40 @@ const skill = '# s\n- [a] Use `Alpha()`.\n- [b] Use `Beta()`.\n';
 const cases: EvalCase[] = [{ id: 'c', prompt: 'p', targets: ['a'], must: ['Alpha'] }];
 const config: Config = { skill: '', ids: '', cases: '', trials: 2, minDelta: 0.3, models: [{ id: 'm', provider: 'mock', model: 'm' }] };
 
+test('runEval grades trials concurrently, records a provider failure as its own trial and leaves it out of every rate', async () => {
+  let running = 0;
+  let peak = 0;
+  const complete = async (_m: unknown, system: string, _p: string, n: number) => {
+    if (n === 1 && !system.includes('Alpha')) throw new Error('timeout after 300 s');
+    return { text: system.includes('Alpha') ? 'Alpha' : 'none', inputTokens: 1, outputTokens: 1, estimated: true };
+  };
+  const gradeFn = async (c: EvalCase, text: string) => {
+    peak = Math.max(peak, ++running);
+    await new Promise((r) => setTimeout(r, 20));
+    running--;
+    return grade(c, text);
+  };
+  const { summary, trials } = await runEval({ ...config, trials: 4 }, skill, cases, complete, undefined, gradeFn, 4);
+  assert.ok(peak > 1, 'grading ran concurrently');
+  const failed = trials.filter((t) => t.failures[0]?.startsWith('provider error'));
+  assert.equal(failed.length, 1);
+  assert.equal(failed[0]!.variant, 'without');
+  assert.equal(summary.lines[0]!.withoutRate, 0);
+  assert.equal(summary.lines[0]!.withRate, 1);
+});
+
+test('runEval runs the guards only without --lines, or when asked for next to them', async () => {
+  const guard: EvalCase = { id: 'g', prompt: 'q', targets: [], must: ['Alpha'], guard: true };
+  const complete = async () => ({ text: 'Alpha', inputTokens: 1, outputTokens: 1, estimated: true });
+  const all = await runEval(config, skill, [...cases, guard], complete);
+  assert.equal(all.summary.guards!.length, 1);
+  const only = await runEval({ ...config, lines: ['a'] }, skill, [...cases, guard], complete);
+  assert.equal(only.summary.guards!.length, 0);
+  const guardsOnly = await runEval({ ...config, lines: ['none'], guards: true }, skill, [...cases, guard], complete);
+  assert.equal(guardsOnly.summary.guards!.length, 1);
+  assert.equal(guardsOnly.trials.filter((t) => t.line !== '(guard)').length, 0);
+});
+
 test('parseSkill finds ids and renderSkill omits/strips them', () => {
   assert.deepEqual(parseSkill(skill).lines.map((l) => l.id), ['a', 'b']);
   assert.equal(renderSkill(skill, 'a').includes('Alpha'), false);

@@ -12,6 +12,7 @@ export interface Config {
   trials: number;
   minDelta: number;
   lines?: string[];
+  guards?: boolean;
   home?: string;
   judge?: string;
   judgeVerdicts?: string;

@@ -50,6 +50,7 @@ switch (cmd) {
     const only = flag('models')?.split(',');
     if (only) config.models = config.models.filter((m) => only.includes(m.id));
     if (flag('lines')) config.lines = flag('lines')!.split(',');
+    if (args.includes('--guards')) config.guards = true;
     if (flag('trials')) config.trials = Number(flag('trials'));
     const cases = await loadCases(config.cases);
     const runner = new ExecRunner();

@@ -6,7 +6,20 @@ import type { Completion, Config, EvalCase, GradeNotes, LineResult, ModelSpec, R
 
 type Complete = (spec: ModelSpec, system: string, prompt: string, trial: number) => Promise<Completion>;
 
-const rate = (xs: Trial[]) => (xs.length ? xs.filter((t) => t.pass).length / xs.length : 0);
+const isProviderError = (t: Trial) => t.failures.some((f) => f.startsWith('provider error'));
+const rate = (xs: Trial[]) => {
+  const answered = xs.filter((t) => !isProviderError(t));
+  return answered.length ? answered.filter((t) => t.pass).length / answered.length : 0;
+};
+
+async function pool<T>(jobs: (() => Promise<T>)[], limit: number): Promise<T[]> {
+  const out = new Array<T>(jobs.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(Math.max(limit, 1), jobs.length) }, async () => {
+    for (let i = next++; i < jobs.length; i = next++) out[i] = await jobs[i]!();
+  }));
+  return out;
+}
 
 export async function runEval(
   config: Config,
@@ -21,7 +34,6 @@ export async function runEval(
   const ids = new Set(lines.map((l) => l.id));
   for (const c of cases) for (const t of c.targets) if (!ids.has(t)) throw new Error(`case ${c.id} targets unknown line ${t}`);
 
-  const trials: Trial[] = [];
   const tokens: RunSummary['tokens'] = {};
   const memo = new Map<string, Promise<Completion>>();
   const call = (spec: ModelSpec, c: EvalCase, omit: string | undefined, n: number) => {
@@ -36,65 +48,52 @@ export async function runEval(
         t.calls++;
         return r;
       });
+      p.catch(() => {});
       memo.set(key, p);
     }
     return p;
   };
 
-  if (concurrency > 1) {
-    const jobs: (() => Promise<unknown>)[] = [];
-    for (const spec of config.models) {
-      for (const line of lines.filter((l) => !config.lines || config.lines.includes(l.id)))
-        for (const c of cases.filter((x) => x.targets.includes(line.id)))
-          for (let n = 0; n < config.trials; n++)
-            for (const omit of [line.id, undefined]) jobs.push(() => call(spec, c, omit, n));
-      if (!config.lines)
-        for (const c of cases.filter((x) => x.guard)) for (let n = 0; n < config.trials; n++) jobs.push(() => call(spec, c, undefined, n));
+  // One job per trial: completion (shared by prompt and variant through the memo), then grading. A provider failure is a trial of its own, excluded from every rate.
+  const trialJob = (spec: ModelSpec, c: EvalCase, line: string, variant: 'with' | 'without', omit: string | undefined, n: number) => async (): Promise<Trial> => {
+    let t: Trial;
+    try {
+      const r = await call(spec, c, omit, n);
+      const notes: GradeNotes = { notes: [] };
+      const failures = await gradeFn(c, r.text, notes);
+      t = {
+        model: spec.id, line, variant, caseId: c.id, trial: n, pass: failures.length === 0, failures,
+        inputTokens: r.inputTokens, outputTokens: r.outputTokens, estimated: r.estimated, output: r.text, ...(c.api ? withNotes(notes) : {}),
+      };
+    } catch (e) {
+      const message = e instanceof Error ? e.message : String(e);
+      t = { model: spec.id, line, variant, caseId: c.id, trial: n, pass: false, failures: [`provider error: ${message.split('\n')[0]!.slice(0, 200)}`], inputTokens: 0, outputTokens: 0, estimated: true, output: '' };
     }
-    let next = 0;
-    await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
-      for (let i = next++; i < jobs.length; i = next++) await jobs[i]!();
-    }));
-  }
+    onTrial(t);
+    return t;
+  };
 
-  for (const spec of config.models) {
-    for (const line of lines.filter((l) => !config.lines || config.lines.includes(l.id))) {
-      for (const c of cases.filter((x) => x.targets.includes(line.id))) {
-        for (let n = 0; n < config.trials; n++) {
-          for (const variant of ['without', 'with'] as const) {
-            const r = await call(spec, c, variant === 'without' ? line.id : undefined, n);
-            const notes: GradeNotes = { notes: [] };
-            const failures = await gradeFn(c, r.text, notes);
-            const t: Trial = {
-              model: spec.id, line: line.id, variant, caseId: c.id, trial: n, pass: failures.length === 0, failures,
-              inputTokens: r.inputTokens, outputTokens: r.outputTokens, estimated: r.estimated, output: r.text, ...(c.api ? withNotes(notes) : {}),
-            };
-            trials.push(t);
-            onTrial(t);
-          }
-        }
-      }
-    }
-  }
+  const jobs: (() => Promise<Trial>)[] = [];
+  const selected = lines.filter((l) => !config.lines || config.lines.includes(l.id));
+  for (const spec of config.models)
+    for (const line of selected)
+      for (const c of cases.filter((x) => x.targets.includes(line.id)))
+        for (let n = 0; n < config.trials; n++)
+          for (const variant of ['without', 'with'] as const) jobs.push(trialJob(spec, c, line.id, variant, variant === 'without' ? line.id : undefined, n));
+  const runGuards = !config.lines || config.guards;
+  if (runGuards)
+    for (const spec of config.models)
+      for (const c of cases.filter((x) => x.guard))
+        for (let n = 0; n < config.trials; n++) jobs.push(trialJob(spec, c, '(guard)', 'with', undefined, n));
+
+  const trials = await pool(jobs, concurrency);
 
   const guards: NonNullable<RunSummary['guards']> = [];
-  if (!config.lines)
+  if (runGuards)
     for (const spec of config.models)
       for (const c of cases.filter((x) => x.guard)) {
-        const mine: Trial[] = [];
-        for (let n = 0; n < config.trials; n++) {
-          const r = await call(spec, c, undefined, n);
-          const notes: GradeNotes = { notes: [] };
-          const failures = await gradeFn(c, r.text, notes);
-          const t: Trial = {
-            model: spec.id, line: '(guard)', variant: 'with', caseId: c.id, trial: n, pass: failures.length === 0, failures,
-            inputTokens: r.inputTokens, outputTokens: r.outputTokens, estimated: r.estimated, output: r.text, ...(c.api ? withNotes(notes) : {}),
-          };
-          mine.push(t);
-          trials.push(t);
-          onTrial(t);
-        }
-        guards.push({ model: spec.id, caseId: c.id, rate: rate(mine), n: mine.length });
+        const mine = trials.filter((t) => t.model === spec.id && t.line === '(guard)' && t.caseId === c.id);
+        guards.push({ model: spec.id, caseId: c.id, rate: rate(mine), n: mine.filter((t) => !isProviderError(t)).length });
       }
 
   const results: LineResult[] = [];
