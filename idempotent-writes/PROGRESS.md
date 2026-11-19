@@ -503,3 +503,20 @@ The three level 3 cases of each home (`blog-specified`, `support-specified`, `lo
 - **A behavioural hint that does not matter:** the tombstone prompt says a deleted item is 410, which requires a deleted state, but sonnet still fails `tombstone-property` 3 of 3 (it does not use a nullable timestamp behind a query filter) while passing the race scenarios. The check measures the design choice, not the behaviour.
 - **What the pilot does not show:** only the blog domain, two models and 3 trials; haiku compile errors hide checks in 8 of its 30 trials (the same behaviour as the level 3 baseline, not a prompt effect).
 - **Consequence for the plan:** the admission rule needs a targeted no-skill baseline for the four provisional lines (`etag-canonical-hash`, `server-owned-not-hashed`, `put-replay-success`, `delete-idempotent`). That is 12 cases x 5 models x 7 trials = 420 calls, of which the 24 above are already cached. It is additional to the approved ablation budget. The other six lines already have independent baseline signals (static checks that fail at levels 1 and 2 on all five models).
+
+## Iteration A17 - targeted no-skill baseline of the four provisional lines
+
+- 2026-11-19T06:05:00.000Z **Run:** `baseline --cases '^(etag-canonical-hash|server-owned-not-hashed|put-replay-success|delete-idempotent)-'`, 5 models, 7 trials, 12 cases = 420 trials, no skill, shared completion cache; `runs/baseline-2026-11-19T05-23-43-025Z.json`. The first launch of this command forgot `--models` and so included the `mock` model; it was stopped within seconds, wrote no run file, and only cached mock completions (harmless) before the correct run. This baseline was an addition to the approved ablation budget; the owner approved it together with the api-design pilot ("Do both").
+- **Method:** a trial counts as failing the line when it compiled and failed at least one of the line's owned checks; compile and host failures and provider errors are excluded from n (they hide every check). Threshold: one-sided binomial against a 0.05 ceiling at alpha 0.05, for the compiled n of each cell (2 of 7, 3 of 10 to 17, 4 of 18 to 21).
+
+| line | haiku | sonnet | luna | swe-2 | flash | signals on |
+| --- | --- | --- | --- | --- | --- | --- |
+| etag-canonical-hash | 16/16 | 21/21 | 13/13 | 20/20 | 17/17 | 5 of 5 |
+| server-owned-not-hashed | 5/15 | **0/20** | 10/16 | 9/19 | 16/20 | 4 of 5 |
+| put-replay-success | 10/10 | 21/21 | 18/18 | 15/15 | 12/12 | 5 of 5 |
+| delete-idempotent | 7/7 | 18/18 | 15/15 | 15/15 | 11/11 | 5 of 5 |
+
+Cells are owned-check failures over compiled trials. No trial of these four lines passed every check except on `server-owned-not-hashed` (haiku 10 of 21, sonnet 20 of 21, luna 6, swe-2 10, flash 4). Provider errors (excluded from n): `put-replay-success` swe-2 4 and flash 3, `delete-idempotent` swe-2 1, `etag-canonical-hash` flash 1.
+- **Result:** all four lines meet the admission rule, so the `provisional` flag is removed from `generate.py` and `lines.json`. The A16 pilot suspicion about `server-owned-not-hashed` was a sonnet effect: sonnet passes (0 of 20), but haiku, luna, swe-2 and flash fail it in 5, 10, 9 and 16 trials. It stays in the skill; on sonnet the rule cannot be load bearing, and the ablation shows whether it is on the other four.
+- **Reading the 100% cells:** `etag-canonical-hash`, `put-replay-success` and `delete-idempotent` fail on every compiled trial because their prompts withhold the opinion on purpose (the exact hash, the already-applied PUT, DELETE of an unknown id); the ablation shows whether the rule teaches it. They are not evidence about model capability.
+- **Limits:** one author for prompts and rules; the 20 line-model cells were tested at alpha 0.05 without correction. The smallest margin is `server-owned-not-hashed`: haiku 5 of 15 (threshold 3), swe-2 9 of 19 (threshold 4); the other signals are 100% of compiled trials.
