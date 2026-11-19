@@ -68,7 +68,9 @@ switch (cmd) {
     const only = flag('models')?.split(',');
     if (only) config.models = config.models.filter((m) => only.includes(m.id));
     if (flag('trials')) config.trials = Number(flag('trials'));
-    const cases = await loadCases(config.cases);
+    const caseFilter = flag('cases') ? new RegExp(flag('cases')!) : undefined;
+    const cases = (await loadCases(config.cases)).filter((c) => !caseFilter || caseFilter.test(c.id));
+    if (!cases.length) throw new Error(`--cases ${flag('cases')} matches no case`);
     const runner = new ExecRunner();
     const api = apiRunner();
     const cache = await openCache();
@@ -152,5 +154,5 @@ switch (cmd) {
     break;
   }
   default:
-    console.log('usage: cli <analyze [runfile] | baseline [--models a,b] [--trials n] [--cache file] | run [--models a,b] [--lines x,y] [--trials n] | trigger [--split tune|holdout] [--variants a,b] [--models a,b] [--trials n] | change <note> | compare>');
+    console.log('usage: cli <analyze [runfile] | baseline [--models a,b] [--cases regex] [--trials n] [--cache file] | run [--models a,b] [--lines x,y] [--trials n] | trigger [--split tune|holdout] [--variants a,b] [--models a,b] [--trials n] | change <note> | compare>');
 }
