@@ -134,3 +134,21 @@ Signal matrix (H haiku-5.5, S sonnet-5.5, L gpt-6-luna, W swe-2, F swe-2-flash; 
 ## Iteration A15 - trigger spec (no model call)
 
 - 2026-11-19T03:30:00.000Z `evals/trigger.json` was written before any trigger run and is committed with this section, so the split is fixed first. The design, the variants and the sibling distractor are described in `idempotent-writes/PROGRESS.md` "Iteration A15". 12 positives (a 428 for a missing `If-Match`, OpenAPI status declarations, a contract review, `ProducesResponseType`, required bodies, cancellation tokens, a conditional GET, DTO design, server-owned values out of the contract, problem details, SDK schemas, an entity leak) and 12 near-miss negatives: 5 target `exclusions` (write retry, optimistic concurrency, tombstone delete, Express status codes, Spring OpenAPI) and 7 target `scope` (Fluent API, a migration, a LINQ review, controller tests, gRPC, an HttpClient wrapper, SQL tuning). The shipped description equals the `full` variant. The write-retry, concurrency and tombstone negatives are `idempotent-writes` territory, which is listed as a distractor with its shipped description.
+
+
+## Iteration A16 - do the targeted prompts give the answer away? (no-skill pilot)
+
+- 2026-11-19T04:55:00.000Z Same question and method as `idempotent-writes/PROGRESS.md` A16: `baseline --cases '-blog$'` on the 6 blog targeted cases, no skill, haiku-5.5 and sonnet-5.5, 3 trials (36 calls, completion cache shared with idempotent-writes). Run `runs/baseline-2026-11-19T03-36-24-236Z.json`.
+
+| line | haiku pass (compiled) | sonnet pass (compiled) | failing owned check(s) without the skill |
+| --- | --- | --- | --- |
+| missing-if-match-428 | 0/3 (2) | 0/3 (3) | the 428 scenarios (400 instead of 428) on every compiled trial |
+| status-contract-documented | 0/3 (2) | 0/3 (3) | `spec-declares-observed-statuses` (161 distinct undeclared answers), `problem-details-used` once |
+| etag-on-reads | 0/3 (1) | 1/3 (3) | `read-matching-if-none-match-is-not-modified` (sonnet 2 of 3); haiku compile errors in 2 of 3 |
+| cancellation-token-passed | 0/3 (3) | 1/3 (3) | `cancellation-token-passed` (haiku 3 of 3, sonnet 2 of 3) |
+| **contract-without-entities** | 0/3 (3) | **3/3** (3) | haiku fails `no-server-owned-fields-in-schemas` 3 of 3; sonnet passes all |
+| **request-bodies-required** | **3/3** (3) | **2/3** (3) | sonnet failed once (`POST /api/blogs has no required body`) |
+
+- **Reading:** four of six cases discriminate (the 428, status-contract, ETag and cancellation-token cases fail on both models in at least 5 of 6 trials). Two do not: `request-bodies-required` passes 5 of 6 trials and `contract-without-entities` passes on sonnet. These are the two lines with no prerequisites, so their prompts equal the naked prompt, and the level 1 baseline had already shown that their failures concentrate on a few models (`request-bodies-required`: sonnet 7 of 21 and nobody else; `no-entity-in-responses`: luna 8 and flash 11 of 21, haiku and sonnet 0; `no-server-owned-fields-in-schemas`: haiku, luna, swe-2 and flash). The pilot is consistent with that reading and does not show a prompt leak: the naked prompt simply does not trigger these failures on sonnet (and on haiku for the body check). The lines stay `signalled` on their other models until the targeted no-skill baseline (5 models, 7 trials) says otherwise.
+- **Limits:** blog only, two models, 3 trials; haiku compile errors hide checks in 4 of its 18 trials.
+- **Consequence for the plan:** `request-bodies-required` rests on one model in the baseline (sonnet 7 of 21), and the pilot saw only 1 failure in 3 sonnet trials, so it is the line most likely to fail the admission rule (4 failures of 21 on at least one model). A targeted no-skill baseline for the two lines costs 6 cases x 5 models x 7 trials = 210 calls (the 12 above are cached) and is not in the approved budget; it is also the first step of their ablation, because the without arm contains the other five rules.
