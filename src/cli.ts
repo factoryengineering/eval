@@ -34,6 +34,15 @@ const needSkill = () => {
 const tagged = () => annotate(needSkill(), JSON.parse(readFileSync(config.ids, 'utf8')) as Record<string, string>);
 const apiRunner = () => new ApiRunner(config.apiCli, config.domains, Math.min(Number(flag('concurrency') ?? 2), 4));
 
+const openCache = async () => flag('cache') ? await cachedComplete(flag('cache')!, async (spec, system, prompt) => {
+  for (let attempt = 1; ; attempt++) {
+    try { return await realComplete(spec, system, prompt); } catch (e) {
+      if (attempt >= 3) throw e;
+      console.error(`${spec.id}: provider call failed (attempt ${attempt}), retrying`);
+    }
+  }
+}) : undefined;
+
 switch (cmd) {
   case 'run': {
     const judgeSpec = allModels.find((m) => m.id === judgeId());
@@ -46,10 +55,12 @@ switch (cmd) {
     const runner = new ExecRunner();
     const api = apiRunner();
     const judge = await NameJudge.open(config.judgeVerdicts ?? 'evals/name-verdicts.json', judgeSpec);
-    const { summary, trials } = await runEval(config, tagged(), cases, undefined, (t) =>
+    const cache = await openCache();
+    const { summary, trials } = await runEval(config, tagged(), cases, cache, (t) =>
       console.error(`${t.model} ${t.line} ${t.variant} ${t.caseId}#${t.trial} ${t.pass ? 'pass' : 'FAIL'}`), makeGrader(runner, judge, api), Number(flag('concurrency') ?? 1))
       .finally(async () => { runner.close(); api.close(); await judge.save(); });
     await saveRun(summary, trials, home);
+    if (cache) console.error(`completion cache ${flag('cache')}: ${cache.hits()} reused, ${cache.misses()} generated`);
     console.log(`\nrun ${summary.runId} skill ${summary.skillHash}\n${table(summary)}`);
     break;
   }
@@ -60,14 +71,7 @@ switch (cmd) {
     const cases = await loadCases(config.cases);
     const runner = new ExecRunner();
     const api = apiRunner();
-    const cache = flag('cache') ? await cachedComplete(flag('cache')!, async (spec, system, prompt) => {
-      for (let attempt = 1; ; attempt++) {
-        try { return await realComplete(spec, system, prompt); } catch (e) {
-          if (attempt >= 3) throw e;
-          console.error(`${spec.id}: provider call failed (attempt ${attempt}), retrying`);
-        }
-      }
-    }) : undefined;
+    const cache = await openCache();
     const trials = await runBaseline(config, cases, makeGrader(runner, undefined, api), cache, (t) =>
       console.error(`${t.model} ${t.caseId}#${t.trial} ${t.pass ? 'pass' : `FAIL ${t.failures.slice(0, 3).map((f) => f.slice(0, 60)).join(' | ')}${t.failures.length > 3 ? ` (+${t.failures.length - 3} more)` : ''}`}`), Number(flag('concurrency') ?? 4))
       .finally(() => { runner.close(); api.close(); });

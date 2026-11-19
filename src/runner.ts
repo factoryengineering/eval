@@ -4,7 +4,7 @@ import { complete as realComplete } from './providers.js';
 import { hashSkill, parseSkill, renderSkill } from './skill.js';
 import type { Completion, Config, EvalCase, GradeNotes, LineResult, ModelSpec, RunSummary, Trial } from './types.js';
 
-type Complete = (spec: ModelSpec, system: string, prompt: string) => Promise<Completion>;
+type Complete = (spec: ModelSpec, system: string, prompt: string, trial: number) => Promise<Completion>;
 
 const rate = (xs: Trial[]) => (xs.length ? xs.filter((t) => t.pass).length / xs.length : 0);
 
@@ -28,7 +28,7 @@ export async function runEval(
     const key = `${spec.id}|${c.prompt}|${omit ?? '*'}|${n}`;
     let p = memo.get(key);
     if (!p) {
-      p = complete(spec, renderSkill(skillSource, omit), c.prompt).then((r) => {
+      p = complete(spec, renderSkill(skillSource, omit), c.prompt, n).then((r) => {
         const t = (tokens[spec.id] ??= { input: 0, output: 0, estimated: false, calls: 0 });
         t.input += r.inputTokens;
         t.output += r.outputTokens;
