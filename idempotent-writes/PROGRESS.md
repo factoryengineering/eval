@@ -520,3 +520,21 @@ Cells are owned-check failures over compiled trials. No trial of these four line
 - **Result:** all four lines meet the admission rule, so the `provisional` flag is removed from `generate.py` and `lines.json`. The A16 pilot suspicion about `server-owned-not-hashed` was a sonnet effect: sonnet passes (0 of 20), but haiku, luna, swe-2 and flash fail it in 5, 10, 9 and 16 trials. It stays in the skill; on sonnet the rule cannot be load bearing, and the ablation shows whether it is on the other four.
 - **Reading the 100% cells:** `etag-canonical-hash`, `put-replay-success` and `delete-idempotent` fail on every compiled trial because their prompts withhold the opinion on purpose (the exact hash, the already-applied PUT, DELETE of an unknown id); the ablation shows whether the rule teaches it. They are not evidence about model capability.
 - **Limits:** one author for prompts and rules; the 20 line-model cells were tested at alpha 0.05 without correction. The smallest margin is `server-owned-not-hashed`: haiku 5 of 15 (threshold 3), swe-2 9 of 19 (threshold 4); the other signals are 100% of compiled trials.
+
+## Iteration A18 - trigger tune run and the description (spec change after seeing results)
+
+- 2026-11-19T12:40:00.000Z **Incident (recorded, nothing deleted):** the first two tune launches (this home and api-design, 1,236 and 1,389 of 1,500 trials done) died with an unhandled rejection when one swe-2-flash call hit the 300 s provider timeout; no run file was written and, because `trigger` had no completion cache, about 2,600 completions were lost. Harness fix (no prompt or oracle change): `trigger` now retries a failing call up to 3 times, records a final failure as an excluded trial (`error`), and accepts `--cache`; test `runTrigger records a provider failure ...`. The re-runs used `--cache <home>/runs/completions-trigger.jsonl`.
+- **Run:** `trigger --split tune`, 5 models, 5 trials, 5 variants (12 cases of the tune half), 1,500 trials, 0 provider errors; `runs/trigger-2026-11-19T12-30-46-337Z.json`. Overall pass rate (n = 60 per cell), shipped description = `full`:
+
+| model | none | baseline | full | no-scope | no-exclusions |
+| --- | --- | --- | --- | --- | --- |
+| haiku-5.5 | .83 | .87 | **1.00** | .78 | .92 |
+| sonnet-5.5 | .78 | .87 | **1.00** | .88 | **1.00** |
+| gpt-6-luna | .78 | .77 | .85 | .78 | **.97** |
+| swe-2 | .78 | .90 | **1.00** | .83 | **1.00** |
+| swe-2-flash | .82 | .87 | .98 | .88 | **1.00** |
+
+- **Clause verdicts** (rate on the cases that target the clause, without -> with): `scope` is load bearing on haiku (.50 -> 1.00) and swe-2 (.50 -> 1.00), not on sonnet, luna and flash (deltas .20); `exclusions` is load bearing on none (haiku .85 -> 1.00, luna .95 -> .90, others 1.00 -> 1.00).
+- **Decision (made after seeing the tune results; the held-out half is untouched):** drop the `exclusions` clause, exactly as for unit-testing (Iteration 4). `no-exclusions` is at least as good as `full` on four of five models (.92 vs 1.00 on haiku is the exception) and its mean is .98 vs .97. The shipped description is now the `scope` clause only, which is the measured `no-exclusions` variant (skill hash `abc4b2bf86cb`, logged as a change; the rule text is unchanged). The mean-level gain over the name-only entry is +.11 to +.21 (full-skill description).
+- **Spec change recorded:** the `api-design` trigger spec lists this skill as a distractor with its shipped description, so that distractor text changed too (see `api-design/PROGRESS.md` A18).
+- **Next:** held-out half, once, on the new description, 10 trials, variant `no-exclusions` only.

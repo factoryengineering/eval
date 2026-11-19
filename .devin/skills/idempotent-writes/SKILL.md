@@ -1,6 +1,6 @@
 ---
 name: idempotent-writes
-description: Opinions for retry-safe and concurrency-safe create, update and delete endpoints on an ASP.NET Core and EF Core API, covering client-chosen ids, ETag and If-Match, and tombstones. Not for read-only endpoints, other frameworks, or general API style.
+description: Opinions for retry-safe and concurrency-safe create, update and delete endpoints on an ASP.NET Core and EF Core API, covering client-chosen ids, ETag and If-Match, and tombstones.
 ---
 Rules for retry-safe write endpoints:
 - Take a client-chosen GUID `id` in the POST body and never generate public ids on the server; the first create answers 201 with `Location` and `ETag`, repeating the same create (same id, same content) answers 200 with the current representation instead of an error, only the same id with different content is 409, and a missing id is 400.

@@ -152,3 +152,35 @@ Signal matrix (H haiku-5.5, S sonnet-5.5, L gpt-6-luna, W swe-2, F swe-2-flash; 
 - **Reading:** four of six cases discriminate (the 428, status-contract, ETag and cancellation-token cases fail on both models in at least 5 of 6 trials). Two do not: `request-bodies-required` passes 5 of 6 trials and `contract-without-entities` passes on sonnet. These are the two lines with no prerequisites, so their prompts equal the naked prompt, and the level 1 baseline had already shown that their failures concentrate on a few models (`request-bodies-required`: sonnet 7 of 21 and nobody else; `no-entity-in-responses`: luna 8 and flash 11 of 21, haiku and sonnet 0; `no-server-owned-fields-in-schemas`: haiku, luna, swe-2 and flash). The pilot is consistent with that reading and does not show a prompt leak: the naked prompt simply does not trigger these failures on sonnet (and on haiku for the body check). The lines stay `signalled` on their other models until the targeted no-skill baseline (5 models, 7 trials) says otherwise.
 - **Limits:** blog only, two models, 3 trials; haiku compile errors hide checks in 4 of its 18 trials.
 - **Consequence for the plan:** `request-bodies-required` rests on one model in the baseline (sonnet 7 of 21), and the pilot saw only 1 failure in 3 sonnet trials, so it is the line most likely to fail the admission rule (4 failures of 21 on at least one model). A targeted no-skill baseline for the two lines costs 6 cases x 5 models x 7 trials = 210 calls (the 12 above are cached) and is not in the approved budget; it is also the first step of their ablation, because the without arm contains the other five rules.
+
+
+## Iteration A17 - targeted no-skill baseline of the two single-model lines
+
+- 2026-11-19T12:05:00.000Z `baseline --cases '^(request-bodies-required|contract-without-entities)-'`, 5 models, 7 trials, 6 cases = 210 trials, no skill; `runs/baseline-2026-11-19T11-59-43-560Z.json`. Method and threshold as in `idempotent-writes/PROGRESS.md` A17 (owned-check failures over compiled trials; provider errors, compile and host failures excluded from n; 4 of 18 to 21, 3 of 10 to 17).
+
+| line | haiku | sonnet | luna | swe-2 | flash | signals on |
+| --- | --- | --- | --- | --- | --- | --- |
+| request-bodies-required | 0/20 | **7/21** | 0/20 | 0/21 | 0/18 | 1 of 5 (sonnet) |
+| contract-without-entities | **7/20** | 0/21 | **11/20** | **10/21** | **13/18** | 4 of 5 |
+
+- **Result:** both lines meet the admission rule. `request-bodies-required` rests on sonnet alone (7 of 21, threshold 4; the other four models never fail it without the skill), exactly as the level 1 baseline showed, so its ablation can be load bearing on one model at most. `contract-without-entities` signals on four models (sonnet passes all 21), which also explains the pilot: sonnet 3/3 and haiku 0/3.
+- **Limits:** 0 provider errors; haiku 1, luna 1 and flash 3 trials did not compile (excluded from n).
+
+
+## Iteration A18 - trigger tune run (no description change)
+
+- 2026-11-19T12:40:00.000Z Same incident, harness fix and design as `idempotent-writes/PROGRESS.md` A18. Run `trigger --split tune`, 5 models, 5 trials, 5 variants, 1,500 trials, 0 provider errors; `runs/trigger-2026-11-19T12-30-25-131Z.json`. Overall pass rate (n = 60 per cell), shipped description = `full`:
+
+| model | none | baseline | full | no-scope | no-exclusions |
+| --- | --- | --- | --- | --- | --- |
+| haiku-5.5 | .82 | **.97** | .90 | .87 | .82 |
+| sonnet-5.5 | .75 | **1.00** | .97 | .78 | **1.00** |
+| gpt-6-luna | .77 | .85 | **.90** | .72 | .87 |
+| swe-2 | .87 | .92 | .93 | .92 | **.97** |
+| swe-2-flash | .88 | **.97** | .95 | .88 | .92 |
+
+- **Clause verdicts** (negatives that target the clause, without -> with): `scope` is load bearing on none by that measure (negatives are rejected even without it, deltas -.20 to 0); it carries the positives instead: recall without -> with the scope clause is haiku .77 -> .97, sonnet .57 -> 1.00, luna .43 -> .87, swe-2 .83 -> 1.00, flash .77 -> 1.00 (the per-clause verdict looks only at negatives, as noted in unit-testing Iteration 4). `exclusions` is load bearing on haiku (.53 -> .87) and neutral or negative elsewhere (sonnet 1.00 -> 1.00, luna .87 -> .93, swe-2 .93 -> .73, flash .67 -> .80).
+- **Observation:** the terse `baseline` description ("Design the HTTP API of ASP.NET Core controllers.") is as good as `full` overall (means .94 vs .93): it has better precision (negatives) and worse recall. The description is not obviously better than a one-line one on this set.
+- **Decision:** no change. The owner's admission policy for rules (one significant model justifies a line) is applied to description clauses here: `exclusions` is load bearing on haiku (13/15 vs 8/15 targeted trials, delta .33), `scope` carries recall on all five models. `idempotent-writes` is treated the same way and drops its `exclusions` clause because it is load bearing on none.
+- **Spec change recorded:** the `idempotent-writes` distractor in `evals/trigger.json` now carries that skill's new shipped description (its exclusions clause was dropped), so the sibling description is the real one (test `the two API trigger specs list each other ...`). The tune numbers above were measured with the previous sibling text; the held-out run uses the new one.
+- **Next:** held-out half, once, on the shipped description, 10 trials, variant `full` only.

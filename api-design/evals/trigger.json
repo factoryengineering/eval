@@ -15,7 +15,7 @@
     },
     {
       "name": "idempotent-writes",
-      "description": "Opinions for retry-safe and concurrency-safe create, update and delete endpoints on an ASP.NET Core and EF Core API, covering client-chosen ids, ETag and If-Match, and tombstones. Not for read-only endpoints, other frameworks, or general API style."
+      "description": "Opinions for retry-safe and concurrency-safe create, update and delete endpoints on an ASP.NET Core and EF Core API, covering client-chosen ids, ETag and If-Match, and tombstones."
     },
     {
       "name": "xunit-tests",
