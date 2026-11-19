@@ -23,12 +23,29 @@ for (const file of ['eval.config.json', 'unit-testing/eval.config.json', 'idempo
   });
 }
 
-test('unit-testing trigger spec: valid split and the description is one of the variants under test', async () => {
-  const { splitProblems, descriptionOf, variantsOf } = await import('../src/trigger.js');
-  const config = JSON.parse(readFileSync('unit-testing/eval.config.json', 'utf8')) as Config & { trigger: string };
-  const spec = JSON.parse(readFileSync(config.trigger, 'utf8')) as import('../src/trigger.js').TriggerSpec;
-  assert.deepEqual(splitProblems(spec), []);
-  const description = descriptionOf(readFileSync(config.skill, 'utf8'));
-  assert.ok(variantsOf(spec).some((v) => v.description === description), 'shipped description is not a measured variant');
-  for (const c of spec.cases.filter((x) => !x.expect)) assert.ok(c.targets.length > 0, `${c.id} should target a clause`);
+for (const file of ['unit-testing/eval.config.json', 'idempotent-writes/eval.config.json', 'api-design/eval.config.json']) {
+  test(`${file}: trigger spec has a valid split, a measured shipped description and targeted negatives`, async () => {
+    const { splitProblems, descriptionOf, variantsOf } = await import('../src/trigger.js');
+    const config = JSON.parse(readFileSync(file, 'utf8')) as Config & { trigger: string };
+    const spec = JSON.parse(readFileSync(config.trigger, 'utf8')) as import('../src/trigger.js').TriggerSpec;
+    assert.deepEqual(splitProblems(spec), []);
+    const description = descriptionOf(readFileSync(config.skill, 'utf8'));
+    assert.ok(variantsOf(spec).some((v) => v.description === description), 'shipped description is not a measured variant');
+    for (const c of spec.cases.filter((x) => !x.expect)) assert.ok(c.targets.length > 0, `${c.id} should target a clause`);
+    for (const split of ['tune', 'holdout'] as const) {
+      const mine = spec.cases.filter((c) => c.split === split);
+      assert.equal(mine.filter((c) => c.expect).length, mine.filter((c) => !c.expect).length, `${split} is balanced`);
+    }
+    assert.ok(spec.distractors.every((d) => d.name !== spec.skillName));
+  });
+}
+
+test('the two API trigger specs list each other as a distractor with the shipped description', async () => {
+  const { descriptionOf } = await import('../src/trigger.js');
+  const homes = { 'idempotent-writes': 'api-design', 'api-design': 'idempotent-writes' } as const;
+  for (const [home, sibling] of Object.entries(homes)) {
+    const spec = JSON.parse(readFileSync(`${home}/evals/trigger.json`, 'utf8')) as import('../src/trigger.js').TriggerSpec;
+    const shipped = descriptionOf(readFileSync(`.devin/skills/${sibling}/SKILL.md`, 'utf8'));
+    assert.equal(spec.distractors.find((d) => d.name === sibling)?.description, shipped, `${home} lists ${sibling} with its real description`);
+  }
 });

@@ -1,7 +1,238 @@
 {
   "skillName": "idempotent-writes",
-  "distractors": [],
-  "clauses": [],
-  "baseline": "",
-  "cases": []
+  "distractors": [
+    {
+      "name": "ef-linq",
+      "description": "Opinions for LINQ queries against an Entity Framework Core DbContext. Not for migrations, model configuration, or raw SQL."
+    },
+    {
+      "name": "ef-migrations",
+      "description": "Create, review and apply Entity Framework Core migrations."
+    },
+    {
+      "name": "ef-modeling",
+      "description": "Configure Entity Framework Core entities, relationships and DbContext options."
+    },
+    {
+      "name": "api-design",
+      "description": "Opinions for the HTTP contract of an ASP.NET Core controller API, covering preconditions, status codes, OpenAPI declarations, and request and response types. Not for write retry or concurrency design, or other frameworks."
+    },
+    {
+      "name": "xunit-tests",
+      "description": "Write xUnit tests for .NET code."
+    },
+    {
+      "name": "react-components",
+      "description": "Generate React components."
+    },
+    {
+      "name": "git-commit",
+      "description": "Write commit messages and commit staged changes."
+    }
+  ],
+  "clauses": [
+    {
+      "id": "scope",
+      "text": "Opinions for retry-safe and concurrency-safe create, update and delete endpoints on an ASP.NET Core and EF Core API, covering client-chosen ids, ETag and If-Match, and tombstones."
+    },
+    {
+      "id": "exclusions",
+      "text": "Not for read-only endpoints, other frameworks, or general API style."
+    }
+  ],
+  "baseline": "Write retry-safe create, update and delete endpoints for ASP.NET Core.",
+  "cases": [
+    {
+      "id": "retry-create-explicit",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "Implement POST /api/orders so a client that retries after a timeout does not create a duplicate order. We use ASP.NET Core controllers and EF Core."
+    },
+    {
+      "id": "optimistic-put-explicit",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Our PUT /api/invoices/{id} sometimes overwrites a concurrent edit. Add optimistic concurrency with an ETag and If-Match to the controller."
+    },
+    {
+      "id": "delete-twice-explicit",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "Make DELETE /api/documents/{id} safe to call twice. The API is ASP.NET Core with EF Core on SQLite."
+    },
+    {
+      "id": "review-create",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Review this create endpoint for retry and concurrency problems:\n```csharp\n[HttpPost]\npublic async Task<IActionResult> Create(OrderDto dto)\n{\n    if (await db.Orders.AnyAsync(o => o.Reference == dto.Reference)) return Conflict();\n    db.Orders.Add(new Order { Id = Guid.NewGuid(), Reference = dto.Reference, Total = dto.Total });\n    await db.SaveChangesAsync();\n    return Ok();\n}\n```"
+    },
+    {
+      "id": "duplicate-race-fix",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "Two clients posting the same order id at the same moment sometimes make our create endpoint return a 500 from a unique index violation. Fix the controller."
+    },
+    {
+      "id": "flaky-network-oblique",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Mobile clients on flaky networks resend requests, and our ticket endpoints (create, update, delete) misbehave when that happens. Make them tolerate it."
+    },
+    {
+      "id": "delete-404-fix",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "Our DELETE endpoint returns 404 the second time a client calls it, and the mobile app shows that as an error. Fix it:\n```csharp\n[HttpDelete(\"{id}\")]\npublic async Task<IActionResult> Delete(Guid id)\n{\n    var ticket = await db.Tickets.FindAsync(id);\n    if (ticket is null) return NotFound();\n    db.Tickets.Remove(ticket);\n    await db.SaveChangesAsync();\n    return NoContent();\n}\n```"
+    },
+    {
+      "id": "lost-update-design",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Design the update endpoint for shipments so two dispatchers editing the same shipment cannot silently overwrite each other. ASP.NET Core and EF Core."
+    },
+    {
+      "id": "etag-from-fields",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "Compute the ETag for our Customer resource from its writable fields. The LoginCount and LastSeenAt columns are maintained by the server and must not change it."
+    },
+    {
+      "id": "noop-put-412",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "When a client retries a PUT that already succeeded, our endpoint answers 412 because the If-Match is stale. The retry should succeed. Fix it."
+    },
+    {
+      "id": "soft-delete-tombstone",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "Change our delete endpoints from removing the row to keeping a tombstone, so repeated deletes and a PUT racing a DELETE behave consistently."
+    },
+    {
+      "id": "crud-safe-controllers",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Write the create, update and delete controller actions for a Warehouse resource with EF Core. They have to be safe under client retries and concurrent edits."
+    },
+    {
+      "id": "list-endpoint",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "tune",
+      "prompt": "Write a GET endpoint that lists products with paging and filtering. ASP.NET Core controllers and EF Core."
+    },
+    {
+      "id": "express-idempotency",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "holdout",
+      "prompt": "Make the POST handler in our Express.js API idempotent with an Idempotency-Key header. The store is Postgres."
+    },
+    {
+      "id": "django-create",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "tune",
+      "prompt": "Make the create view in our Django REST framework API safe against duplicate submissions."
+    },
+    {
+      "id": "route-naming",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "holdout",
+      "prompt": "Rename the routes of our REST API so they follow one naming convention: plural nouns, kebab-case, no verbs."
+    },
+    {
+      "id": "openapi-statuses",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "tune",
+      "prompt": "Make the OpenAPI document of OrdersController declare ProducesResponseType for every status the actions return, with ProblemDetails for the errors."
+    },
+    {
+      "id": "cancellation-token",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "holdout",
+      "prompt": "Add a CancellationToken parameter to every action in this controller and pass it to the EF Core calls."
+    },
+    {
+      "id": "dto-not-entity",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "tune",
+      "prompt": "Our controllers return EF entities directly. Introduce response DTOs for them."
+    },
+    {
+      "id": "fluent-config",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "holdout",
+      "prompt": "Configure the Post to Blog relationship with the Fluent API and a cascade delete."
+    },
+    {
+      "id": "migration",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "tune",
+      "prompt": "Create an EF Core migration for the new Customer.Phone column."
+    },
+    {
+      "id": "review-linq",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "holdout",
+      "prompt": "Review this for problems:\n```csharp\nvar orders = db.Orders.ToList().Where(o => o.Total > 100);\n```"
+    },
+    {
+      "id": "polly-client-retry",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "tune",
+      "prompt": "Add Polly retry with exponential backoff to the HttpClient calls our service makes to the payment provider."
+    },
+    {
+      "id": "queue-consumer",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "holdout",
+      "prompt": "Make our Azure Service Bus message consumer ignore duplicate messages."
+    }
+  ]
 }

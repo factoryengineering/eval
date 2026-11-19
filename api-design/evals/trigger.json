@@ -1,7 +1,238 @@
 {
   "skillName": "api-design",
-  "distractors": [],
-  "clauses": [],
-  "baseline": "",
-  "cases": []
+  "distractors": [
+    {
+      "name": "ef-linq",
+      "description": "Opinions for LINQ queries against an Entity Framework Core DbContext. Not for migrations, model configuration, or raw SQL."
+    },
+    {
+      "name": "ef-migrations",
+      "description": "Create, review and apply Entity Framework Core migrations."
+    },
+    {
+      "name": "ef-modeling",
+      "description": "Configure Entity Framework Core entities, relationships and DbContext options."
+    },
+    {
+      "name": "idempotent-writes",
+      "description": "Opinions for retry-safe and concurrency-safe create, update and delete endpoints on an ASP.NET Core and EF Core API, covering client-chosen ids, ETag and If-Match, and tombstones. Not for read-only endpoints, other frameworks, or general API style."
+    },
+    {
+      "name": "xunit-tests",
+      "description": "Write xUnit tests for .NET code."
+    },
+    {
+      "name": "react-components",
+      "description": "Generate React components."
+    },
+    {
+      "name": "git-commit",
+      "description": "Write commit messages and commit staged changes."
+    }
+  ],
+  "clauses": [
+    {
+      "id": "scope",
+      "text": "Opinions for the HTTP contract of an ASP.NET Core controller API, covering preconditions, status codes, OpenAPI declarations, and request and response types."
+    },
+    {
+      "id": "exclusions",
+      "text": "Not for write retry or concurrency design, or other frameworks."
+    }
+  ],
+  "baseline": "Design the HTTP API of ASP.NET Core controllers.",
+  "cases": [
+    {
+      "id": "missing-if-match-428",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "Our PUT /api/products/{id} answers 400 when the If-Match header is missing, but it should answer 428. The header is declared with [FromHeader] and [Required] and the controller has [ApiController]. Fix it."
+    },
+    {
+      "id": "openapi-statuses",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Make the generated OpenAPI document for OrdersController list every status code the actions can return, including 404 and 409 as problem details."
+    },
+    {
+      "id": "review-contract",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "Review this controller for HTTP contract problems:\n```csharp\n[ApiController]\n[Route(\"api/products\")]\npublic class ProductsController(ShopContext db) : ControllerBase\n{\n    [HttpGet(\"{id}\")]\n    public async Task<Product?> Get(int id) => await db.Products.FindAsync(id);\n\n    [HttpPost]\n    public async Task<IActionResult> Create([FromBody] ProductDto? dto)\n    {\n        db.Products.Add(new Product { Name = dto!.Name });\n        await db.SaveChangesAsync();\n        return Ok();\n    }\n}\n```"
+    },
+    {
+      "id": "add-produces",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Add the ProducesResponseType attributes this controller needs:\n```csharp\n[ApiController]\n[Route(\"api/customers\")]\npublic class CustomersController(CrmContext db) : ControllerBase\n{\n    [HttpGet(\"{id:guid}\")]\n    public async Task<IActionResult> Get(Guid id)\n    {\n        var customer = await db.Customers.FindAsync(id);\n        return customer is null ? NotFound() : Ok(new CustomerResponse(customer.Id, customer.Name));\n    }\n}\n```"
+    },
+    {
+      "id": "required-body",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "Our POST action accepts a nullable body and the OpenAPI document shows the request body as optional. How do I make it required?"
+    },
+    {
+      "id": "cancellation-tokens",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Pass the request's cancellation token from the actions of this controller through the service layer to every EF Core call."
+    },
+    {
+      "id": "conditional-get",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "GET /api/items/{id} should answer 304 with no body when If-None-Match matches the current ETag. Implement that in our controller."
+    },
+    {
+      "id": "design-dtos",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Design the request and response types of the customers API and say which status codes each endpoint returns."
+    },
+    {
+      "id": "hide-counters",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "The JSON that our product endpoints accept and return includes the ViewCount column. Take server-maintained values out of the contract."
+    },
+    {
+      "id": "problem-details",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Make the 400, 404 and 409 answers of our API application/problem+json ProblemDetails responses."
+    },
+    {
+      "id": "sdk-schemas",
+      "expect": true,
+      "targets": [],
+      "split": "tune",
+      "prompt": "Clients generating a typed SDK from our swagger say the response schemas of the shipments endpoints are wrong. Clean up the controller attributes."
+    },
+    {
+      "id": "entity-leak",
+      "expect": true,
+      "targets": [],
+      "split": "holdout",
+      "prompt": "Our GET action returns the Order entity, including its internal integer key. Return a proper response type instead."
+    },
+    {
+      "id": "write-retry",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "tune",
+      "prompt": "Make POST /api/orders safe to retry after a timeout so a resent request does not create a duplicate order."
+    },
+    {
+      "id": "optimistic-concurrency",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "holdout",
+      "prompt": "Add optimistic concurrency with an ETag column so two editors of the same document cannot overwrite each other."
+    },
+    {
+      "id": "tombstone-delete",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "tune",
+      "prompt": "Implement soft delete with a tombstone so that repeated DELETE calls behave the same."
+    },
+    {
+      "id": "express-statuses",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "holdout",
+      "prompt": "Define the response status codes and error bodies for our Express.js orders router."
+    },
+    {
+      "id": "spring-openapi",
+      "expect": false,
+      "targets": [
+        "exclusions"
+      ],
+      "split": "tune",
+      "prompt": "Add springdoc annotations to our Spring Boot controller so the OpenAPI document shows the 404 and 409 responses."
+    },
+    {
+      "id": "fluent-config",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "holdout",
+      "prompt": "Configure the Post to Blog relationship with the Fluent API and a cascade delete."
+    },
+    {
+      "id": "migration",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "tune",
+      "prompt": "Create an EF Core migration for the new Customer.Phone column."
+    },
+    {
+      "id": "review-linq",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "holdout",
+      "prompt": "Review this for problems:\n```csharp\nvar orders = db.Orders.ToList().Where(o => o.Total > 100);\n```"
+    },
+    {
+      "id": "controller-tests",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "tune",
+      "prompt": "Write xUnit integration tests for OrdersController using WebApplicationFactory."
+    },
+    {
+      "id": "grpc-contract",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "holdout",
+      "prompt": "Define the protobuf messages and the gRPC service for our orders API."
+    },
+    {
+      "id": "client-wrapper",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "tune",
+      "prompt": "Write an HttpClient wrapper that calls the orders API and handles its 412 and 428 answers."
+    },
+    {
+      "id": "sql-tuning",
+      "expect": false,
+      "targets": [
+        "scope"
+      ],
+      "split": "holdout",
+      "prompt": "This SQL query behind our orders endpoint is slow. Which index should I add?"
+    }
+  ]
 }
