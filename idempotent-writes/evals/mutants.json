@@ -1485,5 +1485,68 @@
     "expectedFailures": [
       "canonical-nfd-strings-same-etag-as-nfc-and-replay-succeeds"
     ]
+  },
+  {
+    "name": "blog-guid-primary-key",
+    "file": "Entities.cs",
+    "find": "    public int Id { get; set; }",
+    "replace": "    public Guid Id { get; set; }",
+    "extra": [
+      {
+        "file": "Entities.cs",
+        "find": "    public int BlogId { get; set; }",
+        "replace": "    public Guid BlogId { get; set; }"
+      }
+    ],
+    "expectedFailures": [],
+    "staticExpectedFailures": [
+      "internal-key-int-hidden"
+    ]
+  },
+  {
+    "name": "logistics-guid-primary-key",
+    "file": "Entities.cs",
+    "find": "    public int Id { get; set; }",
+    "replace": "    public Guid Id { get; set; }",
+    "extra": [
+      {
+        "file": "Entities.cs",
+        "find": "    public int DepotId { get; set; }",
+        "replace": "    public Guid DepotId { get; set; }"
+      }
+    ],
+    "domain": "logistics",
+    "expectedFailures": [],
+    "staticExpectedFailures": [
+      "internal-key-int-hidden"
+    ]
+  },
+  {
+    "name": "logistics-hash-includes-server-owned",
+    "file": "Service.cs",
+    "find": "var (consignment, ownerId) = await Find(id, cancellationToken);\n        return new Stored<ConsignmentResponse>(ToResponse(consignment, ownerId), consignment.ETag, false);",
+    "replace": "var (consignment, ownerId) = await Find(id, cancellationToken);\n        var withDownloads = Representation.Hash((\"id\", consignment.PublicId), (\"warehouseId\", ownerId), (\"reference\", consignment.Reference), (\"weightKg\", consignment.WeightKg), (\"fragile\", consignment.Fragile), (\"downloadCount\", consignment.DownloadCount));\n        return new Stored<ConsignmentResponse>(ToResponse(consignment, ownerId), withDownloads, false);",
+    "domain": "logistics",
+    "expectedFailures": [
+      "canonical-changing-any-writable-field-changes-etag",
+      "canonical-escaped-characters-hash-and-round-trip",
+      "canonical-etag-is-stable-across-gets-and-no-op-put",
+      "canonical-nfd-strings-same-etag-as-nfc-and-replay-succeeds",
+      "canonical-property-order-does-not-change-etag",
+      "canonical-uppercase-guids-same-etag-and-identity",
+      "canonical-whitespace-does-not-change-etag",
+      "create-succeeds",
+      "lost-response-put-retry-succeeds",
+      "race-child-create-same-id-different-parent-one-conflicts",
+      "race-create-same-id-different-body-one-conflicts",
+      "race-create-same-id-same-body-both-succeed",
+      "race-put-different-body-same-etag-one-precondition-failed",
+      "race-put-same-body-same-etag-both-succeed",
+      "race-put-then-delete-same-etag-is-serializable",
+      "read-matching-if-none-match-is-not-modified",
+      "read-returns-representation-and-etag",
+      "replace-with-current-if-match-updates",
+      "server-owned-change-does-not-change-etag"
+    ]
   }
 ]

@@ -34,13 +34,10 @@
     }
   },
   {
-    "id": "etag-content-hash",
+    "id": "etag-canonical-hash",
     "provisional": true,
-    "text": "The ETag is a canonical hash of the client-writable fields only; server-owned values never enter it and spellings of the same content hash alike.",
+    "text": "The ETag is the hash of a canonical form built from the parsed client-writable values, so spellings of the same content hash alike.",
     "owns": [
-      "scenario:server-owned-change-does-not-change-etag",
-      "scenario:server-owned-change-does-not-invalidate-if-match",
-      "scenario:server-owned-field-is-absent-from-representation",
       "scenario:canonical-property-order-does-not-change-etag",
       "scenario:canonical-whitespace-does-not-change-etag",
       "scenario:canonical-uppercase-guids-same-etag-and-identity",
@@ -48,9 +45,6 @@
       "scenario:canonical-changing-any-writable-field-changes-etag",
       "scenario:canonical-number-spellings-same-etag",
       "scenario:canonical-nfd-strings-same-etag-as-nfc-and-replay-succeeds"
-    ],
-    "monitors": [
-      "static:server-owned-not-concurrency-token"
     ],
     "needs": [
       "create-id",
@@ -63,18 +57,72 @@
       "put-428",
       "put-already"
     ],
-    "withheld": "canonical|normaliz|NFC|spelling|SHA-256|base64|unpadded|server-owned values|never part|writable|escape",
+    "withheld": "canonical|normaliz|NFC|spelling|SHA-256|base64|unpadded|writable|escape",
     "mutants": {
       "blog": [
-        "hash-includes-server-owned",
-        "etag-property-order-sensitive"
+        "etag-property-order-sensitive",
+        "etag-raw-body-hash"
       ],
       "support": [
-        "support-etag-property-order-sensitive",
-        "support-server-owned-concurrency-token"
+        "support-etag-property-order-sensitive"
       ],
       "logistics": [
         "logistics-etag-no-nfc"
+      ]
+    }
+  },
+  {
+    "id": "server-owned-not-hashed",
+    "provisional": true,
+    "text": "Server-owned values never enter the representation or the ETag, and changing them never invalidates an If-Match.",
+    "owns": [
+      "scenario:server-owned-change-does-not-change-etag",
+      "scenario:server-owned-change-does-not-invalidate-if-match",
+      "scenario:server-owned-field-is-absent-from-representation"
+    ],
+    "monitors": [
+      "static:server-owned-not-concurrency-token"
+    ],
+    "needs": [
+      "create-id",
+      "create-status",
+      "create-replay",
+      "read-basic",
+      "read-etag",
+      "etag-loose",
+      "put-update"
+    ],
+    "withheld": "server-owned values|never part|never changes the ETag|invalidates an If-Match|counters, timestamps",
+    "mutants": {
+      "blog": [
+        "hash-includes-server-owned"
+      ],
+      "support": [
+        "support-server-owned-concurrency-token"
+      ],
+      "logistics": [
+        "logistics-hash-includes-server-owned"
+      ]
+    }
+  },
+  {
+    "id": "internal-int-key",
+    "text": "Every entity has an internal int primary key and a separate public GUID property; the int key is used for foreign keys and never leaves the service.",
+    "owns": [
+      "static:internal-key-int-hidden"
+    ],
+    "needs": [],
+    "withheld": "internal (int|key)|int primary key|integer primary key|surrogate|primary key|never leaves",
+    "mutants": {
+      "blog": [
+        "blog-guid-primary-key",
+        "int-id-in-route"
+      ],
+      "support": [
+        "guid-primary-key"
+      ],
+      "logistics": [
+        "logistics-guid-primary-key"
       ]
     }
   },

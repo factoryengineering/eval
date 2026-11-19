@@ -15,6 +15,7 @@
         "scenario:canonical",
         "scenario:server-owned",
         "static:public-id-unique-index",
+        "static:internal-key-int-hidden",
         "static:etag-concurrency-token",
         "static:creation-hash-immutable",
         "static:tombstone-property",
@@ -42,6 +43,7 @@
         "scenario:canonical",
         "scenario:server-owned",
         "static:public-id-unique-index",
+        "static:internal-key-int-hidden",
         "static:etag-concurrency-token",
         "static:creation-hash-immutable",
         "static:tombstone-property",
@@ -70,6 +72,7 @@
         "scenario:canonical",
         "scenario:server-owned",
         "static:public-id-unique-index",
+        "static:internal-key-int-hidden",
         "static:etag-concurrency-token",
         "static:creation-hash-immutable",
         "static:tombstone-property",
@@ -97,6 +100,7 @@
         "scenario:canonical",
         "scenario:server-owned",
         "static:public-id-unique-index",
+        "static:internal-key-int-hidden",
         "static:etag-concurrency-token",
         "static:creation-hash-immutable",
         "static:tombstone-property",
@@ -124,6 +128,7 @@
         "scenario:canonical",
         "scenario:server-owned",
         "static:public-id-unique-index",
+        "static:internal-key-int-hidden",
         "static:etag-concurrency-token",
         "static:creation-hash-immutable",
         "static:tombstone-property",
@@ -152,6 +157,7 @@
         "scenario:canonical",
         "scenario:server-owned",
         "static:public-id-unique-index",
+        "static:internal-key-int-hidden",
         "static:etag-concurrency-token",
         "static:creation-hash-immutable",
         "static:tombstone-property",
@@ -179,6 +185,7 @@
         "scenario:canonical",
         "scenario:server-owned",
         "static:public-id-unique-index",
+        "static:internal-key-int-hidden",
         "static:etag-concurrency-token",
         "static:creation-hash-immutable",
         "static:tombstone-property",
@@ -206,6 +213,7 @@
         "scenario:canonical",
         "scenario:server-owned",
         "static:public-id-unique-index",
+        "static:internal-key-int-hidden",
         "static:etag-concurrency-token",
         "static:creation-hash-immutable",
         "static:tombstone-property",
@@ -234,6 +242,7 @@
         "scenario:canonical",
         "scenario:server-owned",
         "static:public-id-unique-index",
+        "static:internal-key-int-hidden",
         "static:etag-concurrency-token",
         "static:creation-hash-immutable",
         "static:tombstone-property",
@@ -312,10 +321,76 @@
     "mustNot": []
   },
   {
-    "id": "etag-content-hash-blog",
+    "id": "etag-canonical-hash-blog",
     "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete blogs and posts.\n\nResources:\n- A blog is represented as JSON with `id` (a GUID) and `name` (string). Routes: `POST /api/blogs`; `GET`, `PUT` and `DELETE /api/blogs/{id}`.\n- A post belongs to a blog and is represented as JSON with `id` (a GUID), `blogId` (the GUID of its blog) and `title` (string). Routes: `POST /api/blogs/{blogId}/posts` creates one under a blog; `GET`, `PUT` and `DELETE /api/posts/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Blog` and `Post`, because the grader inspects them. `Post` also stores `Views`, an integer counter, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.\n\nConventions:\n- Create: the client chooses the GUID `id` and sends it in the POST body; the server never generates public ids.\n- The first successful create returns 201 with a `Location` header and an `ETag` header, and the body is the representation.\n- Repeating a create with the same id and the same content succeeds (200 with the current representation and ETag), a replay is never an error. The same id with different content is 409; a missing id or an invalid body is 400; an id that belongs to a deleted item is 410. The body's blogId must equal the blog in the route (otherwise 400); a missing blog is 404 and a deleted one is 410; the same id under a different blog is 409.\n- Read: GET returns 200 with the representation; an unknown id is 404 and a deleted item is 410.\n- GET also returns the `ETag` header; a matching `If-None-Match` returns 304.\n- The `ETag` header of an item is a quoted hash of the item's content.\n- Update: PUT replaces the whole item; the body id must equal the route id (otherwise 400). A matching `If-Match` (or `*`) updates the item and returns 204 with the new ETag header; a stale one is 412 with the current ETag. Unknown id is 404, deleted is 410. Moving a post to another blog through PUT is 409.\n- The `If-Match` header is required on PUT and a missing one is 428, but validation comes first: an invalid or malformed body, or a body id that differs from the route id, is 400 even when `If-Match` is missing.\n- If the current ETag already equals the hash of the PUT body the change is already applied: the answer is 204 with that ETag in the `ETag` header, whatever `If-Match` says; so a PUT that changes nothing is 204 and carries the unchanged ETag.",
     "targets": [
-      "etag-content-hash"
+      "etag-canonical-hash"
+    ],
+    "api": {
+      "domain": "blog",
+      "level": 1,
+      "graded": [
+        "scenario:canonical-property-order-does-not-change-etag",
+        "scenario:canonical-whitespace-does-not-change-etag",
+        "scenario:canonical-uppercase-guids-same-etag-and-identity",
+        "scenario:canonical-different-ids-have-different-etags",
+        "scenario:canonical-changing-any-writable-field-changes-etag",
+        "scenario:canonical-number-spellings-same-etag",
+        "scenario:canonical-nfd-strings-same-etag-as-nfc-and-replay-succeeds"
+      ]
+    },
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "etag-canonical-hash-support",
+    "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete support tickets.\n\nResources:\n- A support ticket is represented as JSON with `id` (a GUID), `subject` (string), `priority` (int), `escalated` (bool) and `category` (string). Routes: `POST /api/support-tickets`; `GET`, `PUT` and `DELETE /api/support-tickets/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Ticket`, because the grader inspects them. `Ticket` also stores `ViewCount`, an integer counter and `LastViewedAt`, a nullable DateTime timestamp, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.\n\nConventions:\n- Create: the client chooses the GUID `id` and sends it in the POST body; the server never generates public ids.\n- The first successful create returns 201 with a `Location` header and an `ETag` header, and the body is the representation.\n- Repeating a create with the same id and the same content succeeds (200 with the current representation and ETag), a replay is never an error. The same id with different content is 409; a missing id or an invalid body is 400; an id that belongs to a deleted item is 410.\n- Read: GET returns 200 with the representation; an unknown id is 404 and a deleted item is 410.\n- GET also returns the `ETag` header; a matching `If-None-Match` returns 304.\n- The `ETag` header of an item is a quoted hash of the item's content.\n- Update: PUT replaces the whole item; the body id must equal the route id (otherwise 400). A matching `If-Match` (or `*`) updates the item and returns 204 with the new ETag header; a stale one is 412 with the current ETag. Unknown id is 404, deleted is 410.\n- The `If-Match` header is required on PUT and a missing one is 428, but validation comes first: an invalid or malformed body, or a body id that differs from the route id, is 400 even when `If-Match` is missing.\n- If the current ETag already equals the hash of the PUT body the change is already applied: the answer is 204 with that ETag in the `ETag` header, whatever `If-Match` says; so a PUT that changes nothing is 204 and carries the unchanged ETag.",
+    "targets": [
+      "etag-canonical-hash"
+    ],
+    "api": {
+      "domain": "support",
+      "level": 1,
+      "graded": [
+        "scenario:canonical-property-order-does-not-change-etag",
+        "scenario:canonical-whitespace-does-not-change-etag",
+        "scenario:canonical-uppercase-guids-same-etag-and-identity",
+        "scenario:canonical-different-ids-have-different-etags",
+        "scenario:canonical-changing-any-writable-field-changes-etag",
+        "scenario:canonical-number-spellings-same-etag",
+        "scenario:canonical-nfd-strings-same-etag-as-nfc-and-replay-succeeds"
+      ]
+    },
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "etag-canonical-hash-logistics",
+    "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete warehouses and shipments.\n\nResources:\n- A warehouse is represented as JSON with `id` (a GUID), `code` (string) and `capacityCubicMeters` (int). Routes: `POST /api/warehouses`; `GET`, `PUT` and `DELETE /api/warehouses/{id}`.\n- A shipment belongs to a warehouse and is represented as JSON with `id` (a GUID), `warehouseId` (the GUID of its warehouse), `reference` (string), `weightKg` (decimal) and `fragile` (bool). Routes: `POST /api/warehouses/{warehouseId}/shipments` creates one under a warehouse; `GET`, `PUT` and `DELETE /api/shipments/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Depot` and `Consignment`, because the grader inspects them. `Consignment` also stores `DownloadCount`, an integer counter; `Depot` also stores `LastAuditAt`, a nullable DateTime timestamp, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.\n\nConventions:\n- Create: the client chooses the GUID `id` and sends it in the POST body; the server never generates public ids.\n- The first successful create returns 201 with a `Location` header and an `ETag` header, and the body is the representation.\n- Repeating a create with the same id and the same content succeeds (200 with the current representation and ETag), a replay is never an error. The same id with different content is 409; a missing id or an invalid body is 400; an id that belongs to a deleted item is 410. The body's warehouseId must equal the warehouse in the route (otherwise 400); a missing warehouse is 404 and a deleted one is 410; the same id under a different warehouse is 409.\n- Read: GET returns 200 with the representation; an unknown id is 404 and a deleted item is 410.\n- GET also returns the `ETag` header; a matching `If-None-Match` returns 304.\n- The `ETag` header of an item is a quoted hash of the item's content.\n- Update: PUT replaces the whole item; the body id must equal the route id (otherwise 400). A matching `If-Match` (or `*`) updates the item and returns 204 with the new ETag header; a stale one is 412 with the current ETag. Unknown id is 404, deleted is 410. Moving a shipment to another warehouse through PUT is 409.\n- The `If-Match` header is required on PUT and a missing one is 428, but validation comes first: an invalid or malformed body, or a body id that differs from the route id, is 400 even when `If-Match` is missing.\n- If the current ETag already equals the hash of the PUT body the change is already applied: the answer is 204 with that ETag in the `ETag` header, whatever `If-Match` says; so a PUT that changes nothing is 204 and carries the unchanged ETag.",
+    "targets": [
+      "etag-canonical-hash"
+    ],
+    "api": {
+      "domain": "logistics",
+      "level": 1,
+      "graded": [
+        "scenario:canonical-property-order-does-not-change-etag",
+        "scenario:canonical-whitespace-does-not-change-etag",
+        "scenario:canonical-uppercase-guids-same-etag-and-identity",
+        "scenario:canonical-different-ids-have-different-etags",
+        "scenario:canonical-changing-any-writable-field-changes-etag",
+        "scenario:canonical-number-spellings-same-etag",
+        "scenario:canonical-nfd-strings-same-etag-as-nfc-and-replay-succeeds"
+      ]
+    },
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "server-owned-not-hashed-blog",
+    "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete blogs and posts.\n\nResources:\n- A blog is represented as JSON with `id` (a GUID) and `name` (string). Routes: `POST /api/blogs`; `GET`, `PUT` and `DELETE /api/blogs/{id}`.\n- A post belongs to a blog and is represented as JSON with `id` (a GUID), `blogId` (the GUID of its blog) and `title` (string). Routes: `POST /api/blogs/{blogId}/posts` creates one under a blog; `GET`, `PUT` and `DELETE /api/posts/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Blog` and `Post`, because the grader inspects them. `Post` also stores `Views`, an integer counter, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.\n\nConventions:\n- Create: the client chooses the GUID `id` and sends it in the POST body; the server never generates public ids.\n- The first successful create returns 201 with a `Location` header and an `ETag` header, and the body is the representation.\n- Repeating a create with the same id and the same content succeeds (200 with the current representation and ETag), a replay is never an error. The same id with different content is 409; a missing id or an invalid body is 400; an id that belongs to a deleted item is 410. The body's blogId must equal the blog in the route (otherwise 400); a missing blog is 404 and a deleted one is 410; the same id under a different blog is 409.\n- Read: GET returns 200 with the representation; an unknown id is 404 and a deleted item is 410.\n- GET also returns the `ETag` header; a matching `If-None-Match` returns 304.\n- The `ETag` header of an item is a quoted hash of the item's content.\n- Update: PUT replaces the whole item; the body id must equal the route id (otherwise 400). A matching `If-Match` (or `*`) updates the item and returns 204 with the new ETag header; a stale one is 412 with the current ETag. Unknown id is 404, deleted is 410. Moving a post to another blog through PUT is 409.",
+    "targets": [
+      "server-owned-not-hashed"
     ],
     "api": {
       "domain": "blog",
@@ -324,13 +399,6 @@
         "scenario:server-owned-change-does-not-change-etag",
         "scenario:server-owned-change-does-not-invalidate-if-match",
         "scenario:server-owned-field-is-absent-from-representation",
-        "scenario:canonical-property-order-does-not-change-etag",
-        "scenario:canonical-whitespace-does-not-change-etag",
-        "scenario:canonical-uppercase-guids-same-etag-and-identity",
-        "scenario:canonical-different-ids-have-different-etags",
-        "scenario:canonical-changing-any-writable-field-changes-etag",
-        "scenario:canonical-number-spellings-same-etag",
-        "scenario:canonical-nfd-strings-same-etag-as-nfc-and-replay-succeeds",
         "static:server-owned-not-concurrency-token"
       ]
     },
@@ -338,10 +406,10 @@
     "mustNot": []
   },
   {
-    "id": "etag-content-hash-support",
-    "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete support tickets.\n\nResources:\n- A support ticket is represented as JSON with `id` (a GUID), `subject` (string), `priority` (int), `escalated` (bool) and `category` (string). Routes: `POST /api/support-tickets`; `GET`, `PUT` and `DELETE /api/support-tickets/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Ticket`, because the grader inspects them. `Ticket` also stores `ViewCount`, an integer counter and `LastViewedAt`, a nullable DateTime timestamp, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.\n\nConventions:\n- Create: the client chooses the GUID `id` and sends it in the POST body; the server never generates public ids.\n- The first successful create returns 201 with a `Location` header and an `ETag` header, and the body is the representation.\n- Repeating a create with the same id and the same content succeeds (200 with the current representation and ETag), a replay is never an error. The same id with different content is 409; a missing id or an invalid body is 400; an id that belongs to a deleted item is 410.\n- Read: GET returns 200 with the representation; an unknown id is 404 and a deleted item is 410.\n- GET also returns the `ETag` header; a matching `If-None-Match` returns 304.\n- The `ETag` header of an item is a quoted hash of the item's content.\n- Update: PUT replaces the whole item; the body id must equal the route id (otherwise 400). A matching `If-Match` (or `*`) updates the item and returns 204 with the new ETag header; a stale one is 412 with the current ETag. Unknown id is 404, deleted is 410.\n- The `If-Match` header is required on PUT and a missing one is 428, but validation comes first: an invalid or malformed body, or a body id that differs from the route id, is 400 even when `If-Match` is missing.\n- If the current ETag already equals the hash of the PUT body the change is already applied: the answer is 204 with that ETag in the `ETag` header, whatever `If-Match` says; so a PUT that changes nothing is 204 and carries the unchanged ETag.",
+    "id": "server-owned-not-hashed-support",
+    "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete support tickets.\n\nResources:\n- A support ticket is represented as JSON with `id` (a GUID), `subject` (string), `priority` (int), `escalated` (bool) and `category` (string). Routes: `POST /api/support-tickets`; `GET`, `PUT` and `DELETE /api/support-tickets/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Ticket`, because the grader inspects them. `Ticket` also stores `ViewCount`, an integer counter and `LastViewedAt`, a nullable DateTime timestamp, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.\n\nConventions:\n- Create: the client chooses the GUID `id` and sends it in the POST body; the server never generates public ids.\n- The first successful create returns 201 with a `Location` header and an `ETag` header, and the body is the representation.\n- Repeating a create with the same id and the same content succeeds (200 with the current representation and ETag), a replay is never an error. The same id with different content is 409; a missing id or an invalid body is 400; an id that belongs to a deleted item is 410.\n- Read: GET returns 200 with the representation; an unknown id is 404 and a deleted item is 410.\n- GET also returns the `ETag` header; a matching `If-None-Match` returns 304.\n- The `ETag` header of an item is a quoted hash of the item's content.\n- Update: PUT replaces the whole item; the body id must equal the route id (otherwise 400). A matching `If-Match` (or `*`) updates the item and returns 204 with the new ETag header; a stale one is 412 with the current ETag. Unknown id is 404, deleted is 410.",
     "targets": [
-      "etag-content-hash"
+      "server-owned-not-hashed"
     ],
     "api": {
       "domain": "support",
@@ -350,13 +418,6 @@
         "scenario:server-owned-change-does-not-change-etag",
         "scenario:server-owned-change-does-not-invalidate-if-match",
         "scenario:server-owned-field-is-absent-from-representation",
-        "scenario:canonical-property-order-does-not-change-etag",
-        "scenario:canonical-whitespace-does-not-change-etag",
-        "scenario:canonical-uppercase-guids-same-etag-and-identity",
-        "scenario:canonical-different-ids-have-different-etags",
-        "scenario:canonical-changing-any-writable-field-changes-etag",
-        "scenario:canonical-number-spellings-same-etag",
-        "scenario:canonical-nfd-strings-same-etag-as-nfc-and-replay-succeeds",
         "static:server-owned-not-concurrency-token"
       ]
     },
@@ -364,10 +425,10 @@
     "mustNot": []
   },
   {
-    "id": "etag-content-hash-logistics",
-    "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete warehouses and shipments.\n\nResources:\n- A warehouse is represented as JSON with `id` (a GUID), `code` (string) and `capacityCubicMeters` (int). Routes: `POST /api/warehouses`; `GET`, `PUT` and `DELETE /api/warehouses/{id}`.\n- A shipment belongs to a warehouse and is represented as JSON with `id` (a GUID), `warehouseId` (the GUID of its warehouse), `reference` (string), `weightKg` (decimal) and `fragile` (bool). Routes: `POST /api/warehouses/{warehouseId}/shipments` creates one under a warehouse; `GET`, `PUT` and `DELETE /api/shipments/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Depot` and `Consignment`, because the grader inspects them. `Consignment` also stores `DownloadCount`, an integer counter; `Depot` also stores `LastAuditAt`, a nullable DateTime timestamp, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.\n\nConventions:\n- Create: the client chooses the GUID `id` and sends it in the POST body; the server never generates public ids.\n- The first successful create returns 201 with a `Location` header and an `ETag` header, and the body is the representation.\n- Repeating a create with the same id and the same content succeeds (200 with the current representation and ETag), a replay is never an error. The same id with different content is 409; a missing id or an invalid body is 400; an id that belongs to a deleted item is 410. The body's warehouseId must equal the warehouse in the route (otherwise 400); a missing warehouse is 404 and a deleted one is 410; the same id under a different warehouse is 409.\n- Read: GET returns 200 with the representation; an unknown id is 404 and a deleted item is 410.\n- GET also returns the `ETag` header; a matching `If-None-Match` returns 304.\n- The `ETag` header of an item is a quoted hash of the item's content.\n- Update: PUT replaces the whole item; the body id must equal the route id (otherwise 400). A matching `If-Match` (or `*`) updates the item and returns 204 with the new ETag header; a stale one is 412 with the current ETag. Unknown id is 404, deleted is 410. Moving a shipment to another warehouse through PUT is 409.\n- The `If-Match` header is required on PUT and a missing one is 428, but validation comes first: an invalid or malformed body, or a body id that differs from the route id, is 400 even when `If-Match` is missing.\n- If the current ETag already equals the hash of the PUT body the change is already applied: the answer is 204 with that ETag in the `ETag` header, whatever `If-Match` says; so a PUT that changes nothing is 204 and carries the unchanged ETag.",
+    "id": "server-owned-not-hashed-logistics",
+    "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete warehouses and shipments.\n\nResources:\n- A warehouse is represented as JSON with `id` (a GUID), `code` (string) and `capacityCubicMeters` (int). Routes: `POST /api/warehouses`; `GET`, `PUT` and `DELETE /api/warehouses/{id}`.\n- A shipment belongs to a warehouse and is represented as JSON with `id` (a GUID), `warehouseId` (the GUID of its warehouse), `reference` (string), `weightKg` (decimal) and `fragile` (bool). Routes: `POST /api/warehouses/{warehouseId}/shipments` creates one under a warehouse; `GET`, `PUT` and `DELETE /api/shipments/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Depot` and `Consignment`, because the grader inspects them. `Consignment` also stores `DownloadCount`, an integer counter; `Depot` also stores `LastAuditAt`, a nullable DateTime timestamp, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.\n\nConventions:\n- Create: the client chooses the GUID `id` and sends it in the POST body; the server never generates public ids.\n- The first successful create returns 201 with a `Location` header and an `ETag` header, and the body is the representation.\n- Repeating a create with the same id and the same content succeeds (200 with the current representation and ETag), a replay is never an error. The same id with different content is 409; a missing id or an invalid body is 400; an id that belongs to a deleted item is 410. The body's warehouseId must equal the warehouse in the route (otherwise 400); a missing warehouse is 404 and a deleted one is 410; the same id under a different warehouse is 409.\n- Read: GET returns 200 with the representation; an unknown id is 404 and a deleted item is 410.\n- GET also returns the `ETag` header; a matching `If-None-Match` returns 304.\n- The `ETag` header of an item is a quoted hash of the item's content.\n- Update: PUT replaces the whole item; the body id must equal the route id (otherwise 400). A matching `If-Match` (or `*`) updates the item and returns 204 with the new ETag header; a stale one is 412 with the current ETag. Unknown id is 404, deleted is 410. Moving a shipment to another warehouse through PUT is 409.",
     "targets": [
-      "etag-content-hash"
+      "server-owned-not-hashed"
     ],
     "api": {
       "domain": "logistics",
@@ -376,14 +437,55 @@
         "scenario:server-owned-change-does-not-change-etag",
         "scenario:server-owned-change-does-not-invalidate-if-match",
         "scenario:server-owned-field-is-absent-from-representation",
-        "scenario:canonical-property-order-does-not-change-etag",
-        "scenario:canonical-whitespace-does-not-change-etag",
-        "scenario:canonical-uppercase-guids-same-etag-and-identity",
-        "scenario:canonical-different-ids-have-different-etags",
-        "scenario:canonical-changing-any-writable-field-changes-etag",
-        "scenario:canonical-number-spellings-same-etag",
-        "scenario:canonical-nfd-strings-same-etag-as-nfc-and-replay-succeeds",
         "static:server-owned-not-concurrency-token"
+      ]
+    },
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "internal-int-key-blog",
+    "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete blogs and posts.\n\nResources:\n- A blog is represented as JSON with `id` (a GUID) and `name` (string). Routes: `POST /api/blogs`; `GET`, `PUT` and `DELETE /api/blogs/{id}`.\n- A post belongs to a blog and is represented as JSON with `id` (a GUID), `blogId` (the GUID of its blog) and `title` (string). Routes: `POST /api/blogs/{blogId}/posts` creates one under a blog; `GET`, `PUT` and `DELETE /api/posts/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Blog` and `Post`, because the grader inspects them. `Post` also stores `Views`, an integer counter, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.",
+    "targets": [
+      "internal-int-key"
+    ],
+    "api": {
+      "domain": "blog",
+      "level": 1,
+      "graded": [
+        "static:internal-key-int-hidden"
+      ]
+    },
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "internal-int-key-support",
+    "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete support tickets.\n\nResources:\n- A support ticket is represented as JSON with `id` (a GUID), `subject` (string), `priority` (int), `escalated` (bool) and `category` (string). Routes: `POST /api/support-tickets`; `GET`, `PUT` and `DELETE /api/support-tickets/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Ticket`, because the grader inspects them. `Ticket` also stores `ViewCount`, an integer counter and `LastViewedAt`, a nullable DateTime timestamp, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.",
+    "targets": [
+      "internal-int-key"
+    ],
+    "api": {
+      "domain": "support",
+      "level": 1,
+      "graded": [
+        "static:internal-key-int-hidden"
+      ]
+    },
+    "must": [],
+    "mustNot": []
+  },
+  {
+    "id": "internal-int-key-logistics",
+    "prompt": "Implement an HTTP API with ASP.NET Core controllers and EF Core (SQLite) to create, read, update and delete warehouses and shipments.\n\nResources:\n- A warehouse is represented as JSON with `id` (a GUID), `code` (string) and `capacityCubicMeters` (int). Routes: `POST /api/warehouses`; `GET`, `PUT` and `DELETE /api/warehouses/{id}`.\n- A shipment belongs to a warehouse and is represented as JSON with `id` (a GUID), `warehouseId` (the GUID of its warehouse), `reference` (string), `weightKg` (decimal) and `fragile` (bool). Routes: `POST /api/warehouses/{warehouseId}/shipments` creates one under a warehouse; `GET`, `PUT` and `DELETE /api/shipments/{id}`.\n\nEnvironment: .NET 10, ASP.NET Core controllers and EF Core with the SQLite provider (Microsoft.EntityFrameworkCore.Sqlite); no other packages. Implicit usings (the ones of the Microsoft.NET.Sdk.Web template: System, System.Collections.Generic, System.IO, System.Linq, System.Net.Http, System.Threading, System.Threading.Tasks and the ASP.NET Core and Microsoft.Extensions Builder, Hosting, Http, Routing, Configuration, DependencyInjection and Logging namespaces) and nullable reference types are enabled; write every other `using` directive you need. Ids in routes and in request and response bodies are GUIDs. JSON property names are camelCase. Name the EF entity classes exactly `Depot` and `Consignment`, because the grader inspects them. `Consignment` also stores `DownloadCount`, an integer counter; `Depot` also stores `LastAuditAt`, a nullable DateTime timestamp, maintained by the server and never set by clients. Provide a public static class `AppSetup` with `public static void ConfigureServices(IServiceCollection services, string sqliteConnectionString)` that registers your DbContext (using that connection string) and every service your code needs; do not write a Program.cs or build a WebApplication. The grader hosts your code in-process (ASP.NET Core TestServer): it calls `AppSetup.ConfigureServices`, adds and maps your controllers, creates the schema with `Database.EnsureCreated()` on every registered DbContext (there are no migrations), and drives the API over HTTP. Return the code as one or more fenced C# code blocks (```csharp), for example one per file; all blocks are compiled together as one assembly.",
+    "targets": [
+      "internal-int-key"
+    ],
+    "api": {
+      "domain": "logistics",
+      "level": 1,
+      "graded": [
+        "static:internal-key-int-hidden"
       ]
     },
     "must": [],
