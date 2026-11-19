@@ -32,9 +32,10 @@ export interface TriggerTrial {
   selected: string[] | null;
   pass: boolean;
   output: string;
+  error?: string;
 }
 
-type Complete = (spec: ModelSpec, system: string, prompt: string) => Promise<Completion>;
+type Complete = (spec: ModelSpec, system: string, prompt: string, trial: number) => Promise<Completion>;
 
 const join = (texts: string[]) => texts.join(' ');
 
@@ -106,7 +107,7 @@ export function rates(trials: TriggerTrial[], spec: TriggerSpec): TriggerCell[] 
   for (const model of models)
     for (const variant of variants)
       for (const [scope, keep] of scopes) {
-        const mine = trials.filter((t) => t.model === model && t.variant === variant && keep(byCase.get(t.caseId)!));
+        const mine = trials.filter((t) => !t.error && t.model === model && t.variant === variant && keep(byCase.get(t.caseId)!));
         if (mine.length) cells.push({ model, variant, scope, rate: mine.filter((t) => t.pass).length / mine.length, n: mine.length });
       }
   return cells;
@@ -153,12 +154,18 @@ export async function runTrigger(
       for (const c of cases)
         for (let n = 0; n < trials; n++)
           jobs.push(async () => {
-            const r = await complete(model, buildSystem(spec, v.description), ask(c.prompt));
-            const selected = parseSelection(r.text);
-            const t: TriggerTrial = {
-              model: model.id, variant: v.id, caseId: c.id, trial: n, expect: c.expect, selected,
-              pass: gradeTrigger(spec.skillName, c.expect, selected), output: r.text,
-            };
+            let t: TriggerTrial;
+            try {
+              const r = await complete(model, buildSystem(spec, v.description), ask(c.prompt), n);
+              const selected = parseSelection(r.text);
+              t = {
+                model: model.id, variant: v.id, caseId: c.id, trial: n, expect: c.expect, selected,
+                pass: gradeTrigger(spec.skillName, c.expect, selected), output: r.text,
+              };
+            } catch (e) {
+              const message = e instanceof Error ? e.message : String(e);
+              t = { model: model.id, variant: v.id, caseId: c.id, trial: n, expect: c.expect, selected: null, pass: false, output: '', error: `provider error: ${message.split('\n')[0]!.slice(0, 200)}` };
+            }
             results.push(t);
             onTrial(t);
           });

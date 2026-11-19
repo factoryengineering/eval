@@ -122,8 +122,12 @@ switch (cmd) {
       if (split === 'holdout' && holdoutSpent(history, description) && !args.includes('--rerun'))
         throw new Error('the held-out set was already run for this description; change the description or pass --rerun and record why');
     }
-    const { trials, variants } = await runTrigger(spec, config.models, config.trials, description, undefined, 6, (t) =>
-      console.error(`${t.model} ${t.variant} ${t.caseId}#${t.trial} ${t.pass ? 'pass' : 'FAIL'}`), { split, variantIds });
+    const cache = await openCache();
+    const { trials, variants } = await runTrigger(spec, config.models, config.trials, description, cache, Number(flag('concurrency') ?? 6), (t) =>
+      console.error(`${t.model} ${t.variant} ${t.caseId}#${t.trial} ${t.error ? `ERROR ${t.error}` : t.pass ? 'pass' : 'FAIL'}`), { split, variantIds });
+    const failedCalls = trials.filter((t) => t.error).length;
+    if (failedCalls) console.error(`${failedCalls} trial(s) failed with a provider error and are excluded from every rate`);
+    if (cache) console.error(`completion cache ${flag('cache')}: ${cache.hits()} reused, ${cache.misses()} generated`);
     const cells = rates(trials, spec);
     const verdicts = clauseVerdicts(cells, spec, config.minDelta);
     const at = new Date().toISOString();

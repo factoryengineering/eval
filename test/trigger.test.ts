@@ -58,6 +58,19 @@ test('a clause is load bearing when removing it breaks its targeted cases', asyn
   ]);
 });
 
+test('runTrigger records a provider failure as a trial of its own and leaves it out of every rate', async () => {
+  const flaky = async (_m: unknown, _s: string, _p: string, n: number) => {
+    if (n === 1) throw new Error('timeout after 300 s');
+    return { text: '["me"]', inputTokens: 1, outputTokens: 1, estimated: true };
+  };
+  const { trials } = await runTrigger(spec, [{ id: 'm', provider: 'mock', model: 'm' }], 2, undefined, flaky, 2, undefined, { variantIds: ['full'] });
+  assert.equal(trials.length, 4);
+  assert.equal(trials.filter((t) => t.error).length, 2);
+  const all = rates(trials, spec).find((c) => c.scope === 'all')!;
+  assert.equal(all.n, 2);
+  assert.equal(all.rate, 0.5);
+});
+
 test('runTrigger can be limited to a split and to chosen variants', async () => {
   const split: TriggerSpec = { ...spec, cases: [{ ...spec.cases[0]!, split: 'tune' }, { ...spec.cases[1]!, split: 'holdout' }] };
   const fake = async () => ({ text: '["me"]', inputTokens: 1, outputTokens: 1, estimated: false });
