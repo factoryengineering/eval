@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { apiBuckets, apiFailures, mockApiAnswer, sourcesOf } from '../src/api.js';
+import { apiBuckets, apiFailures, domainPath, mockApiAnswer, sourcesOf } from '../src/api.js';
 import type { ApiCheck, ApiResult } from '../src/api.js';
 import { CATALOG } from '../src/api-catalog.js';
 import { bucketOf, checksOf, report, runBaseline, summarize } from '../src/baseline.js';
@@ -153,4 +153,11 @@ test('iteration A11: level 1 and 2 prompts are byte-identical to the baseline; l
       assert.match(c.prompt, /a PUT that changes nothing is 204 and carries the unchanged ETag/);
     }
   }
+});
+
+test('a descriptor is handed to the CLI by path so decimal samples keep their spelling', async () => {
+  const path = await domainPath('idempotent-writes/evals/domains', 'logistics');
+  assert.match(path, /^\//);
+  assert.match(readFileSync(path, 'utf8'), /\[12\.50, 3\.2, 100\]/);
+  await assert.rejects(domainPath('idempotent-writes/evals/domains', 'nope'));
 });

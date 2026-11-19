@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import type { ChildProcessWithoutNullStreams } from 'node:child_process';
-import { readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { CATALOG } from './api-catalog.js';
 import type { EvalCase, GradeNotes } from './types.js';
@@ -73,6 +74,13 @@ interface Worker {
 
 const failed = (id: string, error: string): ApiResult => ({ id, compile: { ok: false, errors: [] }, checks: [], error });
 
+// The CLI loads a descriptor from its path with the same loader as the dotnet suite. Parsing it here would turn the sample 12.50 into 12.5.
+export const domainPath = async (dir: string, name: string): Promise<string> => {
+  const path = resolve(dir, `${name}.json`);
+  await access(path);
+  return path;
+};
+
 export class ApiRunner {
   private workers: Worker[] = [];
   private domains = new Map<string, Promise<unknown>>();
@@ -114,7 +122,7 @@ export class ApiRunner {
   private domain(name: string): Promise<unknown> {
     let p = this.domains.get(name);
     if (!p) {
-      p = readFile(`${this.domainDir}/${name}.json`, 'utf8').then((t) => JSON.parse(t) as unknown);
+      p = domainPath(this.domainDir, name);
       this.domains.set(name, p);
     }
     return p;

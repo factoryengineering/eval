@@ -1,6 +1,7 @@
 """Probe mutants through ApiConformance.Cli: python3 idempotent-writes/evals/probe_mutants.py [--fill] <mutant names...>
 Prints the failing checks per layer; with --fill writes them into mutants.json as the expected sets (review them before committing)."""
 import json
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -14,7 +15,7 @@ FIELDS = {"scenario": "expectedFailures", "static": "staticExpectedFailures", "l
 def probe(mutant):
     domain = mutant.get("domain", "blog")
     files = g.mutate(g.read_subject(domain), mutant)
-    request = json.dumps({"id": mutant["name"], "domain": g.descriptor(domain), "sources": list(files.values())})
+    request = json.dumps({"id": mutant["name"], "domain": os.path.abspath(f"{g.EVALS}/domains/{domain}.json"), "sources": list(files.values())})
     out = subprocess.run(["dotnet", g.CLI], input=request + "\n", capture_output=True, text=True, check=True).stdout
     result = json.loads(out)
     if not result["compile"]["ok"]:
