@@ -1,0 +1,25 @@
+{
+  "note": "Per-cell counts [passing without, trials without, passing with, trials with] for the two skills whose ablation was recorded in PROGRESS.md tables (ef-linq: PROGRESS.md Iteration 22 with the 10- and 30-trial reruns; unit-testing: unit-testing/PROGRESS.md Iteration 6). The ablations of idempotent-writes and api-design are aggregated from run files by docs/aggregate-ablation.mjs.",
+  "efLinq": {
+    "models": ["haiku-5.5", "sonnet-5.5", "gpt-6-luna", "swe-1.7", "swe-2"],
+    "rules": [
+      ["translatable", [[0, 5, 4, 5], [4, 5, 5, 5], [0, 5, 5, 5], [0, 5, 5, 5], [0, 5, 5, 5]]],
+      ["async", [[0, 5, 5, 5], [0, 5, 5, 5], [0, 5, 5, 5], [0, 5, 5, 5], [0, 5, 5, 5]]],
+      ["split-query", [[1, 5, 5, 5], [0, 5, 5, 5], [2, 5, 5, 5], [0, 5, 5, 5], [0, 5, 5, 5]]],
+      ["separate-spec", [[2, 10, 10, 10], [10, 10, 10, 10], [7, 10, 10, 10], [8, 10, 10, 10], [6, 10, 10, 10]]],
+      ["distinct-result-name", [[22, 30, 30, 30], [30, 30, 30, 30], [19, 30, 23, 30], [19, 30, 30, 30], [25, 30, 30, 30]]],
+      ["keyword-syntax", [[0, 5, 5, 5], [0, 5, 5, 5], [0, 5, 5, 5], [1, 5, 5, 5], [0, 5, 5, 5]]],
+      ["meaningful-names", [[0, 10, 10, 10], [0, 10, 10, 10], [10, 10, 10, 10], [4, 10, 10, 10], [1, 10, 10, 10]]],
+      ["values-only", [[2, 5, 5, 5], [0, 5, 5, 5], [3, 5, 5, 5], [5, 5, 5, 5], [5, 5, 5, 5]]]
+    ]
+  },
+  "unitTesting": {
+    "models": ["haiku-5.5", "sonnet-5.5", "gpt-6-luna", "swe-2", "swe-2-flash"],
+    "rules": [
+      ["given-when-then", [[0, 10, 10, 10], [0, 10, 10, 10], [0, 10, 10, 10], [0, 10, 10, 10], [0, 10, 9, 10]]],
+      ["gherkin-helpers", [[4, 10, 10, 10], [0, 10, 10, 10], [10, 10, 10, 10], [3, 10, 10, 10], [2, 10, 9, 10]]],
+      ["setup-lifetime", [[10, 10, 10, 10], [10, 10, 10, 10], [0, 10, 10, 10], [8, 10, 10, 10], [10, 10, 9, 10]]],
+      ["seed-parents", [[10, 10, 10, 10], [10, 10, 10, 10], [5, 10, 10, 10], [8, 10, 10, 10], [6, 10, 7, 10]]]
+    ]
+  }
+}
