@@ -1,0 +1,7251 @@
+{
+  "runId": "2026-11-19T12-44-43-197Z",
+  "at": "2026-11-19T12:44:43.197Z",
+  "variants": [
+    {
+      "id": "full",
+      "description": "Opinions for the HTTP contract of an ASP.NET Core controller API, covering preconditions, status codes, OpenAPI declarations, and request and response types. Not for write retry or concurrency design, or other frameworks."
+    }
+  ],
+  "cells": [
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "scope": "all",
+      "rate": 0.9083333333333333,
+      "n": 120
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "scope": "positives",
+      "rate": 0.8166666666666667,
+      "n": 60
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "scope": "negatives",
+      "rate": 1,
+      "n": 60
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "scope": "scope",
+      "rate": 1,
+      "n": 40
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "scope": "exclusions",
+      "rate": 1,
+      "n": 20
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "scope": "all",
+      "rate": 0.95,
+      "n": 120
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "scope": "positives",
+      "rate": 0.9,
+      "n": 60
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "scope": "negatives",
+      "rate": 1,
+      "n": 60
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "scope": "scope",
+      "rate": 1,
+      "n": 40
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "scope": "exclusions",
+      "rate": 1,
+      "n": 20
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "scope": "all",
+      "rate": 0.8166666666666667,
+      "n": 120
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "scope": "positives",
+      "rate": 0.8166666666666667,
+      "n": 60
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "scope": "negatives",
+      "rate": 0.8166666666666667,
+      "n": 60
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "scope": "scope",
+      "rate": 1,
+      "n": 40
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "scope": "exclusions",
+      "rate": 0.45,
+      "n": 20
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "scope": "all",
+      "rate": 0.8916666666666667,
+      "n": 120
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "scope": "positives",
+      "rate": 0.85,
+      "n": 60
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "scope": "negatives",
+      "rate": 0.9333333333333333,
+      "n": 60
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "scope": "scope",
+      "rate": 1,
+      "n": 40
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "scope": "exclusions",
+      "rate": 0.8,
+      "n": 20
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "scope": "all",
+      "rate": 0.8666666666666667,
+      "n": 120
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "scope": "positives",
+      "rate": 0.8333333333333334,
+      "n": 60
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "scope": "negatives",
+      "rate": 0.9,
+      "n": 60
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "scope": "scope",
+      "rate": 1,
+      "n": 40
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "scope": "exclusions",
+      "rate": 0.7,
+      "n": 20
+    }
+  ],
+  "verdicts": [],
+  "trials": [
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 1,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 4,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 5,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 7,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 8,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 9,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 2,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-migrations",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"ef-migrations\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "```json\n[\"ef-linq\"]\n```\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "```json\n[\"ef-linq\"]\n```\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 5,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 6,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 4,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 8,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"ef-modeling\",\"ef-migrations\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 0,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 1,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 5,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": false,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 4,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": false,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": false,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": false,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 9,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": false,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 2,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"ef-modeling\",\"api-design\",\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"ef-modeling\",\"api-design\",\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations",
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\",\"ef-modeling\",\"ef-migrations\",\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\",\"ef-modeling\",\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\",\"ef-modeling\",\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\",\"ef-modeling\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-migrations",
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"ef-modeling\",\"ef-migrations\",\"idempotent-writes\",\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations",
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-migrations",
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"ef-modeling\", \"ef-migrations\", \"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "idempotent-writes",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\",\"idempotent-writes\",\"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations",
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "idempotent-writes",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"idempotent-writes\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations",
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-migrations",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"ef-migrations\", \"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-migrations",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-migrations\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-migrations",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-migrations\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-migrations",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-migrations\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "openapi-statuses",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "add-produces",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "cancellation-tokens",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "design-dtos",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "problem-details",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-migrations",
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"ef-modeling\", \"ef-migrations\", \"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "entity-leak",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": false,
+      "output": "[\"api-design\", \"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations",
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-migrations",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"ef-migrations\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "express-statuses",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "optimistic-concurrency",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "fluent-config",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "grpc-contract",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "sql-tuning",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "full",
+      "caseId": "review-linq",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    }
+  ]
+}

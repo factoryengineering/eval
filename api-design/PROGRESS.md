@@ -184,3 +184,21 @@ Signal matrix (H haiku-5.5, S sonnet-5.5, L gpt-6-luna, W swe-2, F swe-2-flash; 
 - **Decision:** no change. The owner's admission policy for rules (one significant model justifies a line) is applied to description clauses here: `exclusions` is load bearing on haiku (13/15 vs 8/15 targeted trials, delta .33), `scope` carries recall on all five models. `idempotent-writes` is treated the same way and drops its `exclusions` clause because it is load bearing on none.
 - **Spec change recorded:** the `idempotent-writes` distractor in `evals/trigger.json` now carries that skill's new shipped description (its exclusions clause was dropped), so the sibling description is the real one (test `the two API trigger specs list each other ...`). The tune numbers above were measured with the previous sibling text; the held-out run uses the new one.
 - **Next:** held-out half, once, on the shipped description, 10 trials, variant `full` only.
+
+
+## Iteration A19 - trigger held-out run (final description)
+
+- 2026-11-19T13:20:00.000Z The held-out half was run **once** on the shipped description (`full`), 10 trials per case per model, 600 trials, 0 provider errors (`runs/trigger-2026-11-19T12-44-43-197Z.json`). The sibling distractor carried the new shipped `idempotent-writes` description (see A18). No change was made after seeing these numbers.
+
+| model | positives (n=60) | negatives (n=60) | all (n=120) |
+| --- | --- | --- | --- |
+| haiku-5.5 | 0.82 | 1.00 | 0.91 |
+| sonnet-5.5 | 0.90 | 1.00 | 0.95 |
+| gpt-6-luna | 0.82 | 0.82 | 0.82 |
+| swe-2 | 0.85 | 0.93 | 0.89 |
+| swe-2-flash | 0.83 | 0.90 | 0.87 |
+
+- **Held-out versus tune (same description):** haiku .91 vs .90, sonnet .95 vs .97, luna .82 vs .90, swe-2 .89 vs .93, flash .87 vs .95; within .10 of tune everywhere, lowest on luna.
+- **Misses:** the one systematic miss is the positive `cancellation-tokens` ("pass the request's cancellation token through the controller to every EF Core call"), missed in 45 of 50 trials across all five models: the description names preconditions, status codes, OpenAPI and request and response types, not cancellation, and the sibling skills do not claim it either, so the models select nothing. The other failure is the negative `optimistic-concurrency`: luna 7, swe-2 4 and flash 6 of 10 select this skill (the exclusions clause names write retry and concurrency design, and the right answer is `idempotent-writes`; the same trials also select `ef-modeling` and `ef-migrations`). `express-statuses` (luna 4 of 10) is the other framework case.
+- **Consequence, not acted on (held-out is spent):** a `cancellation-token-passed` rule exists in the skill but the description does not mention it, so a user who asks only about cancellation tokens will not load the skill. Adding it would be a new description, to be tuned and then evaluated on a new held-out set.
+- **Limits:** same author and distractors as the tune half; the negative rates (.82 to 1.00) rest on six cases.

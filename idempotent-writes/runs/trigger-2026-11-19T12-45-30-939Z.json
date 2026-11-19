@@ -1,0 +1,7569 @@
+{
+  "runId": "2026-11-19T12-45-30-939Z",
+  "at": "2026-11-19T12:45:30.939Z",
+  "variants": [
+    {
+      "id": "no-exclusions",
+      "description": "Opinions for retry-safe and concurrency-safe create, update and delete endpoints on an ASP.NET Core and EF Core API, covering client-chosen ids, ETag and If-Match, and tombstones."
+    }
+  ],
+  "cells": [
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "scope": "all",
+      "rate": 0.925,
+      "n": 120
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "scope": "positives",
+      "rate": 1,
+      "n": 60
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "scope": "negatives",
+      "rate": 0.85,
+      "n": 60
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "scope": "scope",
+      "rate": 0.8333333333333334,
+      "n": 30
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "scope": "exclusions",
+      "rate": 0.8666666666666667,
+      "n": 30
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "scope": "all",
+      "rate": 0.9416666666666667,
+      "n": 120
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "scope": "positives",
+      "rate": 1,
+      "n": 60
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "scope": "negatives",
+      "rate": 0.8833333333333333,
+      "n": 60
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "scope": "scope",
+      "rate": 0.7666666666666667,
+      "n": 30
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "scope": "exclusions",
+      "rate": 1,
+      "n": 30
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "scope": "all",
+      "rate": 0.9166666666666666,
+      "n": 120
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "scope": "positives",
+      "rate": 0.95,
+      "n": 60
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "scope": "negatives",
+      "rate": 0.8833333333333333,
+      "n": 60
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "scope": "scope",
+      "rate": 1,
+      "n": 30
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "scope": "exclusions",
+      "rate": 0.7666666666666667,
+      "n": 30
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "scope": "all",
+      "rate": 0.9333333333333333,
+      "n": 120
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "scope": "positives",
+      "rate": 1,
+      "n": 60
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "scope": "negatives",
+      "rate": 0.8666666666666667,
+      "n": 60
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "scope": "scope",
+      "rate": 0.7666666666666667,
+      "n": 30
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "scope": "exclusions",
+      "rate": 0.9666666666666667,
+      "n": 30
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "scope": "all",
+      "rate": 0.9833333333333333,
+      "n": 120
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "scope": "positives",
+      "rate": 1,
+      "n": 60
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "scope": "negatives",
+      "rate": 0.9666666666666667,
+      "n": 60
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "scope": "scope",
+      "rate": 0.9666666666666667,
+      "n": 30
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "scope": "exclusions",
+      "rate": 0.9666666666666667,
+      "n": 30
+    }
+  ],
+  "verdicts": [],
+  "trials": [
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "```json\n[\"ef-linq\"]\n```\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "microsoft-code-reference"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "microsoft-code-reference"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "haiku-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\",\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "microsoft-docs"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"microsoft-docs\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "microsoft-code-reference"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "microsoft-docs",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-docs\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "microsoft-docs",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-docs\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "sonnet-5.5",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "api-design"
+      ],
+      "pass": false,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 2,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference",
+        "microsoft-docs"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\",\"microsoft-docs\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 8,
+      "expect": true,
+      "selected": [],
+      "pass": false,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "xunit-tests",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"xunit-tests\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "ef-linq",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"ef-linq\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\",\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "gpt-6-luna",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling",
+        "ef-migrations"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\", \"ef-migrations\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "api-design",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "idempotent-writes",
+        "microsoft-code-reference"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\", \"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "optimistic-put-explicit",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-create",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\",\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "flaky-network-oblique",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "api-design",
+        "ef-modeling",
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"api-design\",\"ef-modeling\",\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "lost-update-design",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 1,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 2,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 3,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 0,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design",
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\", \"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 5,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "noop-put-412",
+      "trial": 4,
+      "expect": true,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 8,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 0,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 6,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 4,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 5,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 7,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 6,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 8,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "express-idempotency",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "route-naming",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design",
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"ef-linq\", \"api-design\", \"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "cancellation-token",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 1,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 2,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "fluent-config",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-modeling"
+      ],
+      "pass": true,
+      "output": "[\"ef-modeling\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 3,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 9,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 0,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 2,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 1,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 3,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 4,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 5,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 7,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 9,
+      "expect": false,
+      "selected": [],
+      "pass": true,
+      "output": "[]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 6,
+      "expect": false,
+      "selected": [
+        "microsoft-code-reference"
+      ],
+      "pass": true,
+      "output": "[\"microsoft-code-reference\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "queue-consumer",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "idempotent-writes"
+      ],
+      "pass": false,
+      "output": "[\"idempotent-writes\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 7,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\",\"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "crud-safe-controllers",
+      "trial": 9,
+      "expect": true,
+      "selected": [
+        "idempotent-writes",
+        "api-design"
+      ],
+      "pass": true,
+      "output": "[\"idempotent-writes\", \"api-design\"]\n"
+    },
+    {
+      "model": "swe-2-flash",
+      "variant": "no-exclusions",
+      "caseId": "review-linq",
+      "trial": 8,
+      "expect": false,
+      "selected": [
+        "ef-linq"
+      ],
+      "pass": true,
+      "output": "[\"ef-linq\"]\n"
+    }
+  ]
+}

@@ -538,3 +538,19 @@ Cells are owned-check failures over compiled trials. No trial of these four line
 - **Decision (made after seeing the tune results; the held-out half is untouched):** drop the `exclusions` clause, exactly as for unit-testing (Iteration 4). `no-exclusions` is at least as good as `full` on four of five models (.92 vs 1.00 on haiku is the exception) and its mean is .98 vs .97. The shipped description is now the `scope` clause only, which is the measured `no-exclusions` variant (skill hash `abc4b2bf86cb`, logged as a change; the rule text is unchanged). Over the name-only entry the shipped description gains +.09 (haiku), +.22 (sonnet), +.19 (luna), +.22 (swe-2) and +.18 (flash) overall pass rate.
 - **Spec change recorded:** the `api-design` trigger spec lists this skill as a distractor with its shipped description, so that distractor text changed too (see `api-design/PROGRESS.md` A18).
 - **Next:** held-out half, once, on the new description, 10 trials, variant `no-exclusions` only.
+
+## Iteration A19 - trigger held-out run (final description)
+
+- 2026-11-19T13:20:00.000Z The held-out half (12 cases never run before) was run **once**, on the shipped description (`no-exclusions`), 10 trials per case per model, 600 trials, 0 provider errors (`runs/trigger-2026-11-19T12-45-30-939Z.json`). The harness refuses a second held-out run for this description. No change was made after seeing these numbers.
+
+| model | positives (n=60) | negatives (n=60) | all (n=120) |
+| --- | --- | --- | --- |
+| haiku-5.5 | 1.00 | 0.85 | 0.93 |
+| sonnet-5.5 | 1.00 | 0.88 | 0.94 |
+| gpt-6-luna | 0.95 | 0.88 | 0.92 |
+| swe-2 | 1.00 | 0.87 | 0.93 |
+| swe-2-flash | 1.00 | 0.97 | 0.98 |
+
+- **Held-out versus tune (same description):** all .92 to .98 against .92 to 1.00 on tune: haiku .93 vs .92, sonnet .94 vs 1.00, luna .92 vs .97, swe-2 .93 vs 1.00, flash .98 vs 1.00. The tune numbers were slightly optimistic, as expected after choosing the description on them.
+- **Misses:** the false positives are two negatives. `queue-consumer` (a Service Bus consumer ignoring duplicates) selects this skill in 20 of 50 trials by haiku, sonnet, swe-2 and flash, and `express-idempotency` (Idempotency-Key in Express) in 12 of 50 by luna, haiku and swe-2. Both are idempotency requests outside an ASP.NET Core endpoint; the dropped `exclusions` clause ("other frameworks") is what addressed them, and held-out shows that it would have helped on these two cases. One positive, `lost-update-design`, is missed 3 of 10 times by luna.
+- **Limits:** the held-out half has the same author and distractors as the tune half; only two negatives are failed, so the negative rates (.85 to .97) rest on two cases.
