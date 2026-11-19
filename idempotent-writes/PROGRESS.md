@@ -480,3 +480,26 @@ The three level 3 cases of each home (`blog-specified`, `support-specified`, `lo
 - **Sibling distractor:** each spec lists the other API skill with its shipped description, plus `ef-linq` (shipped), `ef-migrations`, `ef-modeling`, `xunit-tests`, `react-components` and `git-commit`. A test checks that the sibling's description is the real one.
 - **Known weaknesses, stated before the run:** the negatives are written by the same author as the skills, a few have a matching distractor (the Fluent API, migration and LINQ negatives name `ef-modeling`, `ef-migrations` and `ef-linq`) and so will be easy, as the unit-testing near-misses were. The negatives with no matching distractor (client retries, queue consumer, other frameworks) are the ones expected to discriminate. The `etag-on-reads` and `missing-if-match-428` overlap between the two skills is avoided on purpose: no case asks for something that both descriptions claim.
 - **Next:** `trigger --split tune` on both homes (5 models, 5 trials, 5 variants), then freeze each description, then the held-out half once per description.
+
+## Iteration A16 - do the targeted prompts give the answer away? (no-skill pilot)
+
+- 2026-11-19T04:10:00.000Z **Question (from the owner):** the targeted prompts are long (1.0 to 2.9 thousand characters of conventions on top of the 2.1 thousand character naked prompt). Do they already contain the answer, so that the model passes without the skill? **Method:** `baseline --cases '-blog$'` runs the 10 blog targeted cases with no skill and no system prompt. 2 models (haiku-5.5, sonnet-5.5, the weakest and the strongest), 3 trials, 60 calls (6 completions of `internal-int-key` were reused from the baseline cache because its prompt equals `blog-naked`). Run `runs/baseline-2026-11-19T03-22-00-628Z.json`; completions are in `runs/completions-baseline.jsonl`, so the later full targeted baseline replays them. `baseline` gained a `--cases <regex>` filter for this (harness only).
+- **Result: 8 of 10 cases passed 0 of 3 for both models; the prompts do not give the answer away.**
+
+| line | haiku (compiled) | sonnet | failing owned check(s) without the skill |
+| --- | --- | --- | --- |
+| client-id-replay | 0/3 (2) | 0/3 (3) | create, replay, 409 (haiku); only `create-missing-id-is-bad-request` (sonnet, 3 of 3) |
+| etag-canonical-hash | 0/3 (3) | 0/3 (3) | all seven canonical scenarios (exact hash not stated, as designed) |
+| **server-owned-not-hashed** | **1/3** (1) | **3/3** (3) | none for sonnet; haiku's two other trials failed to compile |
+| internal-int-key | 0/3 (3) | 0/3 (3) | `internal-key-int-hidden` (Guid primary key) |
+| unique-id-insert-first | 0/3 (2) | 0/3 (3) | `public-id-unique-index` |
+| etag-concurrency-token | 0/3 (3) | 0/3 (3) | `etag-concurrency-token` |
+| creation-hash-immutable | 0/3 (3) | 0/3 (3) | `creation-hash-immutable` |
+| tombstone-compare-and-set | 0/3 (1) | 0/3 (3) | `tombstone-property` only (sonnet, 3 of 3) |
+| put-replay-success | 0/3 (3) | 0/3 (3) | replace-retry, replace-identical, race-put-same-body (all) |
+| delete-idempotent | 0/3 (1) | 0/3 (3) | delete-retry, delete-unknown-id, race-delete-same-if-match (all) |
+
+- **One leak found: `server-owned-not-hashed`.** Sonnet passes all 3 trials and haiku passes its only compiled trial, so with these prompts the rule has nothing to fix for these two models. The prompt calls the counters "maintained by the server and never set by clients" and the ETag a "hash of the item's content", which is enough for a strong model. By the admission rule (a rule needs 4 failures of 21 on at least one model, 3 of 14, 3 of 12 or 2 of 7) it will be dropped unless another model fails. n = 3 trials on 2 models is a pilot, not the baseline.
+- **A behavioural hint that does not matter:** the tombstone prompt says a deleted item is 410, which requires a deleted state, but sonnet still fails `tombstone-property` 3 of 3 (it does not use a nullable timestamp behind a query filter) while passing the race scenarios. The check measures the design choice, not the behaviour.
+- **What the pilot does not show:** only the blog domain, two models and 3 trials; haiku compile errors hide checks in 9 of its 30 trials (the same behaviour as the level 3 baseline, not a prompt effect).
+- **Consequence for the plan:** the admission rule needs a targeted no-skill baseline for the four provisional lines (`etag-canonical-hash`, `server-owned-not-hashed`, `put-replay-success`, `delete-idempotent`). That is 12 cases x 5 models x 7 trials = 420 calls, of which the 24 above are already cached. It is additional to the approved ablation budget. The other six lines already have independent baseline signals (static checks that fail at levels 1 and 2 on all five models).
