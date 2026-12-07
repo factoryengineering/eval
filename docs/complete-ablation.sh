@@ -12,9 +12,9 @@ MODELS=haiku-5.5,sonnet-5.5,gpt-6-luna,swe-2
 MODEL_COUNT=4
 MAX_PASSES=4
 CONCURRENCY=4
-declare -A PER_MODEL=( [idempotent-writes]=441 [api-design]=273 )
-declare -A L3_BASELINE=( [idempotent-writes]=idempotent-writes/runs/baseline-2026-11-19T13-43-43-321Z.json [api-design]=api-design/runs/baseline-2026-11-19T13-45-57-807Z.json )
 HOMES=(idempotent-writes api-design)
+per_model() { case $1 in idempotent-writes) echo 441 ;; api-design) echo 273 ;; esac; }
+l3_baseline() { case $1 in idempotent-writes) echo idempotent-writes/runs/baseline-2026-11-19T13-43-43-321Z.json ;; api-design) echo api-design/runs/baseline-2026-11-19T13-45-57-807Z.json ;; esac; }
 
 log() { echo "[$(date '+%F %T')] $*"; }
 
@@ -49,7 +49,7 @@ remaining() {
       for (const t of list) if (models.includes(t.model) && !t.failures.some((x) => x.startsWith("provider error"))) graded.add([t.model, t.line, t.variant, t.caseId, t.trial].join("|"));
     }
     console.log(per * modelCount - graded.size);
-  ' "$files" "${PER_MODEL[$home]}" "$MODEL_COUNT" "$MODELS"
+  ' "$files" "$(per_model "$home")" "$MODEL_COUNT" "$MODELS"
 }
 
 for pass in $(seq 1 "$MAX_PASSES"); do
@@ -74,8 +74,9 @@ done
 
 for home in "${HOMES[@]}"; do
   log "final: $home has $(remaining "$home") trials of the four models without a graded result"
-  mapfile -t files < <(evidence_files "$home")
-  node docs/aggregate-ablation.mjs "$home/evals/lines.json" "docs/ablation-$home.json" --baseline "${L3_BASELINE[$home]}" "${files[@]}" || log "aggregation failed for $home"
+  files=()
+  while IFS= read -r f; do files+=("$f"); done < <(evidence_files "$home")
+  node docs/aggregate-ablation.mjs "$home/evals/lines.json" "docs/ablation-$home.json" --baseline "$(l3_baseline "$home")" "${files[@]}" || log "aggregation failed for $home"
 done
 
 git add -A idempotent-writes api-design docs
