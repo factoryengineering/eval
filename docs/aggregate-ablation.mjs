@@ -11,13 +11,26 @@ const [linesFile, outFile, ...runFiles] = argv;
 if (!linesFile || !outFile || !runFiles.length) throw new Error('usage: aggregate-ablation.mjs <lines.json> <out.json> [--baseline <run.json>] <run.json>...');
 const lines = JSON.parse(fs.readFileSync(linesFile, 'utf8'));
 const providerError = (t) => t.failures.some((f) => f.startsWith('provider error'));
-const trials = [];
+// Run files (*.json) and trial journals (*.jsonl) are pooled; a trial that appears more than once (a resumed run repeats the trials it reused)
+// is counted once, and a graded trial replaces a provider error for the same trial.
+const pooled = new Map();
 const hashes = new Set();
 for (const file of runFiles) {
-  const run = JSON.parse(fs.readFileSync(file, 'utf8'));
-  hashes.add(run.summary?.skillHash ?? run.skillHash);
-  trials.push(...run.trials);
+  const text = fs.readFileSync(file, 'utf8');
+  let list;
+  if (file.endsWith('.jsonl')) list = text.split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  else {
+    const run = JSON.parse(text);
+    hashes.add(run.summary?.skillHash ?? run.skillHash);
+    list = run.trials;
+  }
+  for (const t of list) {
+    const key = [t.model, t.line, t.variant, t.caseId, t.trial].join('|');
+    const old = pooled.get(key);
+    if (!old || providerError(old) || !providerError(t)) pooled.set(key, t);
+  }
 }
+const trials = [...pooled.values()];
 const models = [...new Set(trials.map((t) => t.model))];
 const count = (ts) => {
   const answered = ts.filter((t) => !providerError(t));
