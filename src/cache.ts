@@ -9,10 +9,12 @@ export const keyOf = (spec: ModelSpec, system: string, prompt: string, trial: nu
   createHash('sha256').update(JSON.stringify([spec.id, spec.model, system, prompt, trial])).digest('hex');
 
 // Completion cache keyed by model, system, prompt and trial index, so homes with byte-identical prompts generate once.
-export async function cachedComplete(file: string, inner: TrialComplete): Promise<TrialComplete & { hits: () => number; misses: () => number }> {
+// With retryErrors a recorded failure is ignored (and stays in the file as history) so the call is made again; a later success for the same key wins.
+export async function cachedComplete(file: string, inner: TrialComplete, options: { retryErrors?: boolean } = {}): Promise<TrialComplete & { hits: () => number; misses: () => number }> {
   const memo = new Map<string, Promise<Completion>>();
   for (const line of (await readFile(file, 'utf8').catch(() => '')).split('\n').filter(Boolean)) {
     const { key, completion, error } = JSON.parse(line) as { key: string; completion?: Completion; error?: string };
+    if (error !== undefined && options.retryErrors) continue;
     // A recorded provider failure is replayed (as a rejection) so every home sees the same failed trial.
     const p = error === undefined ? Promise.resolve(completion!) : Promise.reject(new Error(error));
     p.catch(() => {});

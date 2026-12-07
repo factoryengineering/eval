@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { ApiRunner } from './api.js';
 import { cachedComplete } from './cache.js';
@@ -13,7 +13,7 @@ import { annotate } from './skill.js';
 import { compare, logChange, readJsonl, readRuns, saveRun, table } from './store.js';
 import { clauseVerdicts, descriptionOf, holdoutSpent, rates, runTrigger, splitProblems } from './trigger.js';
 import type { TriggerSpec } from './trigger.js';
-import type { Config } from './types.js';
+import type { Config, Trial } from './types.js';
 
 const [cmd, ...args] = process.argv.slice(2);
 const flag = (name: string) => {
@@ -41,7 +41,17 @@ const openCache = async () => flag('cache') ? await cachedComplete(flag('cache')
       console.error(`${spec.id}: provider call failed (attempt ${attempt}), retrying`);
     }
   }
-}) : undefined;
+}, { retryErrors: args.includes('--retry-errors') }) : undefined;
+
+// Every graded trial is appended to a journal the moment it is graded, so a crash loses nothing that succeeded; --resume reads journals and run files back.
+const openJournal = async (name: string) => {
+  await mkdir(`${home}/runs`, { recursive: true });
+  const file = `${home}/runs/${name}.trials.jsonl`;
+  return { file, add: (t: unknown) => appendFileSync(file, `${JSON.stringify(t)}\n`) };
+};
+const loadTrials = (files: string[]): Trial[] => files.flatMap((f) => f.endsWith('.jsonl')
+  ? readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as Trial)
+  : (JSON.parse(readFileSync(f, 'utf8')) as { trials: Trial[] }).trials);
 
 switch (cmd) {
   case 'run': {
@@ -57,8 +67,13 @@ switch (cmd) {
     const api = apiRunner();
     const judge = await NameJudge.open(config.judgeVerdicts ?? 'evals/name-verdicts.json', judgeSpec);
     const cache = await openCache();
-    const { summary, trials } = await runEval(config, tagged(), cases, cache, (t) =>
-      console.error(`${t.model} ${t.line} ${t.variant} ${t.caseId}#${t.trial} ${t.pass ? 'pass' : 'FAIL'}`), makeGrader(runner, judge, api), Number(flag('concurrency') ?? 1))
+    const journal = await openJournal(new Date().toISOString().replace(/[:.]/g, '-'));
+    const prior = flag('resume') ? loadTrials(flag('resume')!.split(',')) : [];
+    if (prior.length) console.error(`resuming: ${prior.filter((t) => !t.failures.some((f) => f.startsWith('provider error'))).length} graded trials are reused, the rest are run`);
+    const { summary, trials } = await runEval(config, tagged(), cases, cache, (t) => {
+      journal.add(t);
+      console.error(`${t.model} ${t.line} ${t.variant} ${t.caseId}#${t.trial} ${t.failures[0]?.startsWith('provider error') ? 'ERROR' : t.pass ? 'pass' : 'FAIL'}`);
+    }, makeGrader(runner, judge, api), Number(flag('concurrency') ?? 1), prior)
       .finally(async () => { runner.close(); api.close(); await judge.save(); });
     await saveRun(summary, trials, home);
     if (cache) console.error(`completion cache ${flag('cache')}: ${cache.hits()} reused, ${cache.misses()} generated`);
@@ -75,8 +90,11 @@ switch (cmd) {
     const runner = new ExecRunner();
     const api = apiRunner();
     const cache = await openCache();
-    const trials = await runBaseline(config, cases, makeGrader(runner, undefined, api), cache, (t) =>
-      console.error(`${t.model} ${t.caseId}#${t.trial} ${t.pass ? 'pass' : `FAIL ${t.failures.slice(0, 3).map((f) => f.slice(0, 60)).join(' | ')}${t.failures.length > 3 ? ` (+${t.failures.length - 3} more)` : ''}`}`), Number(flag('concurrency') ?? 4))
+    const journal = await openJournal(`baseline-${new Date().toISOString().replace(/[:.]/g, '-')}`);
+    const trials = await runBaseline(config, cases, makeGrader(runner, undefined, api), cache, (t) => {
+      journal.add(t);
+      console.error(`${t.model} ${t.caseId}#${t.trial} ${t.pass ? 'pass' : `FAIL ${t.failures.slice(0, 3).map((f) => f.slice(0, 60)).join(' | ')}${t.failures.length > 3 ? ` (+${t.failures.length - 3} more)` : ''}`}`);
+    }, Number(flag('concurrency') ?? 4))
       .finally(() => { runner.close(); api.close(); });
     const at = new Date().toISOString();
     const runId = at.replace(/[:.]/g, '-');
@@ -123,8 +141,11 @@ switch (cmd) {
         throw new Error('the held-out set was already run for this description; change the description or pass --rerun and record why');
     }
     const cache = await openCache();
-    const { trials, variants } = await runTrigger(spec, config.models, config.trials, description, cache, Number(flag('concurrency') ?? 6), (t) =>
-      console.error(`${t.model} ${t.variant} ${t.caseId}#${t.trial} ${t.error ? `ERROR ${t.error}` : t.pass ? 'pass' : 'FAIL'}`), { split, variantIds });
+    const journal = await openJournal(`trigger-${new Date().toISOString().replace(/[:.]/g, '-')}`);
+    const { trials, variants } = await runTrigger(spec, config.models, config.trials, description, cache, Number(flag('concurrency') ?? 6), (t) => {
+      journal.add(t);
+      console.error(`${t.model} ${t.variant} ${t.caseId}#${t.trial} ${t.error ? `ERROR ${t.error}` : t.pass ? 'pass' : 'FAIL'}`);
+    }, { split, variantIds });
     const failedCalls = trials.filter((t) => t.error).length;
     if (failedCalls) console.error(`${failedCalls} trial(s) failed with a provider error and are excluded from every rate`);
     if (cache) console.error(`completion cache ${flag('cache')}: ${cache.hits()} reused, ${cache.misses()} generated`);

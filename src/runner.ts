@@ -29,6 +29,7 @@ export async function runEval(
   onTrial: (t: Trial) => void = () => {},
   gradeFn: (c: EvalCase, text: string, notes?: GradeNotes) => Promise<string[]> = async (c, text) => grade(c, text),
   concurrency = 1,
+  prior: Trial[] = [],
 ): Promise<{ summary: RunSummary; trials: Trial[] }> {
   const { lines } = parseSkill(skillSource);
   const ids = new Set(lines.map((l) => l.id));
@@ -55,7 +56,11 @@ export async function runEval(
   };
 
   // One job per trial: completion (shared by prompt and variant through the memo), then grading. A provider failure is a trial of its own, excluded from every rate.
+  const done = new Map<string, Trial>();
+  for (const t of prior) if (!isProviderError(t)) done.set(`${t.model}|${t.line}|${t.variant}|${t.caseId}|${t.trial}`, t);
   const trialJob = (spec: ModelSpec, c: EvalCase, line: string, variant: 'with' | 'without', omit: string | undefined, n: number) => async (): Promise<Trial> => {
+    const earlier = done.get(`${spec.id}|${line}|${variant}|${c.id}|${n}`);
+    if (earlier) return earlier;
     let t: Trial;
     try {
       const r = await call(spec, c, omit, n);
