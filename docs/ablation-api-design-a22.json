@@ -1,0 +1,285 @@
+{
+  "skillHashes": [
+    "0c62101fa25f"
+  ],
+  "runs": [
+    "api-design/runs/2026-12-08T15-41-20-477Z.json"
+  ],
+  "baselineRun": "api-design/runs/baseline-2026-11-19T13-45-57-807Z.json",
+  "models": [
+    "haiku-5.5",
+    "sonnet-5.5",
+    "gpt-6-luna",
+    "swe-2"
+  ],
+  "rules": [
+    {
+      "id": "missing-if-match-428",
+      "cells": {
+        "haiku-5.5": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 4,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "sonnet-5.5": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 15,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "gpt-6-luna": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "swe-2": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 5,
+            "n": 21,
+            "providerErrors": 0
+          }
+        }
+      }
+    }
+  ],
+  "guards": {
+    "haiku-5.5": {
+      "blog-specified": {
+        "k": 6,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 3,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "sonnet-5.5": {
+      "blog-specified": {
+        "k": 5,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 7,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 5,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "gpt-6-luna": {
+      "blog-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "swe-2": {
+      "blog-specified": {
+        "k": 4,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 4,
+        "n": 7,
+        "providerErrors": 0
+      }
+    }
+  },
+  "guardFailures": {
+    "haiku-5.5 | api compile: Generated3.cs": 2,
+    "haiku-5.5 | api scenario create: create-same-id-different-body-conflicts": 1,
+    "haiku-5.5 | api scenario read: read-returns-representation-and-etag": 1,
+    "haiku-5.5 | api scenario read: read-matching-if-none-match-is-not-modified": 1,
+    "haiku-5.5 | api scenario read: read-non-matching-if-none-match-returns-representation": 1,
+    "haiku-5.5 | api scenario read: read-tombstoned-is-gone": 1,
+    "haiku-5.5 | api scenario replace: replace-without-if-match-is-precondition-required": 1,
+    "haiku-5.5 | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 2,
+    "haiku-5.5 | api scenario replace: replace-stale-if-match-different-body-is-precondition-failed": 1,
+    "haiku-5.5 | api scenario delete: delete-without-if-match-is-precondition-required": 1,
+    "haiku-5.5 | api scenario delete: delete-stale-if-match-is-precondition-failed": 1,
+    "haiku-5.5 | api scenario race: race-create-same-id-different-body-one-conflicts": 1,
+    "haiku-5.5 | api scenario race: race-put-different-body-same-etag-one-precondition-failed": 1,
+    "haiku-5.5 | api compile: Generated1.cs": 4,
+    "haiku-5.5 | api compile: Generated2.cs": 2,
+    "haiku-5.5 | api compile: Generated0.cs": 1,
+    "haiku-5.5 | api static etag-header-set: WarehousesController.Create (Post) does not write the ETag hea": 1,
+    "haiku-5.5 | api static problem-details-used: no ProblemDetails or Problem(...) usage": 1,
+    "sonnet-5.5 | api static problem-details-used: no ProblemDetails or Problem(...) usage": 1,
+    "sonnet-5.5 | api scenario create: create-same-id-different-body-conflicts": 1,
+    "sonnet-5.5 | api scenario create: child-create-same-id-different-parent-conflicts": 1,
+    "sonnet-5.5 | api scenario read: read-returns-representation-and-etag": 1,
+    "sonnet-5.5 | api scenario read: read-matching-if-none-match-is-not-modified": 1,
+    "sonnet-5.5 | api scenario read: read-non-matching-if-none-match-returns-representation": 1,
+    "sonnet-5.5 | api scenario read: read-tombstoned-is-gone": 1,
+    "sonnet-5.5 | api scenario replace: replace-without-if-match-is-precondition-required": 1,
+    "sonnet-5.5 | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 1,
+    "sonnet-5.5 | api scenario replace: replace-stale-if-match-different-body-is-precondition-failed": 1,
+    "sonnet-5.5 | api scenario replace: child-replace-different-parent-conflicts": 1,
+    "sonnet-5.5 | api scenario delete: delete-without-if-match-is-precondition-required": 1,
+    "sonnet-5.5 | api scenario delete: delete-stale-if-match-is-precondition-failed": 1,
+    "sonnet-5.5 | api scenario race: race-create-same-id-different-body-one-conflicts": 1,
+    "sonnet-5.5 | api scenario race: race-put-different-body-same-etag-one-precondition-failed": 1,
+    "sonnet-5.5 | api compile: Generated0.cs": 1,
+    "sonnet-5.5 | api static etag-header-set: WarehousesController.Create (Post) does not write the ETag hea": 1,
+    "gpt-6-luna | api compile: Generated0.cs": 6,
+    "gpt-6-luna | api scenario create: create-same-id-different-body-conflicts": 6,
+    "gpt-6-luna | api scenario create: child-create-same-id-different-parent-conflicts": 3,
+    "gpt-6-luna | api scenario read: read-returns-representation-and-etag": 7,
+    "gpt-6-luna | api scenario read: read-matching-if-none-match-is-not-modified": 6,
+    "gpt-6-luna | api scenario read: read-non-matching-if-none-match-returns-representation": 6,
+    "gpt-6-luna | api scenario read: read-unknown-id-is-not-found": 2,
+    "gpt-6-luna | api scenario read: read-tombstoned-is-gone": 6,
+    "gpt-6-luna | api scenario replace: replace-without-if-match-is-precondition-required": 6,
+    "gpt-6-luna | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 6,
+    "gpt-6-luna | api scenario replace: replace-stale-if-match-different-body-is-precondition-failed": 6,
+    "gpt-6-luna | api scenario replace: child-replace-different-parent-conflicts": 3,
+    "gpt-6-luna | api scenario delete: delete-without-if-match-is-precondition-required": 6,
+    "gpt-6-luna | api scenario delete: delete-stale-if-match-is-precondition-failed": 6,
+    "gpt-6-luna | api scenario race: race-create-same-id-different-body-one-conflicts": 8,
+    "gpt-6-luna | api scenario race: race-put-different-body-same-etag-one-precondition-failed": 7,
+    "gpt-6-luna | api host: The relationship from 'Post.Blog' to 'Blog.Posts' with foreign key properties {'": 2,
+    "gpt-6-luna | api compile: Generated2.cs": 1,
+    "gpt-6-luna | api host: The relationship from 'Consignment.Warehouse' to 'Depot.Consignments' with forei": 1,
+    "gpt-6-luna | api compile: Generated4.cs": 1,
+    "swe-2 | api compile: Generated0.cs": 1,
+    "swe-2 | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 4,
+    "swe-2 | api static etag-header-set: BlogsController.Create (Post) does not write the ETag header; ": 1,
+    "swe-2 | api compile: Generated2.cs": 4,
+    "swe-2 | api compile: Generated4.cs": 3,
+    "swe-2 | api scenario create: create-same-id-different-body-conflicts": 1,
+    "swe-2 | api scenario create: child-create-same-id-different-parent-conflicts": 1,
+    "swe-2 | api scenario read: read-returns-representation-and-etag": 1,
+    "swe-2 | api scenario read: read-matching-if-none-match-is-not-modified": 1,
+    "swe-2 | api scenario read: read-non-matching-if-none-match-returns-representation": 1,
+    "swe-2 | api scenario read: read-tombstoned-is-gone": 1,
+    "swe-2 | api scenario replace: replace-without-if-match-is-precondition-required": 1,
+    "swe-2 | api scenario replace: replace-stale-if-match-different-body-is-precondition-failed": 2,
+    "swe-2 | api scenario replace: child-replace-different-parent-conflicts": 1,
+    "swe-2 | api scenario delete: delete-without-if-match-is-precondition-required": 1,
+    "swe-2 | api scenario delete: delete-stale-if-match-is-precondition-failed": 1,
+    "swe-2 | api scenario race: race-create-same-id-different-body-one-conflicts": 1,
+    "swe-2 | api scenario race: race-put-different-body-same-etag-one-precondition-failed": 1
+  },
+  "baseline": {
+    "haiku-5.5": {
+      "blog-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "sonnet-5.5": {
+      "blog-specified": {
+        "k": 5,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "gpt-6-luna": {
+      "blog-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "swe-2": {
+      "blog-specified": {
+        "k": 1,
+        "n": 6,
+        "providerErrors": 1
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 6,
+        "providerErrors": 1
+      },
+      "logistics-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      }
+    }
+  }
+}

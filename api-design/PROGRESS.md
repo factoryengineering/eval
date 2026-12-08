@@ -221,3 +221,18 @@ Signal matrix (H haiku-5.5, S sonnet-5.5, L gpt-6-luna, W swe-2, F swe-2-flash; 
 - **Keep criterion:** 3 of 6 rules meet it (`missing-if-match-428` and `status-contract-documented` on sonnet only, `cancellation-token-passed` on three models). `etag-on-reads`, `contract-without-entities` and `request-bodies-required` do not: their without arm is already high on most models (the baseline had flagged them on one or a few models), and the with arm is not better beyond noise (the swe-2 and haiku cells even move down by 1 to 4 trials, not significant). `missing-if-match-428` stays at 0 to 2 of 21 on swe-2, haiku and luna with the rule. **No rule was removed or reworded**; the decision is the owner's, followed by a re-run of the affected rules.
 - **Level 3 end to end** (guard trials against the regenerated no-skill baseline, share of trials passing every check): swe-2 2/19 -> 5/21, haiku 5/21 -> 3/21, sonnet 9/21 -> 14/21, luna 0/21 -> 0/21. The failing with-skill trials are mostly replace scenarios (86), read (64), delete (44), races (37), compile errors (29).
 - **Limits:** one author; 24 line-model cells tested at alpha 0.05; with-skill completions are shared per prompt (the three rules without prerequisites share the naked prompt per domain); flash excluded.
+
+
+## Iteration A22 - a copy-ready filter in the rule (skill hash 0c62101fa25f)
+
+- 2026-12-08T16:10:00.000Z **Change (logged with `change`):** `missing-if-match-428` now carries the `IfMatchPrecedenceFilter` class (an `IActionFilter, IOrderedFilter` that removes the `If-Match` entry from `ModelState`, order `int.MinValue`) as an indented code block, with the registration call in the text, instead of describing it in prose. Same harness change and procedure as `idempotent-writes/PROGRESS.md` A22.
+- **Run:** `run --lines missing-if-match-428 --guards`, 4 models, 21 trials per arm and model; `runs/2026-12-08T15-41-20-477Z.json`; `docs/ablation-api-design-a22.json`.
+
+| missing-if-match-428, passing of 21 with the rule | swe-2 | haiku | sonnet | luna | total of 84 |
+| --- | --- | --- | --- | --- | --- |
+| prose rule (A20) | 0 | 2 | 10 | 0 | 12 |
+| with the filter (A22) | 5 | 4 | 15 | 0 | **24** |
+
+- **Result:** 24 against 12 passing trials of 84 (one-sided Fisher p = 0.019): swe-2 0 -> 5 (p = 0.024), sonnet 10 -> 15 (p = 0.10), haiku 2 -> 4, luna 0 -> 0. The filter was copied in all 84 with-skill trials, yet 60 still fail: 22 do not compile or host (luna 12, swe-2 6, haiku 3, sonnet 1) and 38 fail the `replace-without-if-match` scenarios, so the rest of the rule (the service throws the 428 after the body checks and keeps the 400 for invalid bodies and id mismatches) is what the models get wrong, not the filter.
+- **Guards under this text:** haiku 9/21, sonnet 17/21, luna 2/21, swe-2 9/21 (37/84), against 3, 14, 0 and 5 of 21 (22/84) under the previous text (p = 0.012 that it is higher). That is an improvement of the full-skill pass rate on the level 3 cases, with no other rule re-run; I cannot say whether it comes from the filter, from run-to-run variation, or from both.
+- **Limits:** one rule re-run; luna's compile failures (12 of 21) are not touched by the rule.
