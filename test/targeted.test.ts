@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { mockApiAnswer, sourcesOf } from '../src/api.js';
 import { loadCases } from '../src/cases.js';
+import { annotate, parseSkill } from '../src/skill.js';
 
 interface Line { id: string; text: string; owns: string[]; monitors?: string[]; needs: string[]; withheld: string; mutants: Record<string, string[]> }
 const HOMES = ['idempotent-writes', 'api-design'] as const;
@@ -89,12 +90,13 @@ test('skills: lines are stored exactly in skill-lines.json under the ids of the 
     const ids = JSON.parse(readFileSync(`${home}/evals/skill-lines.json`, 'utf8')) as Record<string, string>;
     const ls = lines(home) as (Line & { provisional?: boolean })[];
     assert.deepEqual(Object.keys(ids), ls.map((l) => l.id), `${home}: one skill line per candidate line, in table order`);
-    const bullets = skill.split('\n').filter((l) => l.startsWith('- ')).map((l) => l.slice(2));
+    const bullets = parseSkill(annotate(skill, ids)).lines.map((l) => l.text);
     assert.deepEqual(bullets, Object.values(ids), `${home}: SKILL.md lines equal skill-lines.json`);
     assert.match(skill, new RegExp(`^---\\nname: ${home}\\ndescription: [^:\\n]+\\n---\\nRules for `));
     for (const [id, text] of Object.entries(ids)) {
       assert.doesNotMatch(text, BLOG_WORDS, `${id} contains a domain word`);
-      assert.ok(text.length < 600 && !text.includes('\n'), id);
+      const [first, ...block] = text.split('\n');
+      assert.ok(first!.length < 900 && (block.length === 0 || (block[0]!.startsWith('```') && block.at(-1) === '```')), `${id}: one line, or one line followed by a fenced code block`);
     }
     assert.doesNotMatch(skill, BLOG_WORDS, `${home}: SKILL.md contains a domain word`);
     for (const l of ls) assert.ok(l.provisional === undefined || l.provisional === true, l.id);

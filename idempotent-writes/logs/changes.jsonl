@@ -16,3 +16,4 @@
 {"at":"2026-11-19T02:49:36.325Z","skillHash":"3489b7375423","note":"Iteration A14: three decisions applied before the ablation. internal-int-key added (owns static internal-key-int-hidden); etag-content-hash split into etag-canonical-hash and server-owned-not-hashed; 10 lines, no ablation run."}
 {"at":"2026-11-19T12:31:24.758Z","skillHash":"abc4b2bf86cb","note":"Iteration A18: description reduced to the scope clause after the tune trigger run (exclusions clause load bearing on 0 of 5 models). Rules unchanged."}
 {"at":"2026-12-08T03:44:28.651Z","skillHash":"5f6ee40f67f7","note":"Iteration A21: etag-canonical-hash reworded: fields in the order the resource lists them, non-ASCII written literally (diagnosis of the 0 of 84 ablation result)."}
+{"at":"2026-12-08T14:44:33.811Z","skillHash":"b3625cc782bf","note":"Iteration A22: etag-canonical-hash carries a copy-ready CanonicalHash helper (verified against an independent computation)."}
