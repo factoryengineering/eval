@@ -9,6 +9,7 @@ const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const data = read('docs/report-data.json');
 const iw = read('docs/ablation-idempotent-writes.json');
 const ad = read('docs/ablation-api-design.json');
+const a21 = read('docs/ablation-idempotent-writes-a21.json');
 const TRIGGER = {
   'idempotent-writes': { tune: 'idempotent-writes/runs/trigger-2026-11-19T12-30-46-337Z.json', holdout: 'idempotent-writes/runs/trigger-2026-11-19T12-45-30-939Z.json', shipped: 'no-exclusions' },
   'api-design': { tune: 'api-design/runs/trigger-2026-11-19T12-30-25-131Z.json', holdout: 'api-design/runs/trigger-2026-11-19T12-44-43-197Z.json', shipped: 'full' },
@@ -89,6 +90,17 @@ const pct = (x) => x.toFixed(2).replace(/^0/, '');
 const listNames = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 const code = (xs) => listNames(xs.map((x) => `<code>${x}</code>`));
 
+// Re-measurement of the reworded etag-canonical-hash rule (new skill text, one rule re-run).
+const a21Rule = a21.rules.find((r) => r.id === 'etag-canonical-hash');
+const a21Table = () => {
+  const ms = analysed(a21);
+  let t = `<table><tr><th>Rule</th>${ms.map((m) => `<th>${short[m]}</th>`).join('')}<th>&#9733;</th></tr><tr><td><code>etag-canonical-hash</code></td>`;
+  const j = ms.map((m) => { const c = asCell(a21Rule.cells[m]); return { c, v: judge(c) }; });
+  t += j.map(({ c, v }) => `<td>${c[0]}/${c[1]} &rarr; ${c[2]}/${c[3]}${v.sig ? ' &#9733;' : ''}</td>`).join('');
+  return `${t}<td>${j.filter((x) => x.v.sig).length} of ${ms.length}</td></tr></table>`;
+};
+const a21Sig = analysed(a21).filter((m) => judge(asCell(a21Rule.cells[m])).sig).length;
+
 // ---------- level 3 end to end ----------
 function endToEnd(a) {
   const rows = analysed(a).map((m) => {
@@ -151,7 +163,8 @@ const html = fs.readFileSync('docs/report-template.html', 'utf8')
       'table.ef': table(skills.ef), 'table.ut': table(skills.ut), 'table.iw': table(skills.iw), 'table.ad': table(skills.ad),
       'table.e2e.iw': e2eTable(e2e.iw), 'table.e2e.ad': e2eTable(e2e.ad),
       'table.trigger.iw': trigTable(T.iw), 'table.trigger.ad': trigTable(T.ad),
-      'hash.iw': iw.skillHashes.join(', '), 'hash.ad': ad.skillHashes.join(', '),
+      'hash.iw': iw.skillHashes.join(', '), 'hash.ad': ad.skillHashes.join(', '), 'hash.a21': a21.skillHashes.join(', '),
+      'table.a21': a21Table(), 'a21.sig': a21Sig,
       'flash.iw.graded': flashTrials(iw).graded, 'flash.iw.errors': flashTrials(iw).errors,
       'flash.ad.graded': flashTrials(ad).graded, 'flash.ad.errors': flashTrials(ad).errors,
     };

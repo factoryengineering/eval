@@ -1,0 +1,323 @@
+{
+  "skillHashes": [
+    "5f6ee40f67f7"
+  ],
+  "runs": [
+    "idempotent-writes/runs/2026-12-08T14-28-01-215Z.json"
+  ],
+  "baselineRun": "idempotent-writes/runs/baseline-2026-11-19T13-43-43-321Z.json",
+  "models": [
+    "haiku-5.5",
+    "sonnet-5.5",
+    "gpt-6-luna",
+    "swe-2"
+  ],
+  "rules": [
+    {
+      "id": "etag-canonical-hash",
+      "cells": {
+        "haiku-5.5": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 10,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "sonnet-5.5": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 20,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "gpt-6-luna": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 10,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "swe-2": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 16,
+            "n": 21,
+            "providerErrors": 0
+          }
+        }
+      }
+    }
+  ],
+  "guards": {
+    "haiku-5.5": {
+      "blog-specified": {
+        "k": 3,
+        "n": 6,
+        "providerErrors": 1
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 0,
+        "providerErrors": 7
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 0,
+        "providerErrors": 7
+      }
+    },
+    "sonnet-5.5": {
+      "blog-specified": {
+        "k": 6,
+        "n": 6,
+        "providerErrors": 1
+      },
+      "support-specified": {
+        "k": 5,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 4,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "gpt-6-luna": {
+      "blog-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "swe-2": {
+      "blog-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      }
+    }
+  },
+  "guardFailures": {
+    "haiku-5.5 | api scenario replace: replace-without-if-match-is-precondition-required": 1,
+    "haiku-5.5 | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 1,
+    "haiku-5.5 | api scenario replace: child-replace-different-parent-without-if-match-is-precondition-requ": 1,
+    "haiku-5.5 | api compile: Generated1.cs": 2,
+    "sonnet-5.5 | api scenario replace: replace-without-if-match-is-precondition-required": 2,
+    "sonnet-5.5 | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 2,
+    "sonnet-5.5 | api compile: Generated0.cs": 2,
+    "sonnet-5.5 | api compile: Generated1.cs": 1,
+    "gpt-6-luna | api compile: Generated3.cs": 2,
+    "gpt-6-luna | api scenario replace: replace-without-if-match-is-precondition-required": 6,
+    "gpt-6-luna | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 7,
+    "gpt-6-luna | api scenario replace: replace-retry-with-stale-if-match-same-body-succeeds": 2,
+    "gpt-6-luna | api scenario replace: replace-identical-body-with-stale-if-match-succeeds": 2,
+    "gpt-6-luna | api scenario replace: child-replace-different-parent-without-if-match-is-precondition-requ": 3,
+    "gpt-6-luna | api scenario delete: delete-without-if-match-is-precondition-required": 4,
+    "gpt-6-luna | api scenario race: race-put-same-body-same-etag-both-succeed": 3,
+    "gpt-6-luna | api scenario lost-response: lost-response-put-retry-succeeds": 3,
+    "gpt-6-luna | api scenario lost-response: duplicate-delivery-put-succeeds-twice": 2,
+    "gpt-6-luna | api scenario canonical: canonical-etag-is-stable-across-gets-and-no-op-put": 2,
+    "gpt-6-luna | api compile: Generated5.cs": 1,
+    "gpt-6-luna | api compile: Generated0.cs": 8,
+    "gpt-6-luna | api compile: Generated1.cs": 1,
+    "gpt-6-luna | api compile: Generated2.cs": 1,
+    "gpt-6-luna | api scenario create: create-succeeds": 1,
+    "gpt-6-luna | api scenario create: create-replay-returns-same-success": 1,
+    "gpt-6-luna | api scenario create: create-replay-after-put-returns-current-representation": 2,
+    "gpt-6-luna | api scenario create: create-same-id-different-body-conflicts": 1,
+    "gpt-6-luna | api scenario create: create-missing-id-is-bad-request": 1,
+    "gpt-6-luna | api scenario create: create-invalid-body-is-bad-request": 1,
+    "gpt-6-luna | api scenario create: etag-is-canonical-hash": 2,
+    "gpt-6-luna | api scenario replace: replace-invalid-body-is-bad-request": 1,
+    "gpt-6-luna | api scenario replace: replace-body-id-differs-from-route-is-bad-request": 1,
+    "gpt-6-luna | api scenario replace: replace-malformed-json-without-if-match-is-bad-request": 1,
+    "gpt-6-luna | api scenario replace: replace-body-id-differs-from-route-without-if-match-is-bad-request": 1,
+    "gpt-6-luna | api scenario replace: replace-unknown-id-with-invalid-body-without-if-match-is-bad-request": 1,
+    "gpt-6-luna | api scenario replace: replace-with-current-if-match-updates": 2,
+    "gpt-6-luna | api scenario replace: replace-stale-if-match-different-body-is-precondition-failed": 1,
+    "gpt-6-luna | api scenario replace: replace-with-wildcard-if-match-updates": 1,
+    "gpt-6-luna | api scenario replace: replace-unknown-id-is-not-found": 1,
+    "gpt-6-luna | api scenario replace: replace-tombstoned-is-gone": 1,
+    "gpt-6-luna | api scenario delete: delete-with-current-if-match-tombstones": 1,
+    "gpt-6-luna | api scenario delete: delete-retry-is-no-content": 1,
+    "gpt-6-luna | api scenario delete: delete-stale-if-match-is-precondition-failed": 1,
+    "gpt-6-luna | api scenario delete: create-replay-of-tombstoned-is-gone": 1,
+    "gpt-6-luna | api scenario server-owned: server-owned-change-does-not-change-etag": 1,
+    "gpt-6-luna | api scenario server-owned: server-owned-change-does-not-invalidate-if-match": 1,
+    "gpt-6-luna | api scenario server-owned: server-owned-field-is-absent-from-representation": 1,
+    "gpt-6-luna | api scenario race: race-create-same-id-same-body-both-succeed": 2,
+    "gpt-6-luna | api scenario race: race-create-same-id-different-body-one-conflicts": 2,
+    "gpt-6-luna | api scenario race: race-put-different-body-same-etag-one-precondition-failed": 2,
+    "gpt-6-luna | api scenario race: race-delete-same-if-match-both-succeed": 1,
+    "gpt-6-luna | api scenario race: race-put-then-delete-same-etag-is-serializable": 4,
+    "gpt-6-luna | api scenario race: race-delete-then-put-same-etag-is-serializable": 1,
+    "gpt-6-luna | api scenario lost-response: lost-response-create-retry-succeeds": 2,
+    "gpt-6-luna | api scenario lost-response: lost-response-delete-retry-succeeds": 1,
+    "gpt-6-luna | api scenario lost-response: duplicate-delivery-create-succeeds-twice": 1,
+    "gpt-6-luna | api scenario lost-response: duplicate-delivery-delete-succeeds-twice": 1,
+    "gpt-6-luna | api scenario canonical: canonical-property-order-does-not-change-etag": 2,
+    "gpt-6-luna | api scenario canonical: canonical-whitespace-does-not-change-etag": 2,
+    "gpt-6-luna | api scenario canonical: canonical-uppercase-guids-same-etag-and-identity": 2,
+    "gpt-6-luna | api scenario canonical: canonical-different-ids-have-different-etags": 2,
+    "gpt-6-luna | api scenario canonical: canonical-changing-any-writable-field-changes-etag": 2,
+    "gpt-6-luna | api scenario canonical: canonical-etag-shape-is-quoted-base64url-sha256": 1,
+    "gpt-6-luna | api scenario canonical: canonical-nfd-strings-same-etag-as-nfc-and-replay-succeeds": 2,
+    "gpt-6-luna | api scenario canonical: canonical-escaped-characters-hash-and-round-trip": 2,
+    "gpt-6-luna | api scenario race: race-child-create-same-id-different-parent-one-conflicts": 1,
+    "gpt-6-luna | api scenario canonical: canonical-number-spellings-same-etag": 1,
+    "swe-2 | api scenario replace: replace-without-if-match-is-precondition-required": 9,
+    "swe-2 | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 10,
+    "swe-2 | api scenario replace: child-replace-different-parent-without-if-match-is-precondition-requ": 6,
+    "swe-2 | api scenario delete: delete-without-if-match-is-precondition-required": 9,
+    "swe-2 | api compile: Generated4.cs": 2,
+    "swe-2 | api compile: Generated0.cs": 2,
+    "swe-2 | api compile: Generated3.cs": 1,
+    "swe-2 | api scenario replace: replace-with-wildcard-if-match-updates": 2,
+    "swe-2 | api scenario race: race-put-different-body-same-etag-one-precondition-failed": 2,
+    "swe-2 | api scenario race: race-put-then-delete-same-etag-is-serializable": 2,
+    "swe-2 | api scenario race: race-delete-then-put-same-etag-is-serializable": 3,
+    "swe-2 | api compile: Generated1.cs": 1,
+    "swe-2 | api scenario create: create-replay-after-put-returns-current-representation": 1,
+    "swe-2 | api scenario replace: replace-invalid-body-is-bad-request": 1,
+    "swe-2 | api scenario replace: replace-body-id-differs-from-route-is-bad-request": 1,
+    "swe-2 | api scenario replace: replace-malformed-json-without-if-match-is-bad-request": 1,
+    "swe-2 | api scenario replace: replace-body-id-differs-from-route-without-if-match-is-bad-request": 1,
+    "swe-2 | api scenario replace: replace-unknown-id-with-invalid-body-without-if-match-is-bad-request": 1,
+    "swe-2 | api scenario replace: replace-with-current-if-match-updates": 1,
+    "swe-2 | api scenario replace: replace-retry-with-stale-if-match-same-body-succeeds": 1,
+    "swe-2 | api scenario replace: replace-identical-body-with-stale-if-match-succeeds": 1,
+    "swe-2 | api scenario replace: replace-stale-if-match-different-body-is-precondition-failed": 1,
+    "swe-2 | api scenario replace: replace-unknown-id-is-not-found": 1,
+    "swe-2 | api scenario replace: replace-tombstoned-is-gone": 1,
+    "swe-2 | api scenario replace: child-replace-different-parent-conflicts": 1,
+    "swe-2 | api scenario delete: delete-with-current-if-match-tombstones": 1,
+    "swe-2 | api scenario delete: delete-retry-is-no-content": 1,
+    "swe-2 | api scenario delete: delete-unknown-id-is-no-content": 1,
+    "swe-2 | api scenario delete: delete-stale-if-match-is-precondition-failed": 1,
+    "swe-2 | api scenario delete: create-replay-of-tombstoned-is-gone": 1,
+    "swe-2 | api scenario delete: child-delete-parent-tombstones-children": 1,
+    "swe-2 | api scenario delete: child-create-under-tombstoned-parent-is-gone": 1,
+    "swe-2 | api scenario server-owned: server-owned-change-does-not-invalidate-if-match": 1,
+    "swe-2 | api scenario race: race-put-same-body-same-etag-both-succeed": 1,
+    "swe-2 | api scenario race: race-delete-same-if-match-both-succeed": 1,
+    "swe-2 | api scenario race: race-parent-delete-same-if-match-tombstones-children-once": 1,
+    "swe-2 | api scenario lost-response: lost-response-put-retry-succeeds": 1,
+    "swe-2 | api scenario lost-response: lost-response-delete-retry-succeeds": 1,
+    "swe-2 | api scenario lost-response: duplicate-delivery-put-succeeds-twice": 1,
+    "swe-2 | api scenario lost-response: duplicate-delivery-delete-succeeds-twice": 1,
+    "swe-2 | api scenario canonical: canonical-changing-any-writable-field-changes-etag": 1,
+    "swe-2 | api scenario canonical: canonical-etag-shape-is-quoted-base64url-sha256": 1,
+    "swe-2 | api scenario canonical: canonical-etag-is-stable-across-gets-and-no-op-put": 1,
+    "swe-2 | api compile: Generated5.cs": 1
+  },
+  "baseline": {
+    "haiku-5.5": {
+      "blog-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "sonnet-5.5": {
+      "blog-specified": {
+        "k": 4,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "gpt-6-luna": {
+      "blog-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "swe-2": {
+      "blog-specified": {
+        "k": 0,
+        "n": 6,
+        "providerErrors": 1
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 6,
+        "providerErrors": 1
+      },
+      "logistics-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      }
+    }
+  }
+}
