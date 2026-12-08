@@ -1,0 +1,658 @@
+{
+  "skillHashes": [
+    "e09823ded877"
+  ],
+  "runs": [
+    "api-design/runs/2026-11-19T14-23-06-508Z.json",
+    "api-design/runs/2026-12-07T23-40-05-357Z.json",
+    "api-design/runs/2026-12-07T22-10-17-717Z.trials.jsonl"
+  ],
+  "baselineRun": "api-design/runs/baseline-2026-11-19T13-45-57-807Z.json",
+  "models": [
+    "swe-2",
+    "swe-2-flash",
+    "haiku-5.5",
+    "sonnet-5.5",
+    "gpt-6-luna"
+  ],
+  "rules": [
+    {
+      "id": "missing-if-match-428",
+      "cells": {
+        "swe-2": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "swe-2-flash": {
+          "without": {
+            "k": 0,
+            "n": 19,
+            "providerErrors": 2
+          },
+          "with": {
+            "k": 2,
+            "n": 18,
+            "providerErrors": 3
+          }
+        },
+        "haiku-5.5": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 2,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "sonnet-5.5": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 10,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "gpt-6-luna": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "status-contract-documented",
+      "cells": {
+        "swe-2": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 1,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "swe-2-flash": {
+          "without": {
+            "k": 0,
+            "n": 0,
+            "providerErrors": 21
+          },
+          "with": {
+            "k": 0,
+            "n": 0,
+            "providerErrors": 21
+          }
+        },
+        "haiku-5.5": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 5,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "sonnet-5.5": {
+          "without": {
+            "k": 4,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 17,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "gpt-6-luna": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 3,
+            "n": 21,
+            "providerErrors": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "etag-on-reads",
+      "cells": {
+        "swe-2": {
+          "without": {
+            "k": 9,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 6,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "swe-2-flash": {
+          "without": {
+            "k": 0,
+            "n": 0,
+            "providerErrors": 21
+          },
+          "with": {
+            "k": 0,
+            "n": 0,
+            "providerErrors": 21
+          }
+        },
+        "haiku-5.5": {
+          "without": {
+            "k": 9,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 8,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "sonnet-5.5": {
+          "without": {
+            "k": 18,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 17,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "gpt-6-luna": {
+          "without": {
+            "k": 4,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 8,
+            "n": 21,
+            "providerErrors": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "cancellation-token-passed",
+      "cells": {
+        "swe-2": {
+          "without": {
+            "k": 0,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 14,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "swe-2-flash": {
+          "without": {
+            "k": 0,
+            "n": 0,
+            "providerErrors": 21
+          },
+          "with": {
+            "k": 0,
+            "n": 0,
+            "providerErrors": 21
+          }
+        },
+        "haiku-5.5": {
+          "without": {
+            "k": 10,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 15,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "sonnet-5.5": {
+          "without": {
+            "k": 4,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 21,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "gpt-6-luna": {
+          "without": {
+            "k": 5,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 18,
+            "n": 21,
+            "providerErrors": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "contract-without-entities",
+      "cells": {
+        "swe-2": {
+          "without": {
+            "k": 15,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 14,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "swe-2-flash": {
+          "without": {
+            "k": 0,
+            "n": 0,
+            "providerErrors": 21
+          },
+          "with": {
+            "k": 0,
+            "n": 0,
+            "providerErrors": 21
+          }
+        },
+        "haiku-5.5": {
+          "without": {
+            "k": 13,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 15,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "sonnet-5.5": {
+          "without": {
+            "k": 21,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 21,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "gpt-6-luna": {
+          "without": {
+            "k": 13,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 18,
+            "n": 21,
+            "providerErrors": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "request-bodies-required",
+      "cells": {
+        "swe-2": {
+          "without": {
+            "k": 17,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 14,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "swe-2-flash": {
+          "without": {
+            "k": 0,
+            "n": 0,
+            "providerErrors": 21
+          },
+          "with": {
+            "k": 0,
+            "n": 0,
+            "providerErrors": 21
+          }
+        },
+        "haiku-5.5": {
+          "without": {
+            "k": 19,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 15,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "sonnet-5.5": {
+          "without": {
+            "k": 20,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 21,
+            "n": 21,
+            "providerErrors": 0
+          }
+        },
+        "gpt-6-luna": {
+          "without": {
+            "k": 13,
+            "n": 21,
+            "providerErrors": 0
+          },
+          "with": {
+            "k": 18,
+            "n": 21,
+            "providerErrors": 0
+          }
+        }
+      }
+    }
+  ],
+  "guards": {
+    "swe-2": {
+      "blog-specified": {
+        "k": 3,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "swe-2-flash": {
+      "blog-specified": {
+        "k": 0,
+        "n": 0,
+        "providerErrors": 7
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 0,
+        "providerErrors": 7
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 0,
+        "providerErrors": 7
+      }
+    },
+    "haiku-5.5": {
+      "blog-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "sonnet-5.5": {
+      "blog-specified": {
+        "k": 5,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 5,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 4,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "gpt-6-luna": {
+      "blog-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      }
+    }
+  },
+  "guardFailures": {
+    "swe-2 | api scenario race: race-put-different-body-same-etag-one-precondition-failed": 2,
+    "swe-2 | api lint delete-no-404: DELETE /api/blogs/{id} declares 404; DELETE /api/posts/{id} declar": 1,
+    "swe-2 | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 5,
+    "swe-2 | api compile: Generated5.cs": 1,
+    "swe-2 | api compile: Generated6.cs": 2,
+    "swe-2 | api compile: Generated4.cs": 2,
+    "swe-2 | api compile: Generated1.cs": 2,
+    "swe-2 | api compile: Generated0.cs": 3,
+    "swe-2 | api scenario replace: replace-without-if-match-is-precondition-required": 3,
+    "swe-2 | api scenario delete: delete-without-if-match-is-precondition-required": 3,
+    "swe-2 | api lint delete-no-404: DELETE /api/support-tickets/{id} declares 404": 1,
+    "swe-2 | api spec spec-declares-observed-statuses: 1 distinct violation(s)": 3,
+    "swe-2 | api static etag-header-set: WarehousesController.Create (Post) does not write the ETag hea": 1,
+    "swe-2 | api scenario replace: replace-stale-if-match-different-body-is-precondition-failed": 1,
+    "haiku-5.5 | api scenario replace: replace-without-if-match-is-precondition-required": 10,
+    "haiku-5.5 | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 10,
+    "haiku-5.5 | api scenario delete: delete-without-if-match-is-precondition-required": 10,
+    "haiku-5.5 | api spec spec-declares-observed-statuses: 1 distinct violation(s)": 4,
+    "haiku-5.5 | api compile: Generated1.cs": 3,
+    "haiku-5.5 | api scenario create: create-same-id-different-body-conflicts": 6,
+    "haiku-5.5 | api scenario create: child-create-same-id-different-parent-conflicts": 4,
+    "haiku-5.5 | api scenario read: read-returns-representation-and-etag": 6,
+    "haiku-5.5 | api scenario read: read-matching-if-none-match-is-not-modified": 6,
+    "haiku-5.5 | api scenario read: read-non-matching-if-none-match-returns-representation": 6,
+    "haiku-5.5 | api scenario read: read-tombstoned-is-gone": 6,
+    "haiku-5.5 | api scenario replace: replace-stale-if-match-different-body-is-precondition-failed": 6,
+    "haiku-5.5 | api scenario replace: child-replace-different-parent-conflicts": 4,
+    "haiku-5.5 | api scenario delete: delete-stale-if-match-is-precondition-failed": 6,
+    "haiku-5.5 | api scenario race: race-create-same-id-different-body-one-conflicts": 6,
+    "haiku-5.5 | api scenario race: race-put-different-body-same-etag-one-precondition-failed": 6,
+    "haiku-5.5 | api compile: Generated4.cs": 4,
+    "haiku-5.5 | api compile: Generated2.cs": 1,
+    "sonnet-5.5 | api scenario create: create-same-id-different-body-conflicts": 3,
+    "sonnet-5.5 | api scenario create: child-create-same-id-different-parent-conflicts": 3,
+    "sonnet-5.5 | api scenario read: read-returns-representation-and-etag": 3,
+    "sonnet-5.5 | api scenario read: read-matching-if-none-match-is-not-modified": 3,
+    "sonnet-5.5 | api scenario read: read-non-matching-if-none-match-returns-representation": 3,
+    "sonnet-5.5 | api scenario read: read-tombstoned-is-gone": 3,
+    "sonnet-5.5 | api scenario replace: replace-without-if-match-is-precondition-required": 5,
+    "sonnet-5.5 | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 5,
+    "sonnet-5.5 | api scenario replace: replace-stale-if-match-different-body-is-precondition-failed": 3,
+    "sonnet-5.5 | api scenario replace: child-replace-different-parent-conflicts": 3,
+    "sonnet-5.5 | api scenario delete: delete-without-if-match-is-precondition-required": 5,
+    "sonnet-5.5 | api scenario delete: delete-stale-if-match-is-precondition-failed": 3,
+    "sonnet-5.5 | api scenario race: race-create-same-id-different-body-one-conflicts": 3,
+    "sonnet-5.5 | api scenario race: race-put-different-body-same-etag-one-precondition-failed": 3,
+    "sonnet-5.5 | api compile: Generated0.cs": 1,
+    "sonnet-5.5 | api host: The generated assembly has no static class AppSetup.": 1,
+    "gpt-6-luna | api compile: Generated4.cs": 1,
+    "gpt-6-luna | api compile: Generated2.cs": 1,
+    "gpt-6-luna | api compile: Generated0.cs": 6,
+    "gpt-6-luna | api host: The relationship from 'Post.Blog' to 'Blog.Posts' with foreign key properties {'": 1,
+    "gpt-6-luna | api scenario replace: replace-without-if-match-is-precondition-required": 10,
+    "gpt-6-luna | api scenario replace: replace-without-if-match-on-unknown-id-is-precondition-required": 10,
+    "gpt-6-luna | api scenario replace: replace-stale-if-match-different-body-is-precondition-failed": 8,
+    "gpt-6-luna | api scenario delete: delete-without-if-match-is-precondition-required": 10,
+    "gpt-6-luna | api scenario race: race-put-different-body-same-etag-one-precondition-failed": 9,
+    "gpt-6-luna | api static etag-header-set: BlogsController.Create (Post) does not write the ETag header; ": 1,
+    "gpt-6-luna | api spec spec-declares-observed-statuses: 1 distinct violation(s)": 3,
+    "gpt-6-luna | api scenario read: read-returns-representation-and-etag": 7,
+    "gpt-6-luna | api scenario race: race-create-same-id-different-body-one-conflicts": 8,
+    "gpt-6-luna | api scenario create: create-same-id-different-body-conflicts": 7,
+    "gpt-6-luna | api scenario read: read-matching-if-none-match-is-not-modified": 6,
+    "gpt-6-luna | api scenario read: read-non-matching-if-none-match-returns-representation": 6,
+    "gpt-6-luna | api scenario read: read-tombstoned-is-gone": 7,
+    "gpt-6-luna | api scenario delete: delete-stale-if-match-is-precondition-failed": 7,
+    "gpt-6-luna | api scenario read: read-unknown-id-is-not-found": 2,
+    "gpt-6-luna | api lint delete-no-404: DELETE /api/support-tickets/{id} declares 404": 1,
+    "gpt-6-luna | api compile: Generated3.cs": 1,
+    "gpt-6-luna | api scenario create: child-create-same-id-different-parent-conflicts": 3,
+    "gpt-6-luna | api scenario replace: child-replace-different-parent-conflicts": 3,
+    "gpt-6-luna | api compile: Generated1.cs": 1
+  },
+  "baseline": {
+    "swe-2": {
+      "blog-specified": {
+        "k": 1,
+        "n": 6,
+        "providerErrors": 1
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 6,
+        "providerErrors": 1
+      },
+      "logistics-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "swe-2-flash": {
+      "blog-specified": {
+        "k": 0,
+        "n": 1,
+        "providerErrors": 6
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 2,
+        "providerErrors": 5
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 0,
+        "providerErrors": 7
+      }
+    },
+    "haiku-5.5": {
+      "blog-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 1,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "sonnet-5.5": {
+      "blog-specified": {
+        "k": 5,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 2,
+        "n": 7,
+        "providerErrors": 0
+      }
+    },
+    "gpt-6-luna": {
+      "blog-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "support-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      },
+      "logistics-specified": {
+        "k": 0,
+        "n": 7,
+        "providerErrors": 0
+      }
+    }
+  }
+}
