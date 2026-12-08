@@ -554,3 +554,26 @@ Cells are owned-check failures over compiled trials. No trial of these four line
 - **Held-out versus tune (same description):** all .92 to .98 against .92 to 1.00 on tune: haiku .93 vs .92, sonnet .94 vs 1.00, luna .92 vs .97, swe-2 .93 vs 1.00, flash .98 vs 1.00. The tune numbers were slightly optimistic, as expected after choosing the description on them.
 - **Misses:** the false positives are two negatives. `queue-consumer` (a Service Bus consumer ignoring duplicates) selects this skill in 20 of 50 trials by haiku, sonnet, swe-2 and flash, and `express-idempotency` (Idempotency-Key in Express) in 12 of 50 by luna, haiku and swe-2. Both are idempotency requests outside an ASP.NET Core endpoint; the dropped `exclusions` clause named "other frameworks" and might have rejected them, but that was not measured on this half (only the tune half compared the variants). One positive, `lost-update-design`, is missed 3 of 10 times by luna.
 - **Limits:** the held-out half has the same author and distractors as the tune half; only two negatives are failed, so the negative rates (.85 to .97) rest on two cases.
+
+## Iteration A20 - the ablation (skill hash abc4b2bf86cb)
+
+- 2026-12-07T23:05:00.000Z **Run:** `run` on the 10 rules and the 3 guard cases, models haiku-5.5, sonnet-5.5, gpt-6-luna and swe-2, 7 trials per case = 21 trials per arm and model; run files `runs/2026-11-19T14-23-16-326Z.json`, `runs/2026-11-19T14-26-50-747Z.json` (swe-2 and swe-2-flash, first launch) and `runs/2026-12-07T22-*.json` plus the journals `runs/2026-*.trials.jsonl` (resumed launches); pooled by `docs/aggregate-ablation.mjs` into `docs/ablation-idempotent-writes.json`. `swe-2-flash` does not finish within the 300 s provider limit on these prompts (34 of its rule trials graded, 386 provider errors) and is excluded from the analysis.
+- **Incident (nothing deleted):** the first launch of the haiku, sonnet and luna processes (Nov 19) died before writing run files and, because too many sessions ran at once, recorded 406 failed luna calls and 136 failed sonnet calls in the completion cache. A diagnostic showed every configured model id valid and luna answering in 27 to 35 s alone and at 6 in parallel. The harness gained a per-trial journal, `--resume`, and `--retry-errors`; `docs/complete-ablation.sh` completed the runs at about 8 concurrent sessions. Every graded trial of the four models is present: 1764 of 1764.
+- **Results (passing trials of 21, without -> with the rule):**
+
+| rule | swe-2 | haiku | sonnet | luna | significant on |
+| --- | --- | --- | --- | --- | --- |
+| client-id-replay | 1 -> 12 | 0 -> 17 | 8 -> 20 | 3 -> 13 | 4 of 4 |
+| etag-canonical-hash | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0 | **0 of 4** |
+| server-owned-not-hashed | 12 -> 20 | 16 -> 19 | 21 -> 20 | 14 -> 15 | 1 of 4 |
+| internal-int-key | 5 -> 16 | 5 -> 15 | 5 -> 21 | 4 -> 14 | 4 of 4 |
+| unique-id-insert-first | 13 -> 18 | 10 -> 16 | 20 -> 21 | 12 -> 15 | **0 of 4** |
+| etag-concurrency-token | 6 -> 18 | 11 -> 15 | 21 -> 20 | 18 -> 15 | 1 of 4 |
+| creation-hash-immutable | 0 -> 21 | 0 -> 14 | 0 -> 21 | 0 -> 15 | 4 of 4 |
+| tombstone-compare-and-set | 0 -> 15 | 0 -> 14 | 0 -> 20 | 0 -> 11 | 4 of 4 |
+| put-replay-success | 0 -> 17 | 0 -> 16 | 0 -> 21 | 0 -> 14 | 4 of 4 |
+| delete-idempotent | 0 -> 16 | 0 -> 16 | 0 -> 21 | 0 -> 18 | 4 of 4 |
+
+- **Keep criterion (one significant model, p < 0.05 and delta >= 0.3):** 8 of 10 rules meet it. `etag-canonical-hash` and `unique-id-insert-first` do not. `unique-id-insert-first` gains 0.05 to 0.29 on the four models. `etag-canonical-hash` passes 0 of 84 trials with the rule: every with-skill trial fails the exact-hash canonical scenarios (the NFD scenario in 57 trials, the six others in about 21 each). The shipped rule does not carry every detail of the recipe those scenarios compare byte for byte (the level 3 prompt states the escaping rule; the rule does not). **No rule was removed or reworded**, because that changes the text under test; the decision (rewrite `etag-canonical-hash`, drop or rework `unique-id-insert-first`) is the owner's, followed by a re-run of the affected rules.
+- **Level 3 end to end** (guard trials with the skill against the regenerated no-skill baseline on the same prompts; share of trials passing every check): swe-2 1/19 -> 7/21, haiku 3/21 -> 9/21, sonnet 7/21 -> 19/21, luna 1/21 -> 2/21. The failing with-skill trials are mostly replace scenarios (75), races (36), canonical (34), create (31), compile errors (30), delete (29).
+- **Limits:** one author; 40 line-model cells tested at alpha 0.05 (22 of the 26 significant cells survive Bonferroni at 0.00125); with-skill completions are shared per prompt; flash excluded.

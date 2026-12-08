@@ -202,3 +202,22 @@ Signal matrix (H haiku-5.5, S sonnet-5.5, L gpt-6-luna, W swe-2, F swe-2-flash; 
 - **Misses:** the one systematic miss is the positive `cancellation-tokens` ("pass the request's cancellation token through the controller to every EF Core call"), missed in 45 of 50 trials across all five models: the description names preconditions, status codes, OpenAPI and request and response types, not cancellation, and the sibling skills do not claim it either, so the models select nothing. The other failure is the negative `optimistic-concurrency`: luna 7, swe-2 4 and flash 6 of 10 select this skill (the exclusions clause names write retry and concurrency design, and the right answer is `idempotent-writes`; the same trials also select `ef-modeling` and `ef-migrations`). `express-statuses` (luna 4 of 10) is the other framework case.
 - **Consequence, not acted on (held-out is spent):** a `cancellation-token-passed` rule exists in the skill but the description does not mention it, so a user who asks only about cancellation tokens will not load the skill. Adding it would be a new description, to be tuned and then evaluated on a new held-out set.
 - **Limits:** same author and distractors as the tune half; the negative rates (.82 to 1.00) rest on six cases.
+
+
+## Iteration A20 - the ablation (skill hash e09823ded877)
+
+- 2026-12-07T23:05:00.000Z **Run:** `run` on the 6 rules and the 3 guard cases, models haiku-5.5, sonnet-5.5, gpt-6-luna and swe-2, 7 trials per case = 21 trials per arm and model, completed with `docs/complete-ablation.sh` (run files `runs/2026-*.json`, journals `runs/2026-*.trials.jsonl`), pooled by `docs/aggregate-ablation.mjs` into `docs/ablation-api-design.json`. Same incident, harness fixes and exclusion of `swe-2-flash` (37 of its rule trials graded, 215 provider errors) as in `idempotent-writes/PROGRESS.md` A20. Every graded trial of the four models is present: 1092 of 1092.
+- **Results (passing trials of 21, without -> with the rule):**
+
+| rule | swe-2 | haiku | sonnet | luna | significant on |
+| --- | --- | --- | --- | --- | --- |
+| missing-if-match-428 | 0 -> 0 | 0 -> 2 | 0 -> 10 | 0 -> 0 | 1 of 4 (sonnet) |
+| status-contract-documented | 0 -> 1 | 0 -> 5 | 4 -> 17 | 0 -> 3 | 1 of 4 (sonnet) |
+| etag-on-reads | 9 -> 6 | 9 -> 8 | 18 -> 17 | 4 -> 8 | **0 of 4** |
+| cancellation-token-passed | 0 -> 14 | 10 -> 15 | 4 -> 21 | 5 -> 18 | 3 of 4 |
+| contract-without-entities | 15 -> 14 | 13 -> 15 | 21 -> 21 | 13 -> 18 | **0 of 4** |
+| request-bodies-required | 17 -> 14 | 19 -> 15 | 20 -> 21 | 13 -> 18 | **0 of 4** |
+
+- **Keep criterion:** 3 of 6 rules meet it (`missing-if-match-428` and `status-contract-documented` on sonnet only, `cancellation-token-passed` on three models). `etag-on-reads`, `contract-without-entities` and `request-bodies-required` do not: their without arm is already high on most models (the baseline had flagged them on one or a few models), and the with arm is not better beyond noise (the swe-2 and haiku cells even move down by 1 to 4 trials, not significant). `missing-if-match-428` stays at 0 to 2 of 21 on swe-2, haiku and luna with the rule. **No rule was removed or reworded**; the decision is the owner's, followed by a re-run of the affected rules.
+- **Level 3 end to end** (guard trials against the regenerated no-skill baseline, share of trials passing every check): swe-2 2/19 -> 5/21, haiku 5/21 -> 3/21, sonnet 9/21 -> 14/21, luna 0/21 -> 0/21. The failing with-skill trials are mostly replace scenarios (86), read (64), delete (44), races (37), compile errors (29).
+- **Limits:** one author; 24 line-model cells tested at alpha 0.05; with-skill completions are shared per prompt (the three rules without prerequisites share the naked prompt per domain); flash excluded.

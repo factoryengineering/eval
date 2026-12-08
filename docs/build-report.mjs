@@ -32,7 +32,11 @@ const judge = (c) => {
   return { p, delta, lb: delta >= 0.3, sig: p < 0.05 && delta >= 0.3 };
 };
 const asCell = (c) => [c.without.k, c.without.n, c.with.k, c.with.n];
-const fromAblation = (a) => ({ models: a.models, rules: a.rules.map((r) => [r.id, a.models.map((m) => asCell(r.cells[m]))]) });
+// swe-2-flash does not finish within the provider timeout on the long API prompts: it has too few graded trials per cell to analyse.
+const EXCLUDED = ['swe-2-flash'];
+const analysed = (a) => a.models.filter((m) => !EXCLUDED.includes(m));
+const fromAblation = (a) => ({ models: analysed(a), rules: a.rules.map((r) => [r.id, analysed(a).map((m) => asCell(r.cells[m]))]) });
+const flashTrials = (a) => a.rules.reduce((t, r) => ({ graded: t.graded + r.cells['swe-2-flash'].with.n + r.cells['swe-2-flash'].without.n, errors: t.errors + r.cells['swe-2-flash'].with.providerErrors + r.cells['swe-2-flash'].without.providerErrors }), { graded: 0, errors: 0 });
 const skills = {
   ef: { name: 'ef-linq', ...data.efLinq },
   ut: { name: 'unit-testing', ...data.unitTesting },
@@ -87,7 +91,7 @@ const code = (xs) => listNames(xs.map((x) => `<code>${x}</code>`));
 
 // ---------- level 3 end to end ----------
 function endToEnd(a) {
-  const rows = a.models.map((m) => {
+  const rows = analysed(a).map((m) => {
     const ids = Object.keys(a.guards[m]);
     const sum = (o) => ids.reduce((t, c) => ({ k: t.k + o[c].k, n: t.n + o[c].n }), { k: 0, n: 0 });
     return { m, base: a.baseline ? sum(a.baseline[m]) : null, skill: sum(a.guards[m]) };
@@ -148,6 +152,8 @@ const html = fs.readFileSync('docs/report-template.html', 'utf8')
       'table.e2e.iw': e2eTable(e2e.iw), 'table.e2e.ad': e2eTable(e2e.ad),
       'table.trigger.iw': trigTable(T.iw), 'table.trigger.ad': trigTable(T.ad),
       'hash.iw': iw.skillHashes.join(', '), 'hash.ad': ad.skillHashes.join(', '),
+      'flash.iw.graded': flashTrials(iw).graded, 'flash.iw.errors': flashTrials(iw).errors,
+      'flash.ad.graded': flashTrials(ad).graded, 'flash.ad.errors': flashTrials(ad).errors,
     };
     if (!(key in vars)) throw new Error(`template variable ${key} is not defined`);
     return String(vars[key]);
