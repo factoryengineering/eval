@@ -59,6 +59,17 @@ test('annotate tags clean bullets from the sidecar and renders back to the exact
   assert.equal(renderSkill(tagged, 'a'), '# s\n- Use `Beta()`.\n');
 });
 
+test('a bullet may carry an indented block that is parsed, tagged, omitted and rendered with it', () => {
+  const clean = '# s\n- Use `Alpha()`; copy this helper:\n  ```csharp\n  static int Beta() => 1;\n  ```\n- Use `Gamma()`.\n';
+  const ids = { a: 'Use `Alpha()`; copy this helper:\n```csharp\nstatic int Beta() => 1;\n```', g: 'Use `Gamma()`.' };
+  const tagged = annotate(clean, ids);
+  assert.deepEqual(parseSkill(tagged).lines.map((l) => [l.id, l.text]), [['a', ids.a], ['g', ids.g]]);
+  assert.equal(renderSkill(tagged), clean);
+  assert.equal(renderSkill(tagged, 'a'), '# s\n- Use `Gamma()`.\n');
+  assert.equal(renderSkill(tagged, 'g'), '# s\n- Use `Alpha()`; copy this helper:\n  ```csharp\n  static int Beta() => 1;\n  ```\n');
+  assert.throws(() => annotate(clean, { a: 'Use `Alpha()`; copy this helper:', g: ids.g }), /no id for skill line/);
+});
+
 test('annotate fails loudly when the skill and sidecar drift apart', () => {
   assert.throws(() => annotate('- Use X.\n- Extra.\n', { x: 'Use X.' }), /no id for skill line: Extra\./);
   assert.throws(() => annotate('- Use X.\n', { x: 'Use X.', y: 'Gone.' }), /id y not found in skill/);
