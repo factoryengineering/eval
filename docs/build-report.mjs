@@ -10,6 +10,8 @@ const data = read('docs/report-data.json');
 const iw = read('docs/ablation-idempotent-writes.json');
 const ad = read('docs/ablation-api-design.json');
 const a21 = read('docs/ablation-idempotent-writes-a21.json');
+const a22iw = read('docs/ablation-idempotent-writes-a22.json');
+const a22ad = read('docs/ablation-api-design-a22.json');
 const TRIGGER = {
   'idempotent-writes': { tune: 'idempotent-writes/runs/trigger-2026-11-19T12-30-46-337Z.json', holdout: 'idempotent-writes/runs/trigger-2026-11-19T12-45-30-939Z.json', shipped: 'no-exclusions' },
   'api-design': { tune: 'api-design/runs/trigger-2026-11-19T12-30-25-131Z.json', holdout: 'api-design/runs/trigger-2026-11-19T12-44-43-197Z.json', shipped: 'full' },
@@ -165,6 +167,7 @@ const html = fs.readFileSync('docs/report-template.html', 'utf8')
       'table.trigger.iw': trigTable(T.iw), 'table.trigger.ad': trigTable(T.ad),
       'hash.iw': iw.skillHashes.join(', '), 'hash.ad': ad.skillHashes.join(', '), 'hash.a21': a21.skillHashes.join(', '),
       'table.a21': a21Table(), 'a21.sig': a21Sig,
+      'hash.a22iw': a22iw.skillHashes.join(', '), 'hash.a22ad': a22ad.skillHashes.join(', '),
       'flash.iw.graded': flashTrials(iw).graded, 'flash.iw.errors': flashTrials(iw).errors,
       'flash.ad.graded': flashTrials(ad).graded, 'flash.ad.errors': flashTrials(ad).errors,
     };
