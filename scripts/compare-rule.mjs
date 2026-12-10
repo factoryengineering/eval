@@ -1,7 +1,7 @@
 // Compares one rule's pass counts between two sets of run files or journals (before and after a text change), per model and in total,
 // then lists the most common failure reasons of the "with" arm after the change.
 // Usage: node scripts/compare-rule.mjs <line> --from <file>... --to <file>... [--variant with|without] [--show-failures n]
-import { count, pool, providerError } from './lib/pool.mjs';
+import { count, outcomes, pool, providerError } from './lib/pool.mjs';
 
 const argv = process.argv.slice(2);
 const line = argv.shift();
@@ -21,6 +21,11 @@ const fmt = (c) => `${c.k}/${c.n}${c.errors ? ` (+${c.errors} provider errors)` 
 console.log(`${line} (${variant}), hashes ${before.hashes.join(',') || '?'} -> ${after.hashes.join(',') || '?'}`);
 for (const m of models) console.log(`${m.padEnd(14)} ${fmt(count(sel(before).filter((t) => t.model === m)))} -> ${fmt(count(sel(after).filter((t) => t.model === m)))}`);
 console.log(`${'total'.padEnd(14)} ${fmt(count(sel(before)))} -> ${fmt(count(sel(after)))}`);
+
+const cc = (o) => `${o.k}/${o.compiled} compiled (${o.noCompile} of ${o.n} did not compile)`;
+console.log('\npassing among trials that compiled (compile failures are reported, not blamed on the rule):');
+for (const m of models) console.log(`${m.padEnd(14)} ${cc(outcomes(sel(before).filter((t) => t.model === m)))} -> ${cc(outcomes(sel(after).filter((t) => t.model === m)))}`);
+console.log(`${'total'.padEnd(14)} ${cc(outcomes(sel(before)))} -> ${cc(outcomes(sel(after)))}`);
 
 const guards = (p) => p.trials.filter((t) => t.line === '(guard)');
 console.log('\nguards (full skill):');

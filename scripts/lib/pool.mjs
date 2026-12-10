@@ -29,3 +29,13 @@ export const count = (ts) => {
   const answered = ts.filter((t) => !providerError(t));
   return { k: answered.filter((t) => t.pass).length, n: answered.length, errors: ts.length - answered.length };
 };
+
+export const compileFailed = (t) => !providerError(t) && t.failures.some((f) => f.startsWith('api compile'));
+
+// Pass counts split into the three outcomes that matter for a rule: did not compile, compiled and passed, compiled and failed.
+export const outcomes = (ts) => {
+  const answered = ts.filter((t) => !providerError(t));
+  const noCompile = answered.filter(compileFailed).length;
+  const compiled = answered.length - noCompile;
+  return { n: answered.length, noCompile, compiled, k: answered.filter((t) => t.pass).length };
+};
