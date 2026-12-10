@@ -12,6 +12,7 @@
 - Build the eval runner (needed before the reference tests): `npm run build:runner`; build the API conformance CLI (api cases and their reference tests): `npm run build:api`
 - TypeScript tests: `npm test`
 - ef-linq evals use `eval.config.json`; unit-testing evals use `unit-testing/eval.config.json`. Pass it with `--config`.
+- Helper scripts: `scripts/check-skill-sync.mjs`, `scripts/rerun-rule.sh`, `scripts/compare-rule.mjs`, `scripts/ablation-compiled.mjs` (usage in `docs/HANDOFF.md`). Edit files with the edit and write tools, not with scripts.
 - `node dist/src/cli.js <baseline|run|analyze|trigger|change>` after `npx tsc`. `run` accepts `--models`, `--lines`, `--trials`, `--concurrency`. `trigger` accepts `--split tune|holdout` and `--variants`.
 
 ## Evaluation process rules
@@ -19,4 +20,5 @@
 - Never delete runs or logs. Move discarded runs to `runs/discarded/` and keep the log line with `"discarded": true` and a reason.
 - The held-out trigger set is run once per description. Spec changes made after seeing results are recorded as such.
 - A skill line is added only when a check shows significant failure on at least one model without it (one-sided binomial against a 0.05 noise ceiling; 3 or more failures in 14), and is kept only if the with/without ablation is significant (Fisher exact, p < 0.05, delta >= 0.3).
-- Checks that models already pass stay regression monitors, not skill lines.
+- Checks that models already pass stay regression monitors, not skill lines. A demoted line keeps its entry in `lines.json` with `"monitor": true` and is listed in `monitorLines` of the home's `eval.config.json`.
+- The model owns its `using` lines. Report pass counts among trials that compiled next to the raw counts; a compile failure is not evidence about a rule. An analysis chosen after seeing results is recorded as post-hoc.
