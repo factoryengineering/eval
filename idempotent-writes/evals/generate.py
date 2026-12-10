@@ -156,7 +156,7 @@ LINES = {
          "withheld": r"ProducesResponseType|OpenAPI|annotate|swagger|document",
          "mutants": {"blog": ["openapi-delete-no-428", "openapi-put-no-404", "spec-put-409-undeclared", "spec-response-schema-wrong-type"],
                      "support": ["support-spec-delete-204-undeclared", "support-spec-response-has-undeclared-property"], "logistics": ["logistics-openapi-delete-no-428"]}},
-        {"id": "etag-on-reads", "text": "GET returns the ETag header and honours If-None-Match with 304; the ETag is a SHA-256 hash.",
+        {"id": "etag-on-reads", "monitor": True, "text": "GET returns the ETag header and honours If-None-Match with 304; the ETag is a SHA-256 hash.",
          "owns": S("read-returns-representation-and-etag", "read-matching-if-none-match-is-not-modified", "read-non-matching-if-none-match-returns-representation")
                  + T("etag-header-set", "sha256-used-for-etag"),
          "needs": ["create-id", "create-status", "read-basic"] + ETAG,
@@ -172,7 +172,7 @@ LINES = {
          "withheld": r"never return|response types|DTO|OpenAPI|leak|expose|JSON schema",
          "mutants": {"blog": ["entity-returned", "openapi-server-owned-in-request-schema"], "support": ["support-openapi-server-owned-in-request-schema"],
                      "logistics": ["logistics-openapi-server-owned-in-request-schema"]}},
-        {"id": "request-bodies-required", "text": "Request bodies of POST and PUT are declared required (a non-nullable body parameter).",
+        {"id": "request-bodies-required", "monitor": True, "text": "Request bodies of POST and PUT are declared required (a non-nullable body parameter).",
          "owns": L("request-bodies-required"), "needs": [],
          "withheld": r"required|empty body|FromBody",
          "mutants": {"blog": ["openapi-request-body-optional"], "support": ["support-openapi-request-body-optional"], "logistics": ["logistics-openapi-request-body-optional"]}},

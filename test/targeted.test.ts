@@ -88,8 +88,8 @@ test('skills: lines are stored exactly in skill-lines.json under the ids of the 
   for (const home of HOMES) {
     const skill = readFileSync(`.devin/skills/${home}/SKILL.md`, 'utf8');
     const ids = JSON.parse(readFileSync(`${home}/evals/skill-lines.json`, 'utf8')) as Record<string, string>;
-    const ls = lines(home) as (Line & { provisional?: boolean })[];
-    assert.deepEqual(Object.keys(ids), ls.map((l) => l.id), `${home}: one skill line per candidate line, in table order`);
+    const ls = lines(home) as (Line & { provisional?: boolean; monitor?: boolean })[];
+    assert.deepEqual(Object.keys(ids), ls.filter((l) => !l.monitor).map((l) => l.id), `${home}: one skill line per candidate line that is not a monitor, in table order`);
     const bullets = parseSkill(annotate(skill, ids)).lines.map((l) => l.text);
     assert.deepEqual(bullets, Object.values(ids), `${home}: SKILL.md lines equal skill-lines.json`);
     assert.match(skill, new RegExp(`^---\\nname: ${home}\\ndescription: [^:\\n]+\\n---\\nRules for `));

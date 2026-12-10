@@ -91,6 +91,7 @@
   },
   {
     "id": "etag-on-reads",
+    "monitor": true,
     "text": "GET returns the ETag header and honours If-None-Match with 304; the ETag is a SHA-256 hash.",
     "owns": [
       "scenario:read-returns-representation-and-etag",
@@ -169,6 +170,7 @@
   },
   {
     "id": "request-bodies-required",
+    "monitor": true,
     "text": "Request bodies of POST and PUT are declared required (a non-nullable body parameter).",
     "owns": [
       "lint:request-bodies-required"

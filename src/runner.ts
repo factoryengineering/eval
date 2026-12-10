@@ -33,7 +33,7 @@ export async function runEval(
 ): Promise<{ summary: RunSummary; trials: Trial[] }> {
   const { lines } = parseSkill(skillSource);
   const ids = new Set(lines.map((l) => l.id));
-  for (const c of cases) for (const t of c.targets) if (!ids.has(t)) throw new Error(`case ${c.id} targets unknown line ${t}`);
+  for (const c of cases) for (const t of c.targets) if (!ids.has(t) && !config.monitorLines?.includes(t)) throw new Error(`case ${c.id} targets unknown line ${t}`);
 
   const tokens: RunSummary['tokens'] = {};
   const memo = new Map<string, Promise<Completion>>();

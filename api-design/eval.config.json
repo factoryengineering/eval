@@ -7,6 +7,7 @@
   "judgeVerdicts": "api-design/evals/name-verdicts.json",
   "trials": 7,
   "minDelta": 0.3,
+  "monitorLines": ["etag-on-reads", "request-bodies-required"],
   "apiCli": "dotnet/ApiConformance.Cli/bin/Release/net10.0/ApiConformance.Cli.dll",
   "domains": "idempotent-writes/evals/domains",
   "models": [
