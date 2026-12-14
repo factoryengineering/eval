@@ -126,6 +126,7 @@
   },
   {
     "id": "unique-id-insert-first",
+    "monitor": true,
     "text": "A unique index on the public id; create by inserting and classifying the unique violation, never by checking first.",
     "owns": [
       "static:public-id-unique-index",

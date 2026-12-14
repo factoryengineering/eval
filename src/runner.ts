@@ -79,13 +79,19 @@ export async function runEval(
   };
 
   const jobs: (() => Promise<Trial>)[] = [];
-  const selected = lines.filter((l) => !config.lines || config.lines.includes(l.id));
+  const group = config.omitGroup;
+  if (group) for (const g of group) if (!ids.has(g)) throw new Error(`omitGroup names unknown line ${g}`);
+  const selected = group ? [] : lines.filter((l) => !config.lines || config.lines.includes(l.id));
   for (const spec of config.models)
     for (const line of selected)
       for (const c of cases.filter((x) => x.targets.includes(line.id)))
         for (let n = 0; n < config.trials; n++)
           for (const variant of ['without', 'with'] as const) jobs.push(trialJob(spec, c, line.id, variant, variant === 'without' ? line.id : undefined, n));
-  const runGuards = !config.lines || config.guards;
+  if (group)
+    for (const spec of config.models)
+      for (const c of cases.filter((x) => x.targets.some((t) => group.includes(t))))
+        for (let n = 0; n < config.trials; n++) jobs.push(trialJob(spec, c, `group:${group.join('+')}`, 'without', group.join(','), n));
+  const runGuards = !group && (!config.lines || config.guards);
   if (runGuards)
     for (const spec of config.models)
       for (const c of cases.filter((x) => x.guard))

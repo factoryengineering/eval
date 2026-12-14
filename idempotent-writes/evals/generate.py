@@ -102,7 +102,7 @@ LINES = {
          "owns": T("internal-key-int-hidden"), "needs": [],
          "withheld": r"internal (int|key)|int primary key|integer primary key|surrogate|primary key|never leaves",
          "mutants": {"blog": ["blog-guid-primary-key", "int-id-in-route"], "support": ["guid-primary-key"], "logistics": ["logistics-guid-primary-key"]}},
-        {"id": "unique-id-insert-first", "text": "A unique index on the public id; create by inserting and classifying the unique violation, never by checking first.",
+        {"id": "unique-id-insert-first", "monitor": True, "text": "A unique index on the public id; create by inserting and classifying the unique violation, never by checking first.",
          "owns": T("public-id-unique-index", "no-check-then-insert") + S("race-create-same-id-same-body-both-succeed", "race-create-same-id-different-body-one-conflicts",
                                                                           "race-child-create-same-id-different-parent-one-conflicts"),
          "needs": ["retry"] + CORE + ETAG,

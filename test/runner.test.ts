@@ -50,6 +50,25 @@ test('parseSkill finds ids and renderSkill omits/strips them', () => {
   assert.equal(renderSkill(skill).includes('[a]'), false);
 });
 
+test('runEval with omitGroup runs one without arm per case targeting a group line, with the whole group removed and no guards', async () => {
+  const systems: string[] = [];
+  const complete = async (_m: unknown, system: string) => {
+    systems.push(system);
+    return { text: 'x', inputTokens: 1, outputTokens: 1, estimated: true };
+  };
+  const two: EvalCase[] = [...cases, { id: 'd', prompt: 'q', targets: ['b'], must: [] }, { id: 'e', prompt: 'r', targets: [], must: [], guard: true }];
+  const { trials } = await runEval({ ...config, trials: 2, omitGroup: ['a', 'b'] }, skill, two, complete);
+  assert.equal(trials.length, 4);
+  assert.deepEqual([...new Set(trials.map((t) => `${t.line}/${t.variant}`))], ['group:a+b/without']);
+  assert.ok(systems.every((s) => !s.includes('Alpha') && !s.includes('Beta')));
+});
+
+test('renderSkill omits several lines given a comma-separated list', () => {
+  const out = renderSkill(skill, 'a,b');
+  assert.equal(out.includes('Alpha'), false);
+  assert.equal(out.includes('Beta'), false);
+});
+
 test('annotate tags clean bullets from the sidecar and renders back to the exact shipped text', () => {
   const clean = '# s\n- Use `Alpha()`.\n- Use `Beta()`.\n';
   const ids = { a: 'Use `Alpha()`.', b: 'Use `Beta()`.' };

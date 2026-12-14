@@ -14,6 +14,7 @@ export interface Config {
   lines?: string[];
   monitorLines?: string[];
   guards?: boolean;
+  omitGroup?: string[];
   home?: string;
   judge?: string;
   judgeVerdicts?: string;

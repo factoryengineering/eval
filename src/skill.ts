@@ -36,7 +36,7 @@ export function renderSkill(source: string, omit?: string): string {
   for (const raw of source.split('\n')) {
     const m = LINE.exec(raw);
     if (m) {
-      skipping = m[1] === omit;
+      skipping = omit !== undefined && omit.split(',').includes(m[1]!);
       if (!skipping) out.push(`- ${m[2]}`);
     } else if (CONTINUATION.test(raw)) {
       if (!skipping) out.push(raw);

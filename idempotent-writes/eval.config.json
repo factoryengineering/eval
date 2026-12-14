@@ -9,6 +9,7 @@
   "minDelta": 0.3,
   "apiCli": "dotnet/ApiConformance.Cli/bin/Release/net10.0/ApiConformance.Cli.dll",
   "domains": "idempotent-writes/evals/domains",
+  "monitorLines": ["unique-id-insert-first"],
   "models": [
     {
       "id": "mock",
